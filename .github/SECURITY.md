@@ -21,7 +21,7 @@ Only the latest release gets fixes.
 
 ## Known limits
 
-Transfers between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1) are encrypted. Only scanning the QR code also checks which phone is on the other side. Transfers with browsers, LocalSend, Android 2.3–4.0 or PocketHop 1.0 are plain HTTP: they are not encrypted, and the PIN does not protect against someone who can watch the network. Use HopHutch only on a Wi-Fi you trust. See "Security" in the [README](https://github.com/drawerdev/hophutch#security-what-hophutch-protects-and-what-it-cannot).
+Transfers between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1) are encrypted. Only scanning the QR code also checks which phone is on the other side. Transfers with browsers, Android 2.3–4.0 or PocketHop 1.0 are plain HTTP: they are not encrypted, and the PIN does not protect against someone who can watch the network. Use HopHutch only on a Wi-Fi you trust. See "Security" in the [README](https://github.com/drawerdev/hophutch#security-what-hophutch-protects-and-what-it-cannot).
 
 ---
 
@@ -48,4 +48,4 @@ GitHub のアカウントが無い方は、<https://drawerdev.github.io/r/> の�
 
 ## 分かっている制限
 
-Android 4.1 以上（4.1.1 を除く）の HopHutch 1.1 以降どうしは、通信を暗号化します。相手がその端末であることまで確かめるのは、QR を読んだときだけです。ブラウザ・LocalSend・Android 2.3〜4.0・PocketHop 1.0 との通信は、暗号化されない HTTP です。PIN では、通信をのぞける人から守れません。信用できる Wi-Fi でだけ使ってください。[README](https://github.com/drawerdev/hophutch#安全について守れることと守れないこと) の「安全について」を見てください。
+Android 4.1 以上（4.1.1 を除く）の HopHutch 1.1 以降どうしは、通信を暗号化します。相手がその端末であることまで確かめるのは、QR を読んだときだけです。ブラウザ・Android 2.3〜4.0・PocketHop 1.0 との通信は、暗号化されない HTTP です。PIN では、通信をのぞける人から守れません。信用できる Wi-Fi でだけ使ってください。[README](https://github.com/drawerdev/hophutch#安全について守れることと守れないこと) の「安全について」を見てください。

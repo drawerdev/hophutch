@@ -98,8 +98,6 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 To hand over files the other way, tap "Send", pick them, and choose "Show a QR code for them to fetch". They can fetch the files only while that screen is open. Switching to another app is fine.
 
-LocalSend: turn on "Exchange with LocalSend" in Settings, and turn encryption off in the other LocalSend. LocalSend is an app by other authors. HopHutch is not an official LocalSend app and is not affiliated with it.
-
 ### Without Wi-Fi
 
 1. On one Android phone, turn on tethering (the Wi-Fi hotspot).
@@ -162,7 +160,7 @@ Yes. The author uses it on a Kyocera Qua tab 01, an Android 5.1 tablet.
 Yes, with tethering. See [Without Wi-Fi](#without-wi-fi).
 
 **Are transfers encrypted?**
-It depends on the other device. Between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1), yes. Scanning the other phone's QR code also checks that you are sending to that phone. With a browser (iPhone, PC and so on), LocalSend, or Android 2.3–4.0, no.
+It depends on the other device. Between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1), yes. Scanning the other phone's QR code also checks that you are sending to that phone. With a browser (iPhone, PC and so on) or Android 2.3–4.0, no.
 
 **Was this app called PocketHop?**
 Yes, up to version 1.0.0. Other apps named PocketHop are not made by drawerdev. Install HopHutch over PocketHop 1.0.0 and your settings stay. New files go to `Downloads/HopHutch`; files you received before stay in `Downloads/PocketHop`. The two versions can still send to each other, without encryption.
@@ -188,7 +186,7 @@ Yes, up to version 1.0.0. Other apps named PocketHop are not made by drawerdev. 
 | Unwanted files and text | Nothing is written until you tap "Accept". With no answer within 50 seconds, it is declined. | Accepting something you should not. Check who it is from. |
 | The browser page | A 4-digit PIN, on by default. Five wrong PINs in a row lock that address out for 60 seconds. | The PIN is a simple lock against someone on the same Wi-Fi opening the page. **It is not encryption.** Anyone who enters it can fetch the files you offered and read the text on this phone's clipboard. |
 | App to app | Encrypted (TLS 1.2 or later) when both phones have HopHutch 1.1 or later and Android 4.1 or later (except 4.1.1). If you scan the other phone's QR code, HopHutch also checks that it is sending to that phone. If it cannot connect with encryption, it stops and tells you. | If you pick a phone from the list or type its address, HopHutch cannot tell if someone is posing as it. For anything important, scan the QR code. If either phone has Android 2.3–4.0 or PocketHop 1.0, the transfer is **not encrypted**, and the screen says so. |
-| Browsers and LocalSend | It stays inside your local network, and stops by itself after 15 idle minutes (you can change this). | **Not encrypted.** Someone who can watch the network can see the files, the text and the PIN. Use a Wi-Fi you trust, not a public one. |
+| Browsers | It stays inside your local network, and stops by itself after 15 idle minutes (you can change this). | **Not encrypted.** Someone who can watch the network can see the files, the text and the PIN. Use a Wi-Fi you trust, not a public one. |
 
 Why browser transfers are not encrypted: browsers show a full-page warning for a certificate that a device on your network made itself. Android 2.3–4.0 has no encrypted connection that meets today's standards.
 
@@ -216,7 +214,7 @@ Files tried so far: photos, videos, music, PDF, archives, APK and txt.
 
 The app itself was also used on BlackBerry 10.3.3, to send to and receive from Windows 10 Mobile.
 
-**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. HopHutch is made to work on them, but the author has not tried them on real phones yet. Exchanging with the LocalSend app has not been tried yet either.
+**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. HopHutch is made to work on them, but the author has not tried them on real phones yet.
 
 ### Reports from users
 
@@ -324,8 +322,6 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 反対にファイルを渡すときは、「送る」で選んでから「QR を見せて取りに来てもらう」を押します。渡せるのは、その画面を開いている間だけです。ほかのアプリに切り替えても続きます。
 
-LocalSend とは、設定の「LocalSend とやりとりする」をオンにし、相手の LocalSend で暗号化を切ると使えます。LocalSend は別の作者のアプリです。HopHutch は公式の物でも、提携した物でもありません。
-
 ### Wi-Fi が無い所で
 
 1. 片方の Android でテザリングをオンにします。
@@ -388,7 +384,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 テザリングで使えます。[Wi-Fi が無い所で](#wi-fi-が無い所で)を見てください。
 
 **通信は暗号化されますか？**
-相手によります。両方が Android 4.1 以上（4.1.1 を除く）で HopHutch 1.1 以降なら、暗号化します。相手の QR を読めば、送り先がその端末であることも確かめます。ブラウザ（iPhone・PC など）、LocalSend、Android 2.3〜4.0 が相手のときは暗号化されません。
+相手によります。両方が Android 4.1 以上（4.1.1 を除く）で HopHutch 1.1 以降なら、暗号化します。相手の QR を読めば、送り先がその端末であることも確かめます。ブラウザ（iPhone・PC など）、Android 2.3〜4.0 が相手のときは暗号化されません。
 
 **前は PocketHop という名前でしたか？**
 はい。1.0.0 までの名前です。ほかにある PocketHop という名前のアプリは、drawerdev の物ではありません。PocketHop 1.0.0 に上書きで入れれば、設定は残ります。受け取った物は `Downloads/HopHutch` に入ります。前に受け取った物は `Downloads/PocketHop` に残ります。PocketHop 1.0.0 とも、暗号化なしで送り合えます。
@@ -414,7 +410,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 | 覚えのないファイルや文字 | 「受け取る」を押すまで何も書き込みません。50 秒返事が無ければ断ります。 | 自分で受け取ってしまった物。だれからかを見てください。 |
 | ブラウザのページ | 4 桁の PIN（最初からオン）。続けて 5 回まちがえると、そのアドレスを 60 秒止めます。 | PIN は、同じ Wi-Fi の人がページを開くのを防ぐ簡単な鍵です。**暗号化ではありません。** PIN を入れた人は、渡そうとしているファイルを受け取り、この端末のクリップボードの文字を読めます。 |
 | アプリどうしの通信 | 両方が HopHutch 1.1 以降で Android 4.1 以上（4.1.1 を除く）なら、暗号化します（TLS 1.2 以上）。相手の QR を読んで送ると、その端末に送っていることも確かめます。暗号化でつながらないときは、止まって知らせます。 | 一覧やアドレスで選んだときは、だれかが相手になりすましていても分かりません。大事な物は QR を読んで送ってください。どちらかが Android 2.3〜4.0 か PocketHop 1.0 のときは**暗号化されず**、画面に「暗号化なし」と出ます。 |
-| ブラウザ・LocalSend との通信 | LAN の外へは出ません。15 分使わなければ自動で止まります（変えられます）。 | **暗号化されません。** 通信をのぞける人には、ファイル・文字・PIN が見えます。公共の Wi-Fi ではなく、信用できる Wi-Fi で使ってください。 |
+| ブラウザとの通信 | LAN の外へは出ません。15 分使わなければ自動で止まります（変えられます）。 | **暗号化されません。** 通信をのぞける人には、ファイル・文字・PIN が見えます。公共の Wi-Fi ではなく、信用できる Wi-Fi で使ってください。 |
 
 ブラウザとの通信を暗号化しない理由: ブラウザは、LAN の中の端末が自分で作った証明書に、画面いっぱいの警告を出します。Android 2.3〜4.0 には、今の基準に合う暗号化の通信がありません。
 
@@ -442,7 +438,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 アプリそのものも、BlackBerry 10.3.3 に入れて、Windows 10 Mobile との送り・受け取りを確かめました。
 
-**報告を待っています:** Android 3.x・4.1〜4.4・6・9・11〜13、Windows Phone 8.1。動くように作っていますが、作者の実機ではまだ試せていません。LocalSend のアプリとのやりとりも、まだ試せていません。
+**報告を待っています:** Android 3.x・4.1〜4.4・6・9・11〜13、Windows Phone 8.1。動くように作っていますが、作者の実機ではまだ試せていません。
 
 ### 利用者の報告
 
