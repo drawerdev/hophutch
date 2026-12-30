@@ -4,6 +4,7 @@ package io.github.drawerdev.lanshare.core;
 /**
  * Pure Java validator and parser for PocketHop peer QR code URLs.
  * Accepts only {@code http://<private-ipv4>:<port>} with optional {@code /} or {@code /?pin=...}.
+ * A {@code -} in the pin value separates the PIN (possibly empty) from a certificate fingerprint.
  */
 public final class PeerQrParser {
 
@@ -13,10 +14,13 @@ public final class PeerQrParser {
     public static final class PeerEndpoint {
         public final String ip;
         public final int port;
+        /** Certificate fingerprint of the peer's encrypted port, or null. */
+        public final String fingerprint;
 
-        public PeerEndpoint(String ip, int port) {
+        public PeerEndpoint(String ip, int port, String fingerprint) {
             this.ip = ip;
             this.port = port;
+            this.fingerprint = fingerprint;
         }
 
         /**
@@ -56,10 +60,25 @@ public final class PeerQrParser {
 
         int slashIdx = rest.indexOf('/');
         String authority;
+        String fingerprint = null;
         if (slashIdx >= 0) {
             authority = rest.substring(0, slashIdx);
             String tail = rest.substring(slashIdx);
-            if (!isValidTail(tail)) {
+            int dash = tail.startsWith(PIN_QUERY_PREFIX)
+                    ? tail.indexOf('-', PIN_QUERY_PREFIX.length()) : -1;
+            if (dash >= 0) {
+                fingerprint = tail.substring(dash + 1);
+                try {
+                    Fingerprint.requireValid(fingerprint);
+                } catch (IllegalArgumentException e) {
+                    return null;
+                }
+                String head = tail.substring(0, dash);
+                // The PIN may be empty here.
+                if (!PIN_QUERY_PREFIX.equals(head) && !isValidTail(head)) {
+                    return null;
+                }
+            } else if (!isValidTail(tail)) {
                 return null;
             }
         } else {
@@ -83,7 +102,7 @@ public final class PeerQrParser {
             return null;
         }
 
-        return new PeerEndpoint(host, port);
+        return new PeerEndpoint(host, port, fingerprint);
     }
 
     private static boolean hasDisallowedChars(String s) {

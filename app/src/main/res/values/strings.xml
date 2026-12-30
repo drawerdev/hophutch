@@ -158,6 +158,14 @@
     <string name="fail_lost_advice">Check the Wi-Fi and send again.</string>
     <string name="fail_partial">Only some were sent (%1$d of %2$d)</string>
     <string name="fail_partial_advice">Sending again sends everything once more.</string>
+    <string name="link_pinned">Encrypted · Checked by QR code</string>
+    <string name="link_encrypted">Encrypted</string>
+    <string name="link_plain">Not encrypted</string>
+    <string name="fail_peer_unverified">Could not verify the other device</string>
+    <string name="fail_peer_unverified_advice">Scan the QR code on its screen again.</string>
+    <string name="fail_no_encryption">Could not make an encrypted connection</string>
+    <string name="fail_no_encryption_advice">Try again, or send without encryption.</string>
+    <string name="btn_send_plain">Send without encryption</string>
     <string name="fail_other">Could not send</string>
     <string name="fail_other_advice">Please send it again.</string>
     <plurals name="received_all">
@@ -256,7 +264,7 @@
     <string name="about_official_warning">Copies from anywhere else may be fake.</string>
     <string name="about_app_heading">About this app</string>
     <string name="about_app_promise">This app only talks to devices on the same Wi-Fi or LAN. It uses no internet server. No ads, no tracking.</string>
-    <string name="about_app_unencrypted">Transfers are not encrypted. Use it on a Wi-Fi network you trust.</string>
+    <string name="about_app_unencrypted">Transfers between two phones with the app are encrypted (Android 4.1 or later, version 1.1 or later). Transfers with browsers and LocalSend are not. Use a Wi-Fi you trust.</string>
     <string name="about_report_heading">Report a problem</string>
     <string name="about_report_desc">The error report has only the app version, the Android version and the device model.</string>
     <string name="about_report_copy">Copy error report</string>

@@ -66,4 +66,66 @@ public class PeerQrParserTest {
         Assert.assertNull(PeerQrParser.parse("http://192.168.1.50:8080/?pin="));
         Assert.assertNull(PeerQrParser.parse("192.168.1.50:8080"));
     }
+
+    private static final String PRINT = "47DEQpj8HBSa-_TImW-5JA";
+
+    @Test
+    public void builtUrlsReadBack() {
+        assertBuilt("http://192.168.1.50:8080", null, null);
+        assertBuilt("http://192.168.1.50:8080/?pin=1234", "1234", null);
+        assertBuilt("http://192.168.1.50:8080/?pin=1234-" + PRINT, "1234", PRINT);
+        assertBuilt("http://192.168.1.50:8080/?pin=-" + PRINT, null, PRINT);
+        assertBuilt("http://192.168.1.50:8080/?pin=-" + PRINT, "", PRINT);
+    }
+
+    private static void assertBuilt(String expected, String pin, String print) {
+        String url = PeerQrUrl.build("192.168.1.50", 8080, pin, print);
+        Assert.assertEquals(expected, url);
+        PeerQrParser.PeerEndpoint endpoint = PeerQrParser.parse(url);
+        Assert.assertEquals("192.168.1.50:8080", endpoint.toAddress());
+        Assert.assertEquals(print, endpoint.fingerprint);
+        // Version 1.0.0 must still take it
+        int slash = url.indexOf('/', "http://".length());
+        Assert.assertTrue(url, slash < 0 || isValidTail100(url.substring(slash)));
+    }
+
+    @Test
+    public void brokenFingerprintMakesTheWholeCodeUnreadable() {
+        String[] tails = {"/?pin=-", "/?pin=1234-", "/?pin=1234-abc", "/?pin=1234-" + PRINT + "A",
+                "/?pin=1234-" + PRINT.substring(1), "/?pin=1234-" + PRINT.substring(0, 21) + "B",
+                "/?pin=12*4-" + PRINT, "/?pin=1234-" + PRINT + "-x"};
+        for (String tail : tails) {
+            Assert.assertNull(tail, PeerQrParser.parse("http://192.168.1.50:8080" + tail));
+        }
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void aBadFingerprintIsNeverWritten() {
+        PeerQrUrl.build("192.168.1.50", 8080, null, "short");
+    }
+
+    /** A copy of the check that version 1.0.0 applies to what follows host and port. */
+    private static boolean isValidTail100(String tail) {
+        if ("/".equals(tail)) {
+            return true;
+        }
+        if (!tail.startsWith("/?pin=")) {
+            return false;
+        }
+        String pin = tail.substring("/?pin=".length());
+        if (pin.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < pin.length(); i++) {
+            char c = pin.charAt(i);
+            boolean ok = (c >= '0' && c <= '9')
+                    || (c >= 'A' && c <= 'Z')
+                    || (c >= 'a' && c <= 'z')
+                    || c == '_' || c == '-';
+            if (!ok) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

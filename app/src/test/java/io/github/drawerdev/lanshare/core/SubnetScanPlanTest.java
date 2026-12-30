@@ -79,4 +79,20 @@ public class SubnetScanPlanTest {
         assertFalse(SubnetScanPlan.isSearch("/api/prepare"));
         assertFalse(SubnetScanPlan.isSearch("/api/localsend/v2/prepare-upload"));
     }
+
+    @Test
+    public void parseTlsPort() {
+        String head = "{\"app\":\"PocketHop\",\"alias\":\"P\"";
+        assertEquals(40123, SubnetScanPlan.parseTlsPort(head + ",\"tlsPort\":40123}"));
+        assertEquals(65535, SubnetScanPlan.parseTlsPort(head + ",\"tlsPort\":65535}"));
+        String[] none = {"}", ",\"tlsPort\":0}", ",\"tlsPort\":-1}", ",\"tlsPort\":65536}",
+                ",\"tlsPort\":4294975377}", ",\"tlsPort\":80.5}", ",\"tlsPort\":\"40123\"}",
+                ",\"tlsPort\":null}", ",\"tlsPort\":true}"};
+        for (String tail : none) {
+            assertEquals(tail, 0, SubnetScanPlan.parseTlsPort(head + tail));
+        }
+        assertEquals(0, SubnetScanPlan.parseTlsPort("{\"app\":\"Other\",\"tlsPort\":40123}"));
+        assertEquals(0, SubnetScanPlan.parseTlsPort("{broken"));
+        assertEquals(0, SubnetScanPlan.parseTlsPort(null));
+    }
 }

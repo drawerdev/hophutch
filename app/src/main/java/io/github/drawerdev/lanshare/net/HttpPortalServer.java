@@ -4,6 +4,7 @@ package io.github.drawerdev.lanshare.net;
 import android.content.Context;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
+import android.os.Build;
 import io.github.drawerdev.lanshare.compat.ApiCompat;
 import io.github.drawerdev.lanshare.compat.DiscardableOutput;
 import io.github.drawerdev.lanshare.compat.SavedOutput;
@@ -11,6 +12,7 @@ import io.github.drawerdev.lanshare.compat.StoragePort;
 import io.github.drawerdev.lanshare.core.BodyCopier;
 import io.github.drawerdev.lanshare.core.ConsentQueue;
 import io.github.drawerdev.lanshare.core.FilenameSanitizer;
+import io.github.drawerdev.lanshare.core.Fingerprint;
 import io.github.drawerdev.lanshare.core.HttpBodyReader;
 import io.github.drawerdev.lanshare.core.HttpRequestParser;
 import io.github.drawerdev.lanshare.core.HttpStatus;
@@ -20,14 +22,19 @@ import io.github.drawerdev.lanshare.core.PinGate;
 import io.github.drawerdev.lanshare.core.PortalHtmlBuilder;
 import io.github.drawerdev.lanshare.core.PrepareRequestParser;
 import io.github.drawerdev.lanshare.core.SecureTokenGenerator;
+import io.github.drawerdev.lanshare.core.SelfSignedCert;
 import io.github.drawerdev.lanshare.core.SubnetScanPlan;
 import io.github.drawerdev.lanshare.core.TextExchange;
+import io.github.drawerdev.lanshare.core.TlsConfig;
+import io.github.drawerdev.lanshare.core.TlsRules;
+import io.github.drawerdev.lanshare.core.TlsSupport;
 import io.github.drawerdev.lanshare.core.UploadGrants;
 import io.github.drawerdev.lanshare.core.Utf8;
 import io.github.drawerdev.lanshare.transfer.ConsentRequest;
 import io.github.drawerdev.lanshare.transfer.IncomingTransfers;
 import io.github.drawerdev.lanshare.transfer.TransferItem;
 import io.github.drawerdev.lanshare.transfer.TransferSession;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -36,6 +43,7 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -47,6 +55,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.Deflater;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+import javax.net.ssl.SSLServerSocket;
+import javax.net.ssl.SSLSocket;
 
 /**
  * High-performance HTTP/1.1 file portal and transfer server based on raw ServerSocket.
@@ -58,6 +68,11 @@ public class HttpPortalServer {
     private static final int CORE_THREADS = 8;
     private static final int MAX_THREADS = 32;
     private static final long THREAD_KEEP_ALIVE_SECONDS = 60L;
+    private static final int READ_TIMEOUT_MS = 30000;
+    private static final int HANDSHAKE_TIMEOUT_MS = 10000;
+
+    /** Made once per process and never stored, so that the fingerprint lasts as long as the process. */
+    private static SelfSignedCert processIdentity;
 
     public interface ServerListener {
         void onServerStarted(String ip, int port);
@@ -78,6 +93,10 @@ public class HttpPortalServer {
     private ServerSocket serverSocket;
     private ExecutorService threadPool;
     private Thread acceptThread;
+    private ServerSocket tlsServerSocket;
+    private Thread tlsAcceptThread;
+    private volatile int tlsPort;
+    private volatile String tlsFingerprint;
 
     private int boundPort = 8080;
     private String boundIp = "127.0.0.1";
@@ -147,22 +166,70 @@ public class HttpPortalServer {
         this.threadPool = new ThreadPoolExecutor(CORE_THREADS, MAX_THREADS, THREAD_KEEP_ALIVE_SECONDS,
                 TimeUnit.SECONDS, new SynchronousQueue<Runnable>());
 
-        acceptThread = new Thread(new Runnable() {
+        // Before the plain port answers anyone, so that /api/info never omits a tlsPort that is coming
+        startTls();
+        acceptThread = startAcceptor(serverSocket, false, "PocketHop-HttpAcceptor");
+
+        if (listener != null) {
+            listener.onServerStarted(boundIp, boundPort);
+        }
+    }
+
+    /** Opens the encrypted port where the device can. On any failure the plain port works alone. */
+    private void startTls() {
+        if (!TlsSupport.isUsable(Build.VERSION.SDK_INT, Build.VERSION.RELEASE)) {
+            return;
+        }
+        SSLServerSocket socket = null;
+        try {
+            SelfSignedCert identity = processIdentity();
+            TlsConfig config = TlsConfig.server(identity);
+            socket = (SSLServerSocket) config.context.getServerSocketFactory().createServerSocket();
+            config.apply(socket);
+            socket.setReuseAddress(true);
+            socket.bind(new InetSocketAddress("0.0.0.0", 0));
+            tlsFingerprint = Fingerprint.of(identity.certificate);
+            tlsPort = socket.getLocalPort();
+            tlsServerSocket = socket;
+            tlsAcceptThread = startAcceptor(socket, true, "PocketHop-TlsAcceptor");
+        } catch (Throwable t) {
+            Utf8.closeQuietly(socket);
+            tlsServerSocket = null;
+            tlsPort = 0;
+            tlsFingerprint = null;
+        }
+    }
+
+    private static synchronized SelfSignedCert processIdentity() throws GeneralSecurityException {
+        if (processIdentity == null) {
+            processIdentity = SelfSignedCert.create();
+        }
+        return processIdentity;
+    }
+
+    private Thread startAcceptor(final ServerSocket server, final boolean secure, String name) {
+        Thread thread = new Thread(new Runnable() {
             @Override
             public void run() {
-                while (isRunning && serverSocket != null && !serverSocket.isClosed()) {
+                while (isRunning && !server.isClosed()) {
                     try {
-                        final Socket socket = serverSocket.accept();
+                        final Socket socket = server.accept();
                         try {
-                            socket.setSoTimeout(30000); // 30s socket read timeout
+                            // 30s socket read timeout; shorter until a TLS handshake is over
+                            socket.setSoTimeout(secure ? HANDSHAKE_TIMEOUT_MS : READ_TIMEOUT_MS);
                             threadPool.execute(new Runnable() {
                                 @Override
                                 public void run() {
-                                    handleClient(socket);
+                                    handleClient(socket, secure);
                                 }
                             });
                         } catch (RejectedExecutionException busy) {
-                            rejectBusy(socket);
+                            if (secure) {
+                                // Answering would mean a handshake on this thread
+                                Utf8.closeQuietly(socket);
+                            } else {
+                                rejectBusy(socket);
+                            }
                         } catch (Throwable t) {
                             Utf8.closeQuietly(socket);
                             throw t;
@@ -174,13 +241,10 @@ public class HttpPortalServer {
                     }
                 }
             }
-        }, "PocketHop-HttpAcceptor");
-        acceptThread.setDaemon(true);
-        acceptThread.start();
-
-        if (listener != null) {
-            listener.onServerStarted(boundIp, boundPort);
-        }
+        }, name);
+        thread.setDaemon(true);
+        thread.start();
+        return thread;
     }
 
     private static void rejectBusy(Socket socket) {
@@ -199,6 +263,15 @@ public class HttpPortalServer {
 
         Utf8.closeQuietly(serverSocket);
         serverSocket = null;
+        Utf8.closeQuietly(tlsServerSocket);
+        tlsServerSocket = null;
+        tlsPort = 0;
+        tlsFingerprint = null;
+
+        if (tlsAcceptThread != null) {
+            tlsAcceptThread.interrupt();
+            tlsAcceptThread = null;
+        }
 
         if (acceptThread != null) {
             acceptThread.interrupt();
@@ -229,6 +302,16 @@ public class HttpPortalServer {
 
     public String getBoundIp() {
         return boundIp;
+    }
+
+    /** The encrypted port, or 0 when there is none. */
+    public int getTlsPort() {
+        return tlsPort;
+    }
+
+    /** Fingerprint of the encrypted port's certificate, or null when there is none. */
+    public String getTlsFingerprint() {
+        return tlsFingerprint;
     }
 
     public String getCurrentPin() {
@@ -290,12 +373,17 @@ public class HttpPortalServer {
         return result == ConsentQueue.Result.WITHDRAWN ? ConsentQueue.Result.BUSY : result;
     }
 
-    private void handleClient(Socket socket) {
+    private void handleClient(Socket socket, boolean secure) {
         String clientIp = socket.getInetAddress() != null ? socket.getInetAddress().getHostAddress() : "unknown";
         InputStream in = null;
         OutputStream out = null;
 
         try {
+            if (secure) {
+                // Here, not on the accept thread. A failure closes the socket without an answer.
+                ((SSLSocket) socket).startHandshake();
+                socket.setSoTimeout(READ_TIMEOUT_MS);
+            }
             PeerConnection peer = new PeerConnection(socket);
             in = peer.getInputStream();
             out = peer.getOutputStream();
@@ -306,7 +394,7 @@ public class HttpPortalServer {
             }
 
             // DNS Rebinding validation: allow localhost, 127.0.0.1, boundIp, and all local candidate IPs
-            if (!isHostAllowed(req)) {
+            if (!isHostAllowed(req, secure ? tlsPort : boundPort)) {
                 sendError(out, 403, "Forbidden: Invalid Host header");
                 return;
             }
@@ -316,6 +404,11 @@ public class HttpPortalServer {
 
             if (listener != null && !SubnetScanPlan.isSearch(path)) {
                 listener.onClientActivity();
+            }
+
+            if (secure) {
+                serveSecure(req, clientIp, in, out, peer);
+                return;
             }
 
             // 1. Static Web Portal
@@ -338,12 +431,12 @@ public class HttpPortalServer {
 
             // Transfer endpoints: gated by the receiver's consent / upload grants, not by the PIN.
             if ("POST".equals(method) && ("/api/prepare".equals(path) || "/api/p2p/prepare".equals(path))) {
-                handlePostPrepare(req, clientIp, in, out, peer);
+                handlePostPrepare(req, clientIp, in, out, peer, false);
                 return;
             }
 
             if ("POST".equals(method) && "/api/upload-raw".equals(path)) {
-                handlePostUploadRaw(req, clientIp, in, out);
+                handlePostUploadRaw(req, clientIp, in, out, false);
                 return;
             }
 
@@ -425,6 +518,46 @@ public class HttpPortalServer {
         }
     }
 
+    /**
+     * The encrypted port: three routes only. After an upload that keeps the connection, waits on it
+     * for the next upload; anything else closes it.
+     */
+    private void serveSecure(HttpRequestParser.HttpRequest req, String clientIp, InputStream in, OutputStream out,
+            PeerConnection peer) throws IOException {
+        String method = req.getMethod();
+        String path = req.getPath();
+        if (!TlsRules.isServed(method, path)) {
+            sendError(out, 404, "Not Found");
+            return;
+        }
+        if ("/api/info".equals(path)) {
+            handleGetInfo(req, clientIp, out);
+            return;
+        }
+        if (!TlsRules.isUpload(method, path)) {
+            handlePostPrepare(req, clientIp, in, out, peer, true);
+            return;
+        }
+        while (handlePostUploadRaw(req, clientIp, in, out, true)) {
+            try {
+                req = HttpRequestParser.parse(in);
+            } catch (IOException idle) {
+                return; // Nothing more within the timeout, or the connection broke: close without a word
+            }
+            // Only another upload: PeerConnection cannot watch a sender on a used connection
+            if (req == null || !isRunning || !TlsRules.isUpload(req.getMethod(), req.getPath())) {
+                return;
+            }
+            if (!isHostAllowed(req, tlsPort)) {
+                sendError(out, 403, "Forbidden: Invalid Host header");
+                return;
+            }
+            if (listener != null) {
+                listener.onClientActivity();
+            }
+        }
+    }
+
     /** Judges the request's cookie, token and PIN once; call at most once per request. */
     private PinGate.Result checkPin(HttpRequestParser.HttpRequest req, String clientIp) {
         if (!pinRequired) {
@@ -479,6 +612,10 @@ public class HttpPortalServer {
                 .putVal("authenticated", checkPin(req, clientIp).status == PinGate.Status.OK)
                 .putVal("sharedFilesCount", sharedItems.size())
                 .putVal("availableBytes", ApiCompat.getStoragePort().getAvailableBytes(context));
+        int encryptedPort = tlsPort;
+        if (encryptedPort > 0) {
+            info.putVal("tlsPort", encryptedPort);
+        }
 
         sendJsonResponse(out, 200, JsonMini.toJson(info));
     }
@@ -613,7 +750,7 @@ public class HttpPortalServer {
     }
 
     private void handlePostPrepare(HttpRequestParser.HttpRequest req, String clientIp, InputStream in, OutputStream out,
-            PeerConnection peer) throws IOException {
+            PeerConnection peer, boolean secure) throws IOException {
         String body = readBodyString(req, in);
         PrepareRequestParser.Result parsed;
         try {
@@ -644,6 +781,7 @@ public class HttpPortalServer {
         }
 
         TransferSession session = new TransferSession(clientIp, senderAlias, true, incomingItems);
+        session.setEncrypted(secure);
 
         ConsentQueue.Result result = askConsent(ConsentRequest.forFiles(session), peer);
 
@@ -652,7 +790,7 @@ public class HttpPortalServer {
                 return;
             }
             session.setState(TransferSession.STATE_APPROVED);
-            String sessionToken = uploadGrants.issue(clientIp, approvedNames);
+            String sessionToken = uploadGrants.issue(clientIp, approvedNames, secure);
             incoming.register(sessionToken, session);
             notifyProgress(session);
             sendJsonResponse(out, 200, "{\"accepted\":true,\"sessionId\":\"" + session.getSessionId() + "\",\"token\":\"" + sessionToken + "\"}");
@@ -849,32 +987,41 @@ public class HttpPortalServer {
         }
     }
 
-    private void handlePostUploadRaw(HttpRequestParser.HttpRequest req, String clientIp, InputStream in, OutputStream out) throws IOException {
+    /**
+     * Returns true when the connection stays open for another upload, which only the encrypted port
+     * does: the sender asked for it, the whole body was read and the answer was 200.
+     */
+    private boolean handlePostUploadRaw(HttpRequestParser.HttpRequest req, String clientIp, InputStream in,
+            OutputStream out, boolean secure) throws IOException {
         String filename = req.getQueryParam("name");
         if (filename == null || filename.length() == 0) {
             filename = "upload_" + System.currentTimeMillis();
         }
         String sanitized = FilenameSanitizer.sanitize(filename);
-        if (!uploadGrants.consume(req.getQueryParam("token"), clientIp, sanitized)) {
+        if (!uploadGrants.consume(req.getQueryParam("token"), clientIp, sanitized, secure)) {
             sendError(out, 403, "Upload not approved");
-            return;
+            return false;
         }
         IncomingTransfers.Receipt receipt = incoming.begin(req.getQueryParam("token"), sanitized);
         if (receipt == null || receipt.isCancelled()) {
             sendError(out, 403, "Upload not approved");
-            return;
+            return false;
         }
         long length = req.getContentLength();
         String mime = req.getContentType();
+        boolean keepAlive = secure && TlsRules.wantsKeepAlive(req.getHeader("connection"), length);
+        // An empty file on a kept connection has no end of stream to wait for
+        InputStream body = length == 0 ? new ByteArrayInputStream(new byte[0]) : in;
 
-        if (storeBody(sanitized, mime, length, in, receipt)) {
-            sendJsonResponse(out, 200, "{\"success\":true,\"name\":\"" + sanitized + "\"}");
-        } else {
-            try {
-                sendError(out, 400, "Upload incomplete");
-            } catch (IOException ignored) {
-            }
+        if (storeBody(sanitized, mime, length, body, receipt)) {
+            sendJsonResponse(out, 200, "{\"success\":true,\"name\":\"" + sanitized + "\"}", keepAlive);
+            return keepAlive;
         }
+        try {
+            sendError(out, 400, "Upload incomplete");
+        } catch (IOException ignored) {
+        }
+        return false;
     }
 
     /**
@@ -938,7 +1085,7 @@ public class HttpPortalServer {
         }
     }
 
-    private boolean isHostAllowed(HttpRequestParser.HttpRequest req) {
+    private boolean isHostAllowed(HttpRequestParser.HttpRequest req, int serverPort) {
         String host = req.getHeader("host");
         if (host == null || host.length() == 0) {
             return false;
@@ -955,7 +1102,7 @@ public class HttpPortalServer {
             }
         }
 
-        if (port != -1 && port != boundPort) {
+        if (port != -1 && port != serverPort) {
             return false;
         }
 
@@ -1124,6 +1271,11 @@ public class HttpPortalServer {
     }
 
     private static void sendJsonResponse(OutputStream out, int statusCode, String json) throws IOException {
+        sendJsonResponse(out, statusCode, json, false);
+    }
+
+    private static void sendJsonResponse(OutputStream out, int statusCode, String json, boolean keepAlive)
+            throws IOException {
         byte[] bytes = Utf8.encode(json);
         StringBuilder sb = new StringBuilder(128);
         sb.append("HTTP/1.1 ").append(statusCode).append(" ").append(HttpStatus.reasonPhrase(statusCode)).append("\r\n");
@@ -1131,7 +1283,7 @@ public class HttpPortalServer {
         sb.append("Content-Length: ").append(bytes.length).append("\r\n");
         // Old IE reuses GET results otherwise
         sb.append("Cache-Control: no-cache, no-store\r\n");
-        sb.append("Connection: close\r\n\r\n");
+        sb.append(keepAlive ? "Connection: keep-alive\r\n\r\n" : "Connection: close\r\n\r\n");
 
         out.write(Utf8.encode(sb.toString()));
         out.write(bytes);

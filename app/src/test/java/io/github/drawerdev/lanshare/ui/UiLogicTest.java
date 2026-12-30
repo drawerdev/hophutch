@@ -131,4 +131,23 @@ public class UiLogicTest {
         assertEquals(30, UiLogic.idleMinutes(2));
         assertEquals(0, UiLogic.idleMinutes(3));
     }
+
+    @Test
+    public void testEveryLinkPolicyOutcomeHasItsWords() {
+        assertEquals(0, UiLogic.linkText(TransferSession.LINK_UNKNOWN));
+        assertEquals(R.string.link_pinned, UiLogic.linkText(TransferSession.LINK_PINNED));
+        assertEquals(R.string.link_encrypted, UiLogic.linkText(TransferSession.LINK_ENCRYPTED));
+        assertEquals(R.string.link_plain, UiLogic.linkText(TransferSession.LINK_PLAIN));
+        assertEquals(R.string.fail_peer_unverified,
+                UiLogic.failureText(TransferSession.FAIL_PEER_UNVERIFIED)[0]);
+        assertEquals(R.string.fail_no_encryption,
+                UiLogic.failureText(TransferSession.FAIL_NO_ENCRYPTION)[0]);
+    }
+
+    @Test
+    public void testOnlyNoEncryptionOffersPlain() {
+        for (int failure = TransferSession.FAIL_NONE; failure <= TransferSession.FAIL_NO_ENCRYPTION; failure++) {
+            assertEquals(failure == TransferSession.FAIL_NO_ENCRYPTION, UiLogic.offersPlain(failure));
+        }
+    }
 }

@@ -55,6 +55,25 @@ public final class UiLogic {
         return landscape || width < 84 * density ? 0 : (int) width;
     }
 
+    /** The words for how a transfer is connected, or 0 while nothing may be said. */
+    public static int linkText(int link) {
+        switch (link) {
+            case TransferSession.LINK_PINNED:
+                return R.string.link_pinned;
+            case TransferSession.LINK_ENCRYPTED:
+                return R.string.link_encrypted;
+            case TransferSession.LINK_PLAIN:
+                return R.string.link_plain;
+            default:
+                return 0;
+        }
+    }
+
+    /** Whether a failed send may be repeated without encryption. */
+    public static boolean offersPlain(int failure) {
+        return failure == TransferSession.FAIL_NO_ENCRYPTION;
+    }
+
     /** Title and advice for a failed send, as {title, advice} string ids. */
     public static int[] failureText(int failure) {
         switch (failure) {
@@ -72,6 +91,10 @@ public final class UiLogic {
                 return new int[]{R.string.fail_lost, R.string.fail_lost_advice};
             case TransferSession.FAIL_PARTIAL:
                 return new int[]{R.string.fail_partial, R.string.fail_partial_advice};
+            case TransferSession.FAIL_PEER_UNVERIFIED:
+                return new int[]{R.string.fail_peer_unverified, R.string.fail_peer_unverified_advice};
+            case TransferSession.FAIL_NO_ENCRYPTION:
+                return new int[]{R.string.fail_no_encryption, R.string.fail_no_encryption_advice};
             default:
                 return new int[]{R.string.fail_other, R.string.fail_other_advice};
         }

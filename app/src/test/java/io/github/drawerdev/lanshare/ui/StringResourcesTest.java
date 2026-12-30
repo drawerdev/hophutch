@@ -2,6 +2,7 @@
 package io.github.drawerdev.lanshare.ui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -59,6 +60,19 @@ public class StringResourcesTest {
             }
         }
         return result;
+    }
+
+    @Test
+    public void testEncryptionStringsAreInBothLanguages() throws Exception {
+        String[] names = {"link_pinned", "link_encrypted", "link_plain", "fail_peer_unverified",
+                "fail_peer_unverified_advice", "fail_no_encryption", "fail_no_encryption_advice",
+                "btn_send_plain", "about_app_unencrypted"};
+        for (String path : new String[] {"src/main/res/values/strings.xml", "src/main/res/values-ja/strings.xml"}) {
+            Map<String, String> strings = load(path);
+            for (String name : names) {
+                assertTrue(path + " " + name, strings.containsKey("string " + name));
+            }
+        }
     }
 
     @Test

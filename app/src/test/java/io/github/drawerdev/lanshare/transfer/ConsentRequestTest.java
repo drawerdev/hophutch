@@ -81,4 +81,14 @@ public class ConsentRequestTest {
         Assert.assertSame(session, request.getSession());
         Assert.assertEquals(TransferSession.STATE_WAITING_APPROVAL, session.getState());
     }
+
+    @Test
+    public void encryptionIsKeptByTheSession() {
+        TransferSession session = new TransferSession("192.168.0.5", "Phone", true, null);
+        ConsentRequest request = ConsentRequest.forFiles(session);
+        Assert.assertFalse(request.isEncrypted());
+        request.setEncrypted(true);
+        Assert.assertTrue(request.isEncrypted());
+        Assert.assertTrue(session.isEncrypted());
+    }
 }

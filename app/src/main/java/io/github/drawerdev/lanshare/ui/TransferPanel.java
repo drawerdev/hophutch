@@ -46,6 +46,11 @@ final class TransferPanel {
 
         void otherPeer(TransferSession session);
 
+        /** Sends again, this once, without encryption. */
+        void sendWithoutEncryption(TransferSession session);
+
+        boolean isShortScreen();
+
         void receiveMore();
 
         void endReceiving();
@@ -72,6 +77,8 @@ final class TransferPanel {
     private final IconView mark;
     private final TextView title;
     private final TextView line;
+    private final TextView link;
+    private final Button plain;
     private final ProgressBar bar;
     private final View numbers;
     private final TextView percent;
@@ -97,6 +104,8 @@ final class TransferPanel {
         mark = (IconView) activity.findViewById(R.id.tr_mark);
         title = (TextView) activity.findViewById(R.id.tr_title);
         line = (TextView) activity.findViewById(R.id.tr_line);
+        link = (TextView) activity.findViewById(R.id.tr_link);
+        plain = (Button) activity.findViewById(R.id.tr_plain);
         bar = (ProgressBar) activity.findViewById(R.id.tr_bar);
         numbers = activity.findViewById(R.id.tr_numbers);
         percent = (TextView) activity.findViewById(R.id.tr_percent);
@@ -118,6 +127,12 @@ final class TransferPanel {
             @Override
             public void onClick(View v) {
                 onSecondary();
+            }
+        });
+        plain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                TransferPanel.this.host.sendWithoutEncryption(session);
             }
         });
     }
@@ -155,6 +170,7 @@ final class TransferPanel {
 
     void render(TransferSession s) {
         session = s;
+        plain.setVisibility(View.GONE);
         ReceivedGroup group = s.isIncoming() ? host.receivedGroup() : null;
         showGroups(group == null ? Collections.<TransferSession>emptyList()
                 : !s.isFinished() ? group.without(s)
@@ -195,6 +211,7 @@ final class TransferPanel {
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         line.setText(bold);
+        showLink(s);
         showText(detail, summary(activity, s));
         showText(note, null);
         buttons(null, R.string.cancel_send, "btn_outline_danger");
@@ -207,6 +224,8 @@ final class TransferPanel {
                 : s.isIncoming() ? R.string.receiving_title : R.string.sending_title));
         setText(line, activity.getString(s.isIncoming() ? R.string.receiving_from : R.string.sending_to,
                 s.getRemoteAlias()));
+        // The receiving side is told in the question and in the result
+        showLink(s.isIncoming() ? null : s);
         if (arriving) {
             showText(detail, summary(activity, s));
         } else {
@@ -237,6 +256,7 @@ final class TransferPanel {
         mark(true);
         setText(title, activity.getString(R.string.sent_title));
         setText(line, s.getRemoteAlias());
+        showLink(s);
         showText(detail, summary(activity, s));
         showText(note, null);
         buttons(activity.getString(R.string.btn_finish), R.string.btn_send_more, "btn_outline_info");
@@ -248,20 +268,31 @@ final class TransferPanel {
         int[] text = UiLogic.failureText(s.getFailure());
         setText(title, activity.getString(text[0], s.getCompletedCount(), s.getItemCount()));
         setText(line, activity.getString(text[1]));
+        showLink(null);
         showText(detail, null);
         showText(note, null);
         buttons(activity.getString(R.string.btn_retry), R.string.btn_other_peer, "btn_outline_info");
+        if (UiLogic.offersPlain(s.getFailure())) {
+            plain.setVisibility(View.VISIBLE);
+            if (host.isShortScreen()) {
+                // Room for the third button
+                mark.setVisibility(View.GONE);
+            }
+        }
     }
 
     private void renderReceived(TransferSession s) {
         int done = s.getCompletedCount();
         renderResult(done, s.getItemCount(), Collections.singletonList(s));
+        showLink(s);
         fillItems(s, done);
     }
 
     /** One result for several senders; the files are listed per sender in tr_groups. */
     private void renderReceivedTogether(ReceivedGroup group) {
         renderResult(group.getCompletedCount(), group.getItemCount(), group.getSessions());
+        // Each sender's heading says how its transfer was connected
+        showLink(null);
         items.setVisibility(View.GONE);
     }
 
@@ -331,9 +362,18 @@ final class TransferPanel {
             return headline(activity, s);
         }
         int done = s.getCompletedCount();
-        return done == s.getItemCount()
+        String heading = done == s.getItemCount()
                 ? activity.getString(R.string.receiving_from, s.getRemoteAlias())
                 : activity.getString(R.string.received_from_some, s.getRemoteAlias(), done, s.getItemCount());
+        int how = UiLogic.linkText(s.getLink());
+        return how == 0 ? heading
+                : heading + activity.getString(R.string.dot_separator) + activity.getString(how);
+    }
+
+    /** How the session is connected, under the name; nothing for null or while unknown. */
+    private void showLink(TransferSession s) {
+        int how = s == null ? 0 : UiLogic.linkText(s.getLink());
+        showText(link, how == 0 ? null : activity.getString(how));
     }
 
     private void fillItems(TransferSession s, int done) {
@@ -484,6 +524,7 @@ final class TransferPanel {
         }
         title.setGravity(gravity);
         line.setGravity(gravity);
+        link.setGravity(gravity);
         detail.setGravity(gravity);
     }
 

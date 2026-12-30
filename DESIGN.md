@@ -39,11 +39,11 @@
 
 ## 2. セキュリティ設計：LAN 内 HTTP/1.1 の代替多層防御モデル
 
-### 2.1 TLS/HTTPS 直結を主軸としない技術的理由
+### 2.1 ブラウザ向けに TLS を使わない理由
 
-1. **API 9 標準 TLS スタックの限界**: Android 2.3（API 9）の標準 TLS は TLS 1.0 までしか対応しておらず、2026 年現在のモダンブラウザや最新 OS から接続不能。
-2. **外部 TLS ライブラリの排除**: BouncyCastle などを同梱すると Dalvik の 64K DEX 上限および LinearAlloc 5MB 上限を圧迫し、Gingerbread 実機でインストーラ破損を起こす。
-3. **ブラウザ UX の阻害**: 自己署名証明書による「安全ではありません」全画面警告を排除し、相手端末に特別な知識や設定変更を求めない。
+1. **ブラウザ UX の阻害**: 自己署名証明書では「安全ではありません」の全画面の警告が出る。相手の端末に特別な知識や設定変更を求めないため、ブラウザとは平文の HTTP でやりとりする。
+2. **古い端末と外部ライブラリ**: Android 2.3（API 9）の標準の TLS は TLS 1.0 までで、今のブラウザとつながらない。BouncyCastle などの外部の TLS ライブラリは、Dalvik の 64K DEX 上限と LinearAlloc 5MB 上限を圧迫するので足さない。アプリどうしの暗号化（§2.3）は、OS の TLS を使える版だけで行う。
+3. **LocalSend との互換モード**も平文のまま。
 
 ### 2.2 代替多層防御モデル
 
@@ -67,6 +67,18 @@
    - `Host` ヘッダがバインド中のローカル IP または `localhost` / `127.0.0.1` と一致しない場合は `403 Forbidden`。
 6. **ファイル名サニタイズ (`FilenameSanitizer`)**:
    - `../`, `..\`, NULL バイト, 制御文字, OS 予約文字を除去し、単一ファイル名へ正規化。重複時は `name (1).ext` に自動採番。
+
+### 2.3 アプリどうしの暗号化（1.1.0 から）
+
+1. **方式**: TLS 1.2 と 1.3 だけ。OS の標準の TLS を使う。証明書は自己署名で、アプリの起動ごとに作り、保存しない（`core/SelfSignedCert`）。
+2. **対象の版**: Android 4.1（API 16）以上（`core/TlsSupport`）。**4.1.1 は除く**（Heartbleed）。4.1〜4.3 は OS の乱数が弱いので、TLS を使う前に直す（`core/LegacyRandomFix`）。直せなければ暗号化しない。
+3. **口**: 平文の口はそのまま残し、空いているポートに暗号化の口を開いて、`/api/info` の `tlsPort` で知らせる。暗号化の口で受ける道は `GET /api/info`・`POST /api/p2p/prepare`・`POST /api/upload-raw` だけ。送る側は承認の分と合わせて 2 本の接続を使い、ファイルは何個でも 1 本の接続で続けて送る。
+4. **許可は口ごと**: 承認のあとに出す許可は、出した口でだけ使える（`core/UploadGrants`）。
+5. **QR の指紋**: QR には `/?pin=<PIN>-<証明書の指紋 22 文字>` を入れる（PIN を入れない設定では `-` の前が空）。画面に文字で出すアドレスには入れない。指紋があるときは、証明書が合うまで何も送らない。1.0.0 はこの QR を読めて、平文で送る。
+6. **送り方**（`core/LinkPolicy`）: 自分が対応しなければ平文。指紋があれば、暗号化して確認する（相手が対応しないと答えたら送らない）。指紋が無ければ、相手に `tlsPort` があれば暗号化、無ければ平文。
+7. **平文に自動で落とさない**: 相手に聞けなかった、つながらない、握手できないときは失敗にする。指紋が無い相手で暗号化してつなげないときだけ「暗号化なしで送る」を出し、押したその 1 回だけ平文で送る。指紋が無いときも、1 回の送りの中で証明書が変わったら断る。
+8. **画面**: 「暗号化・相手を QR で確認済み」は握手と照合が済んでから出す。
+9. **防げないこと**: 一覧やアドレスで相手を選んだときは、相手を確かめない。間に割り込む者は、自分の証明書を出して中身を読むことも、「対応しない」と答えを書き換えて平文にさせること（画面には「暗号化なし」と出る）もできる。相手を確かめたいときは QR を読む。
 
 ---
 
@@ -113,12 +125,15 @@ io.github.drawerdev.lanshare
 │   ├── HttpRequestParser.java          // HTTP/1.1 リクエスト・ヘッダ・Cookie・Host/Origin 検証
 │   ├── MultipartStreamParser.java      // 8KB〜32KB 固定バッファ multipart/form-data ストリームパーサ
 │   ├── JsonMini.java                   // 軽量 JSON エンコーダ/デコーダ
+│   ├── LinkPolicy.java                 // アプリどうしの送り方（暗号化・確認・送らない・平文）の判断
+│   ├── TlsSupport.java                 // 暗号化を使う Android の版（§2.3。ほかに証明書・指紋・TLS の設定の部品）
 │   ├── ContentDisposition.java         // ダウンロードのファイル名ヘッダー（ASCII の代わりの名前＋RFC 5987）
 │   └── PortalHtmlBuilder.java          // 単一自己完結 HTML/CSS/JS ポータル（古いブラウザ対応は §5.3）
 │
 ├── net/                                // ★ Android ネットワーク・プロトコル層
 │   ├── HttpPortalServer.java           // ServerSocket + スレッドプール HTTP/1.1 サーバー
 │   ├── DirectHttpClient.java           // 生 Socket HTTP/1.1 送信クライアント
+│   ├── PeerLink.java                   // 相手への接続（平文か TLS。§2.3）
 │   ├── PeerConnection.java             // 返事を待たせている相手がまだ居るかを調べる
 │   ├── RangeFileSender.java            // Range (206) 対応ファイル送信（32bit off_t ガード）
 │   ├── ActivityOutput.java             // ブラウザへ送っている間を「使用中」と知らせる
@@ -130,6 +145,7 @@ io.github.drawerdev.lanshare
 ├── transfer/                           // ★ 転送セッション・バックグラウンド管理
 │   ├── TransferSession.java            // 転送状態・キュー・進捗・キャンセル
 │   ├── TransferItem.java               // ファイルメタデータ（Uri, File, サイズ, MIME）
+│   ├── SendRoute.java                  // 相手の tlsPort を聞いて接続の形を決める
 │   ├── ReceivedGroup.java              // まとめて出す受け取りの選び方と合計
 │   ├── ConsentRequest.java             // 承認の質問の中身（ファイルまたはテキストの抜粋・不変）
 │   ├── ConsentNotifier.java            // 画面が裏のときの承認通知（ID 1002）

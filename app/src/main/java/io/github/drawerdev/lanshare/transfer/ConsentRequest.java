@@ -10,7 +10,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * What the user is asked to approve: incoming files or incoming text. Immutable.
+ * What the user is asked to approve: incoming files or incoming text. Immutable, except for what its
+ * session records.
  * A text request also holds the finished incoming session with the full text in memory,
  * which is listed only when approved. Only the short preview is shown in the question.
  */
@@ -107,6 +108,15 @@ public final class ConsentRequest {
     /** The incoming session: the files to receive, or the already completed text. */
     public TransferSession getSession() {
         return session;
+    }
+
+    /** Whether the request arrived over an encrypted connection; kept by the session. */
+    public boolean isEncrypted() {
+        return session.isEncrypted();
+    }
+
+    public void setEncrypted(boolean encrypted) {
+        session.setEncrypted(encrypted);
     }
 
     public String getRemoteAddress() {

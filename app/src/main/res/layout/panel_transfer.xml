@@ -38,6 +38,13 @@
     android:id="@+id/tr_line"
     android:layout_marginTop="8dp" />
 
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tr_link"
+    android:layout_marginTop="2dp"
+    android:visibility="gone" />
+
 <ProgressBar
     android:id="@+id/tr_bar"
     style="?android:attr/progressBarStyleHorizontal"
@@ -113,6 +120,13 @@
     android:paddingLeft="4dp"
     android:paddingRight="4dp" />
 </LinearLayout>
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/tr_plain"
+    android:tag="btn_outline"
+    android:text="@string/btn_send_plain"
+    android:visibility="gone" />
 
 <TextView
     style="@style/Caption"

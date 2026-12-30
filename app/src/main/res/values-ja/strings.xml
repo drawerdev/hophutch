@@ -155,6 +155,14 @@
     <string name="fail_lost_advice">Wi-Fi を確かめて、もう一度送ってください。</string>
     <string name="fail_partial">一部だけ送れました（%1$d / %2$d 個）</string>
     <string name="fail_partial_advice">もう一度送ると、全部を送り直します。</string>
+    <string name="link_pinned">暗号化・相手を QR で確認済み</string>
+    <string name="link_encrypted">暗号化</string>
+    <string name="link_plain">暗号化なし</string>
+    <string name="fail_peer_unverified">相手を確かめられませんでした</string>
+    <string name="fail_peer_unverified_advice">相手の画面の QR を読み直してください。</string>
+    <string name="fail_no_encryption">暗号化してつなげませんでした</string>
+    <string name="fail_no_encryption_advice">もう一度送るか、暗号化なしで送ってください。</string>
+    <string name="btn_send_plain">暗号化なしで送る</string>
     <string name="fail_other">送れませんでした</string>
     <string name="fail_other_advice">もう一度送ってください。</string>
     <plurals name="received_all">
@@ -250,7 +258,7 @@
     <string name="about_official_warning">ここ以外から入れたものは、偽物の可能性があります。</string>
     <string name="about_app_heading">このアプリについて</string>
     <string name="about_app_promise">同じ Wi-Fi・LAN の端末とだけ通信します。インターネットのサーバーは使いません。広告・追跡なし。</string>
-    <string name="about_app_unencrypted">通信は暗号化されません。信用できる Wi-Fi で使ってください。</string>
+    <string name="about_app_unencrypted">アプリどうしは暗号化します（Android 4.1 以上、1.1 以上）。ブラウザ・LocalSend とは暗号化されません。信用できる Wi-Fi で使ってください。</string>
     <string name="about_report_heading">問題の報告</string>
     <string name="about_report_desc">エラー報告に入るのは、アプリの版・Android の版・機種名だけです。</string>
     <string name="about_report_copy">エラー報告をコピー</string>

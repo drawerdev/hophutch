@@ -28,6 +28,16 @@ public class TransferSession {
     public static final int FAIL_LOST = 6;
     public static final int FAIL_PARTIAL = 7;
     public static final int FAIL_OTHER = 8;
+    /** The QR code promised this peer's certificate, and it could not be checked. */
+    public static final int FAIL_PEER_UNVERIFIED = 9;
+    /** The peer offers encryption, but no encrypted connection could be made. */
+    public static final int FAIL_NO_ENCRYPTION = 10;
+
+    /** How the transfer is connected. */
+    public static final int LINK_UNKNOWN = 0;
+    public static final int LINK_PINNED = 1;
+    public static final int LINK_ENCRYPTED = 2;
+    public static final int LINK_PLAIN = 3;
 
     private final String sessionId;
     private final String remoteAddress;
@@ -42,6 +52,7 @@ public class TransferSession {
     private volatile int currentItemIndex = 0;
     private volatile String errorMessage = null;
     private volatile int failure = FAIL_NONE;
+    private volatile int link;
     private long waitStartNanos = 0;
     private long waitTotalMs = -1;
 
@@ -59,6 +70,8 @@ public class TransferSession {
         this.remoteAddress = remoteAddress != null ? remoteAddress : "unknown";
         this.remoteAlias = remoteAlias != null && remoteAlias.length() > 0 ? remoteAlias : "Unknown Device";
         this.isIncoming = isIncoming;
+        // What arrives is plain unless the encrypted port says otherwise
+        this.link = isIncoming ? LINK_PLAIN : LINK_UNKNOWN;
         this.items = items != null ? new ArrayList<TransferItem>(items) : new ArrayList<TransferItem>();
 
         long sum = 0;
@@ -82,6 +95,24 @@ public class TransferSession {
 
     public boolean isIncoming() {
         return isIncoming;
+    }
+
+    /** One of the LINK_ values. */
+    public int getLink() {
+        return link;
+    }
+
+    public void setLink(int link) {
+        this.link = link;
+    }
+
+    /** Whether the transfer goes over an encrypted connection. */
+    public boolean isEncrypted() {
+        return link == LINK_ENCRYPTED || link == LINK_PINNED;
+    }
+
+    public void setEncrypted(boolean encrypted) {
+        this.link = encrypted ? LINK_ENCRYPTED : LINK_PLAIN;
     }
 
     public List<TransferItem> getItems() {

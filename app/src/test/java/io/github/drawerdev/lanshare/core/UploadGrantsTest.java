@@ -207,4 +207,25 @@ public class UploadGrantsTest {
         g.revoke(null);
         assertNull(g.check(t, IP));
     }
+
+    @Test
+    public void encryptedGrantDoesNotPassTheUnencryptedPort() {
+        UploadGrants g = new UploadGrants(new FakeClock());
+        String t = g.issue(IP, names("a.txt"), true);
+        assertNull(g.check(t, IP));
+        assertNull(g.check(t, IP, false));
+        assertFalse(g.consume(t, IP, "a.txt"));
+        assertFalse(g.consume(t, IP, "a.txt", false));
+        assertNotNull(g.check(t, IP, true));
+        assertTrue(g.consume(t, IP, "a.txt", true));
+    }
+
+    @Test
+    public void unencryptedGrantDoesNotPassTheEncryptedPort() {
+        UploadGrants g = new UploadGrants(new FakeClock());
+        String t = g.issue(IP, "a.txt");
+        assertNull(g.check(t, IP, true));
+        assertFalse(g.consume(t, IP, "a.txt", true));
+        assertTrue(g.consume(t, IP, "a.txt"));
+    }
 }

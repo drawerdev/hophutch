@@ -43,6 +43,7 @@ import io.github.drawerdev.lanshare.compat.OpenFile;
 import io.github.drawerdev.lanshare.compat.TetherSettings;
 import io.github.drawerdev.lanshare.core.ConsentQueue;
 import io.github.drawerdev.lanshare.core.PeerQrParser;
+import io.github.drawerdev.lanshare.core.PeerQrUrl;
 import io.github.drawerdev.lanshare.core.ReceivedText;
 import io.github.drawerdev.lanshare.core.Utf8;
 import io.github.drawerdev.lanshare.net.LocalIpResolver;
@@ -262,9 +263,9 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         pickup = state.getBoolean(STATE_PICKUP);
         openMode = state.getInt(STATE_OPEN, UiLogic.OPEN_NEW);
         String[] peer = state.getStringArray(STATE_PEER);
-        if (peer != null && peer.length == 5) {
+        if (peer != null && peer.length == 6) {
             preferredPeer = new DiscoveryPort.DiscoveredPeer(peer[0], peer[1], peer[2],
-                    Integer.parseInt(peer[3]), Boolean.parseBoolean(peer[4]));
+                    Integer.parseInt(peer[3]), Boolean.parseBoolean(peer[4]), peer[5]);
         }
         String id = state.getString(STATE_SESSION);
         List<TransferSession> sessions = engine.getVisibleSessions();
@@ -290,7 +291,8 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         }
         if (preferredPeer != null) {
             state.putStringArray(STATE_PEER, new String[]{preferredPeer.id, preferredPeer.name, preferredPeer.ip,
-                    String.valueOf(preferredPeer.port), String.valueOf(preferredPeer.isLocalSend)});
+                    String.valueOf(preferredPeer.port), String.valueOf(preferredPeer.isLocalSend),
+                    preferredPeer.fingerprint});
         }
     }
 
@@ -794,7 +796,8 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         return m.widthPixels > m.heightPixels;
     }
 
-    private boolean isShortScreen() {
+    @Override
+    public boolean isShortScreen() {
         DisplayMetrics m = getResources().getDisplayMetrics();
         return m.heightPixels / m.density < SHORT_SCREEN_DP;
     }
@@ -1089,6 +1092,11 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
                 DiscoveryPort.DiscoveredPeer p = peers.get(i);
                 if (p.id.equals(preferredPeer.id) || (p.ip.equals(preferredPeer.ip) && p.port == preferredPeer.port)) {
                     first = p.id;
+                    if (preferredPeer.fingerprint != null) {
+                        // Known from its QR code: sending on must not drop that check
+                        peers.set(i, new DiscoveryPort.DiscoveredPeer(p.id, p.name, p.ip, p.port, false,
+                                preferredPeer.fingerprint));
+                    }
                 }
             }
             if (first == null) {
@@ -1136,7 +1144,8 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
                 kind += getString(R.string.dot_separator) + p.ip;
             }
             kinds.add(kind);
-            keys.add(p.id + '\n' + p.name + '\n' + p.ip + '\n' + p.port + '\n' + kind);
+            // The fingerprint too: a kept row would go on sending with the old one
+            keys.add(p.id + '\n' + p.name + '\n' + p.ip + '\n' + p.port + '\n' + kind + '\n' + p.fingerprint);
         }
         // Rebuilding a row would cancel a press in progress, so the unchanged ones at the top stay
         int keep = UiLogic.commonPrefix(peerKeys, keys);
@@ -1195,7 +1204,13 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     }
 
     private DiscoveryPort.DiscoveredPeer manualPeer(String ip, int port) {
-        return new DiscoveryPort.DiscoveredPeer("manual_" + ip + "_" + port, ip, ip, port, port == 53317);
+        return manualPeer(ip, port, null);
+    }
+
+    private DiscoveryPort.DiscoveredPeer manualPeer(String ip, int port, String fingerprint) {
+        // A fingerprint means PocketHop: LocalSend would not check it
+        return new DiscoveryPort.DiscoveredPeer("manual_" + ip + "_" + port, ip, ip, port,
+                fingerprint == null && port == 53317, fingerprint);
     }
 
     private AlertDialog.Builder dialogBuilder() {
@@ -1253,7 +1268,7 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         builder.setPositiveButton(R.string.btn_yes, new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                startSend(manualPeer(endpoint.ip, endpoint.port));
+                startSend(manualPeer(endpoint.ip, endpoint.port, endpoint.fingerprint));
             }
         });
         builder.setNegativeButton(R.string.btn_cancel, null);
@@ -1418,10 +1433,10 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     }
 
     private void renderQr(String ip, boolean tethered) {
-        StringBuilder url = new StringBuilder("http://").append(ip).append(':').append(engine.getServerPort());
-        if (prefs.getBoolean(KEY_PIN_IN_QR, false) && engine.isPinRequired()) {
-            url.append("/?pin=").append(engine.getPin());
-        }
+        String pin = prefs.getBoolean(KEY_PIN_IN_QR, false) && engine.isPinRequired() ? engine.getPin() : null;
+        // The address shown as text stays short; only the code carries the fingerprint
+        String url = PeerQrUrl.build(ip, engine.getServerPort(), pin, null);
+        String content = PeerQrUrl.build(ip, engine.getServerPort(), pin, engine.getTlsFingerprint());
         ((TextView) findViewById(R.id.tv_url)).setText(url);
 
         DisplayMetrics m = getResources().getDisplayMetrics();
@@ -1435,14 +1450,15 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         } else {
             target = (int) Math.min(m.widthPixels * 0.6, 220 * m.density);
         }
-        target = Math.max(110, target);
+        // 111 gives a code with a fingerprint (33 modules and a margin of 2) 3 pixels per module
+        target = Math.max(111, target);
 
-        String key = url.toString() + ' ' + target;
+        String key = content + ' ' + target;
         if (key.equals(qrKey)) {
             return;
         }
         ImageView image = (ImageView) findViewById(R.id.iv_qr);
-        Bitmap qr = QrBitmapHelper.createQrBitmap(url.toString(), target);
+        Bitmap qr = QrBitmapHelper.createQrBitmap(content, target);
         if (qr != null) {
             // Already in screen pixels: a changed display size must not stretch it
             qr.setDensity(Bitmap.DENSITY_NONE);
@@ -1530,6 +1546,22 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         TransferSession next = activeSend();
         if (next == null) {
             next = engine.sendFilesToPeer(peer, session.getItems());
+        }
+        if (next != null) {
+            showSession(next);
+        }
+    }
+
+    @Override
+    public void sendWithoutEncryption(TransferSession session) {
+        DiscoveryPort.DiscoveredPeer peer = engine.getPeer(session);
+        if (peer == null) {
+            otherPeer(session);
+            return;
+        }
+        TransferSession next = activeSend();
+        if (next == null) {
+            next = engine.sendFilesToPeer(peer, session.getItems(), true);
         }
         if (next != null) {
             showSession(next);
@@ -1787,8 +1819,14 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     }
 
     private void updateConsentTime() {
-        ((TextView) findViewById(R.id.tv_consent_from)).setText(getString(R.string.consent_address_time,
-                shownConsent.getPayload().getRemoteAddress(), engine.getConsentSecondsLeft(shownConsent)));
+        ConsentRequest request = shownConsent.getPayload();
+        String text = getString(R.string.consent_address_time, request.getRemoteAddress(),
+                engine.getConsentSecondsLeft(shownConsent));
+        int how = UiLogic.linkText(request.getSession().getLink());
+        if (how != 0) {
+            text += getString(R.string.dot_separator) + getString(how);
+        }
+        ((TextView) findViewById(R.id.tv_consent_from)).setText(text);
     }
 
     private void fillConsentOverlay(ConsentRequest request) {
@@ -1849,10 +1887,10 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     }
 
     private void hideKeyboard() {
-        View focus = getCurrentFocus();
+        // Not the focused view: the one the keyboard belongs to may just have been hidden
         InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (focus != null && imm != null) {
-            imm.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        if (imm != null) {
+            imm.hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
         }
     }
 

@@ -2,6 +2,7 @@
 package io.github.drawerdev.lanshare.transfer;
 
 import android.content.Context;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import io.github.drawerdev.lanshare.R;
@@ -10,13 +11,17 @@ import io.github.drawerdev.lanshare.compat.DiscoveryPort;
 import io.github.drawerdev.lanshare.core.SubnetScanPlan;
 import io.github.drawerdev.lanshare.core.ConsentQueue;
 import io.github.drawerdev.lanshare.core.JsonMini;
+import io.github.drawerdev.lanshare.core.LinkPolicy;
+import io.github.drawerdev.lanshare.core.TlsSupport;
 import io.github.drawerdev.lanshare.core.PeerNames;
 import io.github.drawerdev.lanshare.core.Utf8;
 import io.github.drawerdev.lanshare.net.DirectHttpClient;
 import io.github.drawerdev.lanshare.net.HttpPortalServer;
 import io.github.drawerdev.lanshare.net.LocalIpResolver;
 import io.github.drawerdev.lanshare.net.LocalSendV2Compat;
+import io.github.drawerdev.lanshare.net.PeerLink;
 import io.github.drawerdev.lanshare.net.SubnetScanner;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -257,6 +262,11 @@ public class TransferEngine {
         }
     }
 
+    /** Fingerprint of this device's encrypted port, or null when it has none. */
+    public String getTlsFingerprint() {
+        return httpServer.getTlsFingerprint();
+    }
+
     public String getPin() {
         return httpServer.getCurrentPin();
     }
@@ -455,7 +465,16 @@ public class TransferEngine {
     // Sending Files to Discovered Peer
 
     /** Returns the new session, or null when there is nothing to send. */
-    public TransferSession sendFilesToPeer(final DiscoveryPort.DiscoveredPeer peer, final List<TransferItem> items) {
+    public TransferSession sendFilesToPeer(DiscoveryPort.DiscoveredPeer peer, List<TransferItem> items) {
+        return sendFilesToPeer(peer, items, false);
+    }
+
+    /**
+     * @param allowPlain the user chose to send this once without encryption; a peer known from its
+     *                   QR code is not affected
+     */
+    public TransferSession sendFilesToPeer(final DiscoveryPort.DiscoveredPeer peer, final List<TransferItem> items,
+            final boolean allowPlain) {
         if (peer == null || items == null || items.isEmpty()) {
             return null;
         }
@@ -478,7 +497,7 @@ public class TransferEngine {
             @Override
             public void run() {
                 try {
-                    executeSendToPeer(peer, session);
+                    executeSendToPeer(peer, session, allowPlain);
                 } finally {
                     synchronized (visibleSessions) {
                         runningSends.remove(session);
@@ -490,7 +509,8 @@ public class TransferEngine {
         return session;
     }
 
-    private void executeSendToPeer(DiscoveryPort.DiscoveredPeer peer, final TransferSession session) {
+    private void executeSendToPeer(final DiscoveryPort.DiscoveredPeer peer, final TransferSession session,
+            boolean allowPlain) {
         // Pre-measure any items with unknown size (e.g. Content URIs) so Content-Length is never 0 or -1
         for (int i = 0; i < session.getItems().size(); i++) {
             TransferItem item = session.getItems().get(i);
@@ -506,6 +526,7 @@ public class TransferEngine {
         }
 
         if (peer.isLocalSend) {
+            session.setLink(TransferSession.LINK_PLAIN);
             session.startWaiting(LOCALSEND_WAIT_MS);
             notifyProgress(session);
             localSendCompat.sendToPeer(session, new SendProgressListener(session));
@@ -514,6 +535,8 @@ public class TransferEngine {
 
         // PocketHop P2P protocol
         boolean uploading = false;
+        LinkPolicy.Mode mode = null;
+        PeerLink link = null;
         try {
             session.startWaiting(ConsentQueue.TOTAL_WAIT_MS);
             session.setState(TransferSession.STATE_WAITING_APPROVAL);
@@ -533,9 +556,39 @@ public class TransferEngine {
                     .putVal("alias", httpServer.getDeviceAlias())
                     .putVal("files", filesArr);
 
-            DirectHttpClient.HttpResponse prepResp = DirectHttpClient.sendPostJson(
-                    peer.ip, peer.port, "/api/p2p/prepare", JsonMini.toJson(prepObj), null, 60000,
-                    new SendProgressListener(session));
+            // Comes before any PeerLink: on old versions it also fixes the random number generator
+            boolean selfSupported = TlsSupport.isUsable(Build.VERSION.SDK_INT, Build.VERSION.RELEASE);
+            SendRoute route;
+            try {
+                route = SendRoute.choose(selfSupported, peer.fingerprint, allowPlain, new SendRoute.TlsPortQuery() {
+                    @Override
+                    public int read() throws IOException {
+                        return DirectHttpClient.readTlsPort(peer.ip, peer.port);
+                    }
+                });
+            } catch (IOException e) {
+                // No answer is not "no encryption": nothing is sent
+                session.fail(TransferSession.STATE_ERROR, TransferSession.FAIL_UNREACHABLE, e.getMessage());
+                return;
+            }
+            if (session.isFinished()) {
+                return; // cancelled while asking
+            }
+            mode = route.mode;
+            if (mode == LinkPolicy.Mode.REFUSE) {
+                session.fail(TransferSession.STATE_ERROR, TransferSession.FAIL_PEER_UNVERIFIED,
+                        "The peer does not offer encryption");
+                return;
+            }
+            link = route.open(peer.ip, peer.port, peer.fingerprint, session, new Runnable() {
+                @Override
+                public void run() {
+                    notifyProgress(session);
+                }
+            });
+
+            DirectHttpClient.HttpResponse prepResp = link.postJson("/api/p2p/prepare", JsonMini.toJson(prepObj),
+                    null, 60000, new SendProgressListener(session));
 
             if (session.isFinished()) {
                 return; // cancelled while waiting
@@ -588,9 +641,8 @@ public class TransferEngine {
                 InputStream in = null;
                 try {
                     in = ApiCompat.getStoragePort().openInputStream(context, item.getUriOrFile());
-                    DirectHttpClient.HttpResponse uploadResp = DirectHttpClient.sendPostStream(
-                            peer.ip, peer.port, path, in, item.getSize(), item.getMimeType(), null, 60000,
-                            new SendProgressListener(session));
+                    DirectHttpClient.HttpResponse uploadResp = link.postStream(path, in, item.getSize(),
+                            item.getMimeType(), null, 60000, new SendProgressListener(session));
 
                     lastStatus = uploadResp.statusCode;
                     if (uploadResp.statusCode == 200) {
@@ -619,8 +671,10 @@ public class TransferEngine {
                 session.setState(TransferSession.STATE_COMPLETED);
             }
         } catch (Throwable t) {
-            int failure = SendFailures.failureForException(t, uploading, session.getCompletedCount());
+            int failure = SendFailures.failureForException(t, uploading, session.getCompletedCount(), mode);
             session.fail(SendFailures.stateFor(failure), failure, t.getMessage());
+        } finally {
+            Utf8.closeQuietly(link);
         }
     }
 
@@ -647,7 +701,8 @@ public class TransferEngine {
     /** At most one delivery per session every 200 ms; state changes and the end always get through. */
     private void notifyProgress(final TransferSession session) {
         lastActivityTimeMs = System.currentTimeMillis();
-        int state = session.getState();
+        // A change of the connection shown is delivered like a change of state
+        int state = session.getState() * 10 + session.getLink();
         long now = System.nanoTime() / 1000000L;
         synchronized (lastProgress) {
             long[] last = lastProgress.get(session);

@@ -11,7 +11,9 @@ import java.util.Map;
  * Write permissions handed out after the user approved an incoming transfer.
  * A grant is bound to the client IP it was issued to and to the approved file names
  * (a multiset: each name can be used once per occurrence). It is used up name by name
- * and expires after {@link #IDLE_TIMEOUT_MS} without a successful use. Thread-safe, Android-free.
+ * and expires after {@link #IDLE_TIMEOUT_MS} without a successful use. It is also bound to the
+ * kind of port it was issued on, encrypted or not. The methods without that flag mean the
+ * unencrypted port. Thread-safe, Android-free.
  */
 public final class UploadGrants {
 
@@ -25,12 +27,14 @@ public final class UploadGrants {
     public static final class Grant {
         private final Object lock;        // the owning UploadGrants lock
         private final String clientIp;
+        private final boolean encrypted;
         private final List<String> names; // guarded by lock
         private long lastUsed;            // guarded by lock
 
-        Grant(Object lock, String clientIp, List<String> names, long now) {
+        Grant(Object lock, String clientIp, boolean encrypted, List<String> names, long now) {
             this.lock = lock;
             this.clientIp = clientIp;
+            this.encrypted = encrypted;
             this.names = names;
             this.lastUsed = now;
         }
@@ -65,43 +69,63 @@ public final class UploadGrants {
 
     /** Issues a grant for a single file name. */
     public String issue(String clientIp, String fileName) {
+        return issue(clientIp, fileName, false);
+    }
+
+    public String issue(String clientIp, String fileName, boolean encrypted) {
         List<String> one = new ArrayList<String>();
         one.add(fileName);
-        return issue(clientIp, one);
+        return issue(clientIp, one, encrypted);
     }
 
     /** Issues a new random token for the given approved (sanitized) names. */
     public String issue(String clientIp, List<String> fileNames) {
-        return issue(SecureTokenGenerator.generateSessionToken(), clientIp, fileNames);
+        return issue(clientIp, fileNames, false);
+    }
+
+    public String issue(String clientIp, List<String> fileNames, boolean encrypted) {
+        return issue(SecureTokenGenerator.generateSessionToken(), clientIp, fileNames, encrypted);
     }
 
     /** Registers the given token (useful for tests). */
     public String issue(String token, String clientIp, List<String> fileNames) {
+        return issue(token, clientIp, fileNames, false);
+    }
+
+    public String issue(String token, String clientIp, List<String> fileNames, boolean encrypted) {
         synchronized (grants) {
             long now = clock.nowMillis();
             purgeExpired(now);
-            grants.put(token, new Grant(grants, clientIp, new ArrayList<String>(fileNames), now));
+            grants.put(token, new Grant(grants, clientIp, encrypted, new ArrayList<String>(fileNames), now));
         }
         return token;
     }
 
     /**
-     * Returns the grant when the token exists, belongs to this IP, is not expired and still
-     * has names left; else null. Does not use anything up.
+     * Returns the grant when the token exists, belongs to this IP and kind of port, is not expired
+     * and still has names left; else null. Does not use anything up.
      */
     public Grant check(String token, String clientIp) {
+        return check(token, clientIp, false);
+    }
+
+    public Grant check(String token, String clientIp, boolean encrypted) {
         synchronized (grants) {
-            return lookup(token, clientIp);
+            return lookup(token, clientIp, encrypted);
         }
     }
 
     /** Uses up one occurrence of fileName. Same checks as {@link #check}. */
     public boolean consume(String token, String clientIp, String fileName) {
+        return consume(token, clientIp, fileName, false);
+    }
+
+    public boolean consume(String token, String clientIp, String fileName, boolean encrypted) {
         if (fileName == null) {
             return false;
         }
         synchronized (grants) {
-            Grant g = lookup(token, clientIp);
+            Grant g = lookup(token, clientIp, encrypted);
             if (g == null) {
                 return false;
             }
@@ -132,7 +156,7 @@ public final class UploadGrants {
     }
 
     // Caller holds the grants lock.
-    private Grant lookup(String token, String clientIp) {
+    private Grant lookup(String token, String clientIp, boolean encrypted) {
         if (token == null || clientIp == null) {
             return null;
         }
@@ -144,7 +168,7 @@ public final class UploadGrants {
             grants.remove(token);
             return null;
         }
-        if (!clientIp.equals(g.clientIp) || g.names.isEmpty()) {
+        if (!clientIp.equals(g.clientIp) || encrypted != g.encrypted || g.names.isEmpty()) {
             return null;
         }
         return g;

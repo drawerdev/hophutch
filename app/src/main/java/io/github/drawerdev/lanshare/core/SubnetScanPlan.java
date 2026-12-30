@@ -84,6 +84,26 @@ public final class SubnetScanPlan {
         }
     }
 
+    /**
+     * Returns the encrypted port from an {@code /api/info} body if it belongs to PocketHop and names
+     * a valid one, else 0.
+     */
+    public static int parseTlsPort(String json) {
+        if (parsePocketHopAlias(json) == null) {
+            return 0;
+        }
+        try {
+            Object value = JsonMini.parseObject(json).get("tlsPort");
+            if (!(value instanceof Number)) {
+                return 0;
+            }
+            double port = ((Number) value).doubleValue();
+            return port >= 1 && port <= 65535 && port == Math.floor(port) ? (int) port : 0;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
     /** True for the requests devices send while looking for others. They do not keep a waiting server on. */
     public static boolean isSearch(String path) {
         return "/api/info".equals(path) || "/api/localsend/v2/register".equals(path);

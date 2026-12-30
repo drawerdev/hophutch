@@ -14,10 +14,18 @@ public interface DiscoveryPort {
         public final String ip;
         public final int port;
         public final boolean isLocalSend;
+        /** Certificate fingerprint read from the peer's QR code, or null. */
+        public final String fingerprint;
         public long lastSeenMs;
 
         public DiscoveredPeer(String id, String name, String ip, int port, boolean isLocalSend) {
+            this(id, name, ip, port, isLocalSend, null);
+        }
+
+        public DiscoveredPeer(String id, String name, String ip, int port, boolean isLocalSend,
+                String fingerprint) {
             this.id = id;
+            this.fingerprint = fingerprint;
             this.name = name;
             this.ip = ip;
             this.port = port;

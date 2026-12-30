@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.drawerdev.lanshare.net;
 
+import io.github.drawerdev.lanshare.core.SubnetScanPlan;
 import io.github.drawerdev.lanshare.core.Utf8;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -24,6 +25,7 @@ public final class DirectHttpClient {
 
     private static final int BUFFER_SIZE = 32768;
     private static final int CANCEL_CHECK_MS = 500;
+    private static final int INFO_TIMEOUT_MS = 5000;
 
     public interface StreamProgressListener {
         void onBytesSent(long bytesSent, long totalBytes);
@@ -72,7 +74,7 @@ public final class DirectHttpClient {
     private DirectHttpClient() {
     }
 
-    private static void connect(Socket socket, String host, int port, int timeoutMs) throws ConnectFailedException {
+    static void connect(Socket socket, String host, int port, int timeoutMs) throws ConnectFailedException {
         int timeout = Math.min(timeoutMs > 0 ? timeoutMs : 15000, MAX_CONNECT_TIMEOUT_MS);
         try {
             socket.connect(new InetSocketAddress(host, port), timeout);
@@ -107,6 +109,34 @@ public final class DirectHttpClient {
             out.flush();
 
             return parseResponse(socket.getInputStream());
+        } finally {
+            Utf8.closeQuietly(socket);
+        }
+    }
+
+    /**
+     * Asks a PocketHop peer's {@code /api/info} for its encrypted port; 0 means it has none.
+     *
+     * @throws IOException when there is no answer to read it from; that does not mean "none"
+     */
+    public static int readTlsPort(String host, int port) throws IOException {
+        Socket socket = null;
+        try {
+            socket = new Socket();
+            socket.setSoTimeout(INFO_TIMEOUT_MS);
+            connect(socket, host, port, INFO_TIMEOUT_MS);
+
+            OutputStream out = socket.getOutputStream();
+            out.write(Utf8.encode("GET /api/info HTTP/1.1\r\nHost: " + host + ":" + port
+                    + "\r\nConnection: close\r\n\r\n"));
+            out.flush();
+
+            HttpResponse response = parseResponse(socket.getInputStream());
+            String body = response.getBodyString();
+            if (response.statusCode != 200 || SubnetScanPlan.parsePocketHopAlias(body) == null) {
+                throw new IOException("Not an answer from PocketHop (HTTP " + response.statusCode + ")");
+            }
+            return SubnetScanPlan.parseTlsPort(body);
         } finally {
             Utf8.closeQuietly(socket);
         }
@@ -160,7 +190,7 @@ public final class DirectHttpClient {
     }
 
     /** Waits in short slices for the first byte of the response, then puts it back. */
-    private static InputStream awaitResponse(Socket socket, CancelSignal cancel, int timeoutMs)
+    static InputStream awaitResponse(Socket socket, CancelSignal cancel, int timeoutMs)
             throws IOException {
         PushbackInputStream in = new PushbackInputStream(socket.getInputStream(), 1);
         long deadline = System.nanoTime() + timeoutMs * 1000000L;
@@ -253,13 +283,13 @@ public final class DirectHttpClient {
         }
     }
 
-    private static void checkCancelled(StreamProgressListener listener) throws IOException {
+    static void checkCancelled(StreamProgressListener listener) throws IOException {
         if (listener instanceof CancelSignal && ((CancelSignal) listener).isCancelled()) {
             throw new InterruptedIOException("Cancelled");
         }
     }
 
-    private static HttpResponse parseResponse(InputStream in) throws IOException {
+    static HttpResponse parseResponse(InputStream in) throws IOException {
         // Read response line
         String statusLine = readLine(in);
         if (statusLine == null || statusLine.length() == 0) {

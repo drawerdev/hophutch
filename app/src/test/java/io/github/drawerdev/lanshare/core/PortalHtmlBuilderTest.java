@@ -367,4 +367,13 @@ public class PortalHtmlBuilderTest {
         Assert.assertFalse(liar.matcher("Mozilla/5.0 (Android 4.4; Mobile; rv:41.0) Gecko/41.0 Firefox/41.0").find());
         Assert.assertFalse(liar.matcher("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36").find());
     }
+
+    @Test
+    public void onlyThePartBeforeTheDashOfTheUrlPinIsUsed() {
+        for (boolean pinRequired : new boolean[] {true, false}) {
+            String html = PortalHtmlBuilder.build("en", pinRequired, "Pixel 8");
+            Assert.assertTrue(html.contains("var currentPin = (getQueryParam('pin') || '').split('-')[0]"
+                    + " || mem('sessionStorage', 'ap_pin') || '';"));
+        }
+    }
 }

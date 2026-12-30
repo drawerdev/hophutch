@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.drawerdev.lanshare.transfer;
 
+import io.github.drawerdev.lanshare.core.LinkPolicy;
 import io.github.drawerdev.lanshare.net.DirectHttpClient;
+import io.github.drawerdev.lanshare.net.PeerLink;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 
@@ -62,6 +64,24 @@ public final class SendFailures {
             return TransferSession.FAIL_NO_ANSWER;
         }
         return TransferSession.FAIL_OTHER;
+    }
+
+    /**
+     * Like {@link #failureForException(Throwable, boolean, int)}, knowing how the peer was to be
+     * connected. A wrong certificate counts at any time; a connection or handshake that fails
+     * counts only before the transfer was accepted, later it is an ordinary loss.
+     */
+    public static int failureForException(Throwable t, boolean uploading, int completed, LinkPolicy.Mode mode) {
+        if (mode == LinkPolicy.Mode.TLS_PINNED || mode == LinkPolicy.Mode.TLS_UNVERIFIED) {
+            boolean mismatch = t instanceof PeerLink.PeerMismatchException;
+            boolean noLink = !uploading && (t instanceof PeerLink.SecureConnectException
+                    || t instanceof DirectHttpClient.ConnectFailedException);
+            if (mismatch || noLink) {
+                return mode == LinkPolicy.Mode.TLS_PINNED
+                        ? TransferSession.FAIL_PEER_UNVERIFIED : TransferSession.FAIL_NO_ENCRYPTION;
+            }
+        }
+        return failureForException(t, uploading, completed);
     }
 
     /** REJECTED when the other side (or its silence) refused, ERROR otherwise. */

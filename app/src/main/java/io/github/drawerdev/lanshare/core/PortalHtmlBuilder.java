@@ -229,7 +229,8 @@ public final class PortalHtmlBuilder {
         sb.append("<script>\n");
         // Storage can throw (private mode, disabled cookies); never let it break the page
         sb.append("function mem(s, k, v) { try { var a = window[s]; if (v === undefined) return a.getItem(k); a.setItem(k, v); } catch (e) {} return null; }\n");
-        sb.append("var currentPin = getQueryParam('pin') || mem('sessionStorage', 'ap_pin') || '';\n");
+        // In a QR code URL a certificate fingerprint follows the PIN after '-'; the page needs only the PIN
+        sb.append("var currentPin = (getQueryParam('pin') || '').split('-')[0] || mem('sessionStorage', 'ap_pin') || '';\n");
         sb.append("var pinRequired = ").append(pinRequired).append(";\n");
         sb.append("var authed = !pinRequired;\n");
         sb.append("var authing = false;\n");
