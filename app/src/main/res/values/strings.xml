@@ -178,6 +178,7 @@
     <string name="btn_receive_more">Receive more</string>
     <string name="btn_end_receiving">Finish receiving</string>
     <string name="open_not_ready">It cannot be opened yet. Open it from %1$s</string>
+    <string name="files_left_out">Left out files that cannot be opened. They may have been moved or deleted.</string>
     <string name="open_no_app">No app can open this</string>
 
     <!-- Consent sheet -->

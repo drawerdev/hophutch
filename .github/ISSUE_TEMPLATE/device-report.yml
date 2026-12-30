@@ -1,5 +1,5 @@
 name: "Device report / 動作の報告"
-description: "Tell us whether PocketHop works on your phone / この機種で PocketHop が動いたかを知らせる"
+description: "Tell us whether HopHutch works on your phone / この機種で HopHutch が動いたかを知らせる"
 title: "[Device] <phone model> / Android <version>"
 labels: ["device-report"]
 body:

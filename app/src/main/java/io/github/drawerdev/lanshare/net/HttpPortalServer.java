@@ -38,6 +38,7 @@ import io.github.drawerdev.lanshare.transfer.TransferSession;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -701,8 +702,22 @@ public class HttpPortalServer {
         }
 
         String rangeHeader = req.getHeader("range");
-        RangeFileSender.sendFile(context, target.getUriOrFile(), target.getName(), target.getSize(),
-                target.getMimeType(), rangeHeader, out, null);
+        // Opened before the response begins: a listed file may no longer be there
+        InputStream in;
+        try {
+            in = ApiCompat.getStoragePort().openInputStream(context, target.getUriOrFile());
+        } catch (Throwable t) {
+            sendError(out, 404, "File not found");
+            return;
+        }
+        try {
+            RangeFileSender.sendFile(in, target.getUriOrFile(), target.getName(), target.getSize(),
+                    target.getMimeType(), rangeHeader, out, null);
+        } catch (RangeFileSender.BodyException cut) {
+            // The response has begun: only closing the connection tells the browser it failed
+        } catch (FileNotFoundException gone) {
+            sendError(out, 404, "File not found");
+        }
     }
 
     private void handleDownloadZip(OutputStream out) throws IOException {

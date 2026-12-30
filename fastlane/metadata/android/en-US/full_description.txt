@@ -1,12 +1,13 @@
-PocketHop turns one Android phone into a meeting point for all your devices. An iPhone, a PC, a BlackBerry 10 phone and a Windows Phone each open its page in a web browser, then send all kinds of files to it or fetch them from it. Only the phone in the middle needs the app, and it can run anything from Android 2.3 to 17.
+HopHutch turns one Android phone into a meeting point for all your devices. An iPhone, a PC, a BlackBerry 10 phone and a Windows Phone each open its page in a web browser, then send all kinds of files to it or fetch them from it. Only the phone in the middle needs the app, and it can run anything from Android 2.3 to 17.
 
 <b>What it does</b>
 <ul>
 <li>Sends all kinds of files: photos, videos, music, PDF, ZIP and other archives, APK, text files and more. Plain text too.</li>
-<li>Finds other phones with PocketHop nearby. If one does not show up, scan its QR code or type its address.</li>
+<li>Finds other phones with HopHutch nearby. If one does not show up, scan its QR code or type its address.</li>
 <li>Without the app on the other side: open the address, or scan the QR code, and send or fetch in the browser.</li>
 <li>Asks before anything is saved. You see who is sending and what.</li>
 <li>Can exchange with LocalSend (off by default; encryption must be turned off in LocalSend).</li>
+<li>Encrypts transfers between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1). Scan the QR code to also check that you are sending to that phone.</li>
 <li>English and Japanese.</li>
 </ul>
 
@@ -14,7 +15,7 @@ PocketHop turns one Android phone into a meeting point for all your devices. An 
 <ul>
 <li>Does not need Google Play services or a Google account.</li>
 <li>No ads, no tracking, no account. It does not use any server on the internet.</li>
-<li>Transfers are not encrypted. The PIN only keeps other people on the same Wi-Fi from opening the page by accident. Use it on a Wi-Fi you trust.</li>
+<li>Does not encrypt transfers with browsers, LocalSend, Android 2.3–4.0 or PocketHop 1.0. The PIN is not encryption. Use it on a Wi-Fi you trust.</li>
 </ul>
 
-Designed for: Android 2.3–17, phones and tablets.
+Designed for: Android 2.3–17, phones and tablets. Formerly PocketHop.

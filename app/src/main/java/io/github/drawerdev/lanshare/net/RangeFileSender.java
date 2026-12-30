@@ -1,13 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.drawerdev.lanshare.net;
 
-import android.content.Context;
 import android.os.Build;
-import io.github.drawerdev.lanshare.compat.ApiCompat;
 import io.github.drawerdev.lanshare.core.ContentDisposition;
 import io.github.drawerdev.lanshare.core.Utf8;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -24,13 +21,20 @@ public final class RangeFileSender {
         void onBytesSent(long bytesSent);
     }
 
+    /** A failure after the response has begun: nothing more may be written to it. */
+    public static final class BodyException extends IOException {
+        BodyException(Throwable cause) {
+            initCause(cause);
+        }
+    }
+
     private RangeFileSender() {
     }
 
     /**
      * Sends a file or stream over an HTTP output stream, supporting Range 206 requests.
      *
-     * @param context          application context
+     * @param in               stream already opened on the target, at its start; always closed here
      * @param uriOrFile        target file or content URI
      * @param filename         file display name
      * @param totalLength      total file size in bytes
@@ -38,11 +42,22 @@ public final class RangeFileSender {
      * @param rangeHeader      HTTP Range header string (nullable)
      * @param out              Socket output stream
      * @param progressListener progress callback (nullable)
-     * @throws IOException on network or file error
+     * @throws BodyException if it fails once the response has begun
+     * @throws IOException   on network or file error before that
      */
-    public static void sendFile(Context context, Object uriOrFile, String filename, long totalLength,
+    public static void sendFile(InputStream in, Object uriOrFile, String filename, long totalLength,
                                 String mimeType, String rangeHeader, OutputStream out,
                                 StreamProgressListener progressListener) throws IOException {
+        try {
+            send(in, uriOrFile, filename, totalLength, mimeType, rangeHeader, out, progressListener);
+        } finally {
+            Utf8.closeQuietly(in);
+        }
+    }
+
+    private static void send(InputStream in, Object uriOrFile, String filename, long totalLength,
+                             String mimeType, String rangeHeader, OutputStream out,
+                             StreamProgressListener progressListener) throws IOException {
 
         long start = 0;
         long end = totalLength - 1;
@@ -101,21 +116,23 @@ public final class RangeFileSender {
         }
         header.append("Connection: close\r\n\r\n");
 
-        out.write(Utf8.encode(header.toString()));
-        out.flush();
-
         // API 9 32-bit off_t safety: if seeking > 2GB on legacy Android with File
-        if (start > 0 && uriOrFile instanceof File && ((File) uriOrFile).exists()) {
-            File file = (File) uriOrFile;
-            if (Build.VERSION.SDK_INT <= 15 && start > Integer.MAX_VALUE) {
-                // Large seek on early Dalvik off_t might fail, use buffered skip
-                streamWithSkip(file, start, contentLength, out, progressListener);
+        boolean seekFile = start > 0 && uriOrFile instanceof File && ((File) uriOrFile).exists();
+        // Large seek on early Dalvik off_t might fail, use buffered skip
+        boolean skipByRead = seekFile && Build.VERSION.SDK_INT <= 15 && start > Integer.MAX_VALUE;
+
+        // Opened before the response begins, so that a failure can still be answered
+        RandomAccessFile raf = seekFile && !skipByRead ? new RandomAccessFile((File) uriOrFile, "r") : null;
+        try {
+            out.write(Utf8.encode(header.toString()));
+            out.flush();
+
+            if (skipByRead) {
+                streamWithSkip(in, start, contentLength, out, progressListener);
                 return;
             }
 
-            RandomAccessFile raf = null;
-            try {
-                raf = new RandomAccessFile(file, "r");
+            if (raf != null) {
                 raf.seek(start);
                 byte[] buffer = new byte[BUFFER_SIZE];
                 long remaining = contentLength;
@@ -133,21 +150,10 @@ public final class RangeFileSender {
                     }
                 }
                 out.flush();
-            } finally {
-                if (raf != null) {
-                    try {
-                        raf.close();
-                    } catch (Throwable ignored) {
-                    }
-                }
+                return;
             }
-            return;
-        }
 
-        // Generic stream for Content URIs or start == 0
-        InputStream in = null;
-        try {
-            in = ApiCompat.getStoragePort().openInputStream(context, uriOrFile);
+            // Generic stream for Content URIs or start == 0
             if (start > 0) {
                 long skipped = 0;
                 while (skipped < start) {
@@ -180,44 +186,45 @@ public final class RangeFileSender {
                 }
             }
             out.flush();
+        } catch (Throwable t) {
+            throw new BodyException(t);
         } finally {
-            Utf8.closeQuietly(in);
+            if (raf != null) {
+                try {
+                    raf.close();
+                } catch (Throwable ignored) {
+                }
+            }
         }
     }
 
-    private static void streamWithSkip(File file, long start, long length, OutputStream out,
+    private static void streamWithSkip(InputStream in, long start, long length, OutputStream out,
                                        StreamProgressListener listener) throws IOException {
-        FileInputStream fis = null;
-        try {
-            fis = new FileInputStream(file);
-            long skipped = 0;
-            byte[] discard = new byte[BUFFER_SIZE];
-            while (skipped < start) {
-                int toSkip = (int) Math.min(discard.length, start - skipped);
-                int r = fis.read(discard, 0, toSkip);
-                if (r < 0) {
-                    break;
-                }
-                skipped += r;
+        long skipped = 0;
+        byte[] discard = new byte[BUFFER_SIZE];
+        while (skipped < start) {
+            int toSkip = (int) Math.min(discard.length, start - skipped);
+            int r = in.read(discard, 0, toSkip);
+            if (r < 0) {
+                break;
             }
-
-            byte[] buffer = new byte[BUFFER_SIZE];
-            long remaining = length;
-            while (remaining > 0) {
-                int toRead = (int) Math.min(buffer.length, remaining);
-                int read = fis.read(buffer, 0, toRead);
-                if (read < 0) {
-                    break;
-                }
-                out.write(buffer, 0, read);
-                remaining -= read;
-                if (listener != null) {
-                    listener.onBytesSent(read);
-                }
-            }
-            out.flush();
-        } finally {
-            Utf8.closeQuietly(fis);
+            skipped += r;
         }
+
+        byte[] buffer = new byte[BUFFER_SIZE];
+        long remaining = length;
+        while (remaining > 0) {
+            int toRead = (int) Math.min(buffer.length, remaining);
+            int read = in.read(buffer, 0, toRead);
+            if (read < 0) {
+                break;
+            }
+            out.write(buffer, 0, read);
+            remaining -= read;
+            if (listener != null) {
+                listener.onBytesSent(read);
+            }
+        }
+        out.flush();
     }
 }

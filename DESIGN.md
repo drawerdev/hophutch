@@ -1,6 +1,6 @@
 # HopHutch 詳細設計書 v2.0 — API 9〜36 対応・外部依存は ZXing core（QR 解読）だけ・FOSS LANファイル転送アプリ
 
-> **文書ステータス**: 詳細設計書 v2.0（1.0.0 の実装に合わせた版）  
+> **文書ステータス**: 詳細設計書 v2.0（1.1.0 の実装に合わせた版）  
 > **作者 / Maintainer**: `drawerdev`  
 > **ライセンス**: `GPL-3.0-or-later`  
 > **作成方針**: Android API 9（Android 2.3 Gingerbread）から API 36（Android 16）まで単一 APK（Single DEX）で動作し、AndroidX・Google Play Services・外部ランタイムライブラリ（JmDNS 等を含む）への依存を、QR コードの解読に使う ZXing core（`com.google.zxing:core:2.3.0`、Apache-2.0）の 1 件を除いてゼロとした LAN 内ファイル・テキスト転送アプリの構造設計書。

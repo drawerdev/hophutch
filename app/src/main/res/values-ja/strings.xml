@@ -174,6 +174,7 @@
     <string name="btn_receive_more">続けて受け取る</string>
     <string name="btn_end_receiving">受け取りを終える</string>
     <string name="open_not_ready">まだ開けません。%1$s から開いてください</string>
+    <string name="files_left_out">開けないファイルを外しました。移されたか、消された物かもしれません。</string>
     <string name="open_no_app">開けるアプリがありません</string>
 
     <!-- Consent sheet -->

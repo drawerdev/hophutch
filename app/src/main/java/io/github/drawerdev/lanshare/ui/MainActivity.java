@@ -1684,14 +1684,15 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         }
         // Read everything first: a choice with nothing usable in it must not clear the earlier one
         List<TransferItem> picked = new ArrayList<TransferItem>();
+        boolean leftOut = false;
         if (requestCode == REQUEST_SAF_PICK || requestCode == REQUEST_PHOTO_PICK) {
             if (Build.VERSION.SDK_INT >= 19) {
                 List<Uri> uris = Api19Storage.extractUris(data);
                 for (int i = 0; i < uris.size(); i++) {
-                    readUri(data, uris.get(i), picked);
+                    leftOut |= !readUri(data, uris.get(i), picked);
                 }
             } else if (data.getData() != null) {
-                readUri(data, data.getData(), picked);
+                leftOut |= !readUri(data, data.getData(), picked);
             }
         } else if (requestCode == REQUEST_LEGACY_PICK) {
             ArrayList<String> paths = data.getStringArrayListExtra(LegacyFilePickerActivity.EXTRA_SELECTED_PATHS);
@@ -1703,6 +1704,9 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
             }
         } else {
             return;
+        }
+        if (leftOut) {
+            Toast.makeText(this, R.string.files_left_out, Toast.LENGTH_LONG).show();
         }
         if (!picked.isEmpty()) {
             if (UiLogic.replacesItems(openMode)) {
@@ -1719,10 +1723,15 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         }
     }
 
-    private void readUri(Intent data, Uri uri, List<TransferItem> into) {
-        if (uri == null) return;
+    /** Returns false if the file was left out because it cannot be opened. */
+    private boolean readUri(Intent data, Uri uri, List<TransferItem> into) {
+        if (uri == null) return true;
         if (Build.VERSION.SDK_INT >= 19) {
             Api19Storage.tryTakePersistableReadPermission(this, data, uri);
+        }
+        // The media database can still list a file that is gone
+        if (UiLogic.isLocalUri(uri.getScheme(), uri.getAuthority()) && !canOpen(uri)) {
+            return false;
         }
         String name = Api19Storage.queryDisplayName(this, uri);
         if (name == null || name.length() == 0) {
@@ -1731,6 +1740,16 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         long size = Api19Storage.queryFileSize(this, uri);
         String mime = getContentResolver().getType(uri);
         into.add(TransferItem.fromUri(uri, name, size, mime));
+        return true;
+    }
+
+    private boolean canOpen(Uri uri) {
+        try {
+            Utf8.closeQuietly(ApiCompat.getStoragePort().openInputStream(this, uri));
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /** Content shared by another app. The server is not started here. */
@@ -1755,14 +1774,22 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         }
         int target = UiLogic.shareTarget(text != null && text.length() > 0, uris.size());
         if (target == UiLogic.SHARE_FILES) {
+            // Read everything first: a share with nothing usable in it changes nothing
+            List<TransferItem> shared = new ArrayList<TransferItem>();
+            boolean leftOut = false;
+            for (int i = 0; i < uris.size(); i++) {
+                leftOut |= !readUri(intent, uris.get(i), shared);
+            }
+            if (leftOut) {
+                Toast.makeText(this, R.string.files_left_out, Toast.LENGTH_LONG).show();
+            }
+            if (shared.isEmpty()) {
+                return;
+            }
             // Stop offering before the new items come in
             pickup = false;
             engine.setOffering(false);
             engine.clearSharedItems(); // only what was just shared, nothing left over from before
-            List<TransferItem> shared = new ArrayList<TransferItem>();
-            for (int i = 0; i < uris.size(); i++) {
-                readUri(intent, uris.get(i), shared);
-            }
             for (int i = 0; i < shared.size(); i++) {
                 engine.addSharedItem(shared.get(i));
             }

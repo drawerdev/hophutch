@@ -145,6 +145,19 @@ public class UiLogicTest {
     }
 
     @Test
+    public void testOnlyUrisOnTheDeviceAreTriedBeforeAdding() {
+        assertTrue(UiLogic.isLocalUri("file", ""));
+        assertTrue(UiLogic.isLocalUri("file", null));
+        assertTrue(UiLogic.isLocalUri("content", "media"));
+        assertTrue(UiLogic.isLocalUri("content", "com.android.providers.media.documents"));
+        assertTrue(UiLogic.isLocalUri("content", "com.android.externalstorage.documents"));
+        assertTrue(UiLogic.isLocalUri("content", "com.android.providers.downloads.documents"));
+        assertFalse(UiLogic.isLocalUri("content", "com.example.cloud.documents"));
+        assertFalse(UiLogic.isLocalUri("content", null));
+        assertFalse(UiLogic.isLocalUri(null, null));
+    }
+
+    @Test
     public void testOnlyNoEncryptionOffersPlain() {
         for (int failure = TransferSession.FAIL_NONE; failure <= TransferSession.FAIL_NO_ENCRYPTION; failure++) {
             assertEquals(failure == TransferSession.FAIL_NO_ENCRYPTION, UiLogic.offersPlain(failure));

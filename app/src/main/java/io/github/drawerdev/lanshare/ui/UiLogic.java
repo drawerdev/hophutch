@@ -23,6 +23,18 @@ public final class UiLogic {
     private UiLogic() {
     }
 
+    /**
+     * Whether a chosen Uri is on the device itself, so that trying to open it costs no traffic.
+     * Other providers, such as cloud ones, might download to open and freeze the screen.
+     */
+    public static boolean isLocalUri(String scheme, String authority) {
+        return "file".equals(scheme)
+                || "media".equals(authority)
+                || "com.android.providers.media.documents".equals(authority)
+                || "com.android.externalstorage.documents".equals(authority)
+                || "com.android.providers.downloads.documents".equals(authority);
+    }
+
     public static boolean replacesItems(int openMode) {
         return openMode != OPEN_ADD;
     }

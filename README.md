@@ -2,12 +2,12 @@
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="">
 </p>
 
-<h1 align="center">PocketHop (ポケットホップ)</h1>
+<h1 align="center">HopHutch (ホップハッチ)</h1>
 
 <p align="center">
   <strong>iPhone, PC, BlackBerry 10, Windows Phone: connect them all to one Android phone.</strong><br>
   Photos, videos, music, ZIP, APK, documents: exchange all kinds of files, and text too.<br>
-  Install PocketHop on that one phone. The others just open a web browser.
+  Install HopHutch on that one phone. The others just open a web browser.
 </p>
 
 <p align="center">
@@ -23,9 +23,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/drawerdev/pockethop/releases/latest"><strong>Download APK</strong></a>
+  <a href="https://github.com/drawerdev/hophutch/releases/latest"><strong>Download APK</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://drawerdev.github.io/#pockethop"><strong>Website</strong></a>
+  <a href="https://drawerdev.github.io/#hophutch"><strong>Website</strong></a>
   &nbsp;·&nbsp;
   <a href="#日本語"><strong>日本語</strong></a>
 </p>
@@ -45,7 +45,7 @@
 
 ## English
 
-PocketHop turns one Android phone into a meeting point for all your devices.
+HopHutch turns one Android phone into a meeting point for all your devices.
 An iPhone, a PC, a BlackBerry and a Windows Phone can each open its page in a web browser, then send all kinds of files to it or fetch them from it. They need no app.
 Old or new does not matter: the phone in the middle can run anything from Android 2.3 to 17, or BlackBerry 10.
 
@@ -53,11 +53,11 @@ Old or new does not matter: the phone in the middle can run anything from Androi
 
 | Device | What it needs | Send to the phone | Fetch from the phone |
 |---|---|---|---|
-| Android 2.3–17, BlackBerry 10 | PocketHop | Yes | Yes |
+| Android 2.3–17, BlackBerry 10 | HopHutch | Yes | Yes |
 | iPhone, iPad | a browser | Yes | Yes |
 | PC | a browser | Yes | Yes |
 | Windows Phone 8.1, Windows 10 Mobile | a browser | Yes | Yes |
-| BlackBerry 10 | a browser (or PocketHop) | Yes | Yes |
+| BlackBerry 10 | a browser (or HopHutch) | Yes | Yes |
 
 - **Several devices at once.** Two phones can send at the same time, and you are asked about each one. Show one QR code, and several devices can fetch the same files.
 - **No Wi-Fi around? The phone can be the Wi-Fi too.** Turn on its tethering and connect the others. The author connected an iPod touch, a BlackBerry 10 phone and a Windows 10 Mobile phone to one Pixel 6 this way.
@@ -66,8 +66,9 @@ Old or new does not matter: the phone in the middle can run anything from Androi
 #### Also
 
 - **All kinds of files:** photos, videos, music, PDF, ZIP and other archives, APK, text files and more. You can send plain text too, such as a link.
-- Between phones with PocketHop, the other phone shows up by itself. If it does not, scan its QR code or type its address.
+- Between phones with HopHutch, the other phone shows up by itself. If it does not, scan its QR code or type its address.
 - Nothing is saved until you accept it. You see who is sending and what.
+- **Encrypted between two phones with the app:** when both have HopHutch 1.1 or later and Android 4.1 or later (except 4.1.1). What is and is not encrypted: [Security](#security-what-hophutch-protects-and-what-it-cannot).
 - **Works without Google.** It does not need Google Play, Google Play services or a Google account.
 - **Phones and tablets**, upright or sideways.
 - No ads, no tracking, no account. It does not use any server on the internet.
@@ -83,15 +84,15 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 ### How to use
 
-**Between two phones with PocketHop**
+**Between two phones with HopHutch**
 
 1. On the receiving phone, open "Receive".
 2. On the sending phone, tap "Send", pick what to send, then tap the other phone in the list.
-3. On the receiving phone, tap "Accept". Files are saved to `Downloads/PocketHop`.
+3. On the receiving phone, tap "Accept". Files are saved to `Downloads/HopHutch`.
 
 **With a PC, an iPhone or any device with a browser**
 
-1. In PocketHop, open "Receive".
+1. In HopHutch, open "Receive".
 2. On the other device, scan the QR code or type the address shown (such as `http://192.168.1.50:8080`), and enter the PIN if asked.
 3. Send photos, videos, other files or text to the phone from that page.
 
@@ -112,7 +113,7 @@ On some phones, mobile plans and Android versions, tethering cannot be turned on
 
 1. Connect both devices to the same Wi-Fi, and open "Receive" on the other one.
 2. Not in the list? Scan the QR code, or type the address and port.
-3. Turn off any VPN, or exclude PocketHop from it.
+3. Turn off any VPN, or exclude HopHutch from it.
 4. "Could not start"? Another app may be using port 8080. Change "Port number" in Settings, for example to 8081.
 5. Some routers, and most guest or public Wi-Fi, block devices from reaching each other. Then neither the QR code nor the address works. Use another Wi-Fi, or tethering (see "Without Wi-Fi").
 
@@ -127,7 +128,7 @@ Runs on Android 2.3, 3.x, 4.0, 4.1, 4.2, 4.3, 4.4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 
 The same APK also runs on BlackBerry 10 (10.2.1 and later). It does not need root.
 
-Devices without the app join with their web browser. One side must have PocketHop.
+Devices without the app join with their web browser. One side must have HopHutch.
 
 | Other device | Made to work with | Older ones that may work too |
 |---|---|---|
@@ -141,10 +142,10 @@ Have one of the older ones in a drawer? Please try it and [tell us how it went](
 ### Questions and answers
 
 **Does it work on a phone without Google Play services?**
-Yes. PocketHop is an APK file you install yourself, and nothing in it uses Google Play services. It suits custom ROMs without Google apps, and old phones where Google Play no longer works. The author uses it on a Sony Xperia XZ2 with a custom Android 15 ROM and no Google apps: sending, receiving and accepting from the notification all work.
+Yes. HopHutch is an APK file you install yourself, and nothing in it uses Google Play services. It suits custom ROMs without Google apps, and old phones where Google Play no longer works. The author uses it on a Sony Xperia XZ2 with a custom Android 15 ROM and no Google apps: sending, receiving and accepting from the notification all work.
 
 **Do the iPhone and the PC need an app?**
-No. They open PocketHop's page in a web browser. Only one device, an Android phone or tablet or a BlackBerry 10 phone, needs PocketHop.
+No. They open HopHutch's page in a web browser. Only one device, an Android phone or tablet or a BlackBerry 10 phone, needs HopHutch.
 
 **Does it work on a tablet?**
 Yes. The author uses it on a Kyocera Qua tab 01, an Android 5.1 tablet.
@@ -152,11 +153,17 @@ Yes. The author uses it on a Kyocera Qua tab 01, an Android 5.1 tablet.
 **Can I use it without a Wi-Fi router or the internet?**
 Yes, with tethering. See [Without Wi-Fi](#without-wi-fi).
 
+**Are transfers encrypted?**
+It depends on the other device. Between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1), yes. Scanning the other phone's QR code also checks that you are sending to that phone. With a browser (iPhone, PC and so on), LocalSend, or Android 2.3–4.0, no.
+
+**Was this app called PocketHop?**
+Yes, up to version 1.0.0. Other apps named PocketHop are not made by drawerdev. Install HopHutch over PocketHop 1.0.0 and your settings stay. New files go to `Downloads/HopHutch`; files you received before stay in `Downloads/PocketHop`. The two versions can still send to each other, without encryption.
+
 ### Permissions
 
 | Permission | Why |
 |---|---|
-| `INTERNET` | Android requires it for any network connection, including inside your Wi-Fi. PocketHop only talks to devices on the local network. |
+| `INTERNET` | Android requires it for any network connection, including inside your Wi-Fi. HopHutch only talks to devices on the local network. |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Finding this phone's address on the Wi-Fi, and noticing a VPN. |
 | `CHANGE_WIFI_MULTICAST_STATE` | Finding nearby devices. |
 | `WAKE_LOCK` | Keeping a transfer going when the screen turns off. |
@@ -166,15 +173,16 @@ Yes, with tethering. See [Without Wi-Fi](#without-wi-fi).
 | `WRITE_EXTERNAL_STORAGE` | Saving received files. Android 9 and older only. |
 | `READ_EXTERNAL_STORAGE` | Reading the files you pick. Android 12L and older only. |
 
-### Security: what PocketHop protects and what it cannot
+### Security: what HopHutch protects and what it cannot
 
 | What | How | What it cannot protect against |
 |---|---|---|
 | Unwanted files and text | Nothing is written until you tap "Accept". With no answer within 50 seconds, it is declined. | Accepting something you should not. Check who it is from. |
 | The browser page | A 4-digit PIN, on by default. Five wrong PINs in a row lock that address out for 60 seconds. | The PIN is a simple lock against someone on the same Wi-Fi opening the page. **It is not encryption.** Anyone who enters it can fetch the files you offered and read the text on this phone's clipboard. |
-| The connection | It stays inside your local network, and stops by itself after 15 idle minutes (you can change this). | **Transfers are not encrypted.** Someone who can watch the network can see the files, the text and the PIN. Use a Wi-Fi you trust, not a public one. |
+| App to app | Encrypted (TLS 1.2 or later) when both phones have HopHutch 1.1 or later and Android 4.1 or later (except 4.1.1). If you scan the other phone's QR code, HopHutch also checks that it is sending to that phone. If it cannot connect with encryption, it stops and tells you. | If you pick a phone from the list or type its address, HopHutch cannot tell if someone is posing as it. For anything important, scan the QR code. If either phone has Android 2.3–4.0 or PocketHop 1.0, the transfer is **not encrypted**, and the screen says so. |
+| Browsers and LocalSend | It stays inside your local network, and stops by itself after 15 idle minutes (you can change this). | **Not encrypted.** Someone who can watch the network can see the files, the text and the PIN. Use a Wi-Fi you trust, not a public one. |
 
-Why no encryption: Android 2.3 cannot make a connection that current browsers accept, and a self-made certificate would show a full-page warning on every device.
+Why browser transfers are not encrypted: browsers show a full-page warning for a certificate that a device on your network made itself. Android 2.3–4.0 has no encrypted connection that meets today's standards.
 
 ### Tested by the author
 
@@ -182,15 +190,15 @@ Why no encryption: Android 2.3 cannot make a connection that current browsers ac
 |---|---|---|---|---|
 | Sony Xperia arc (SO-01C) | Android 2.3.4 | real phone | Sending files and text to another phone | 2026-12 |
 | Sony Xperia acro HD (SO-03D) | Android 4.0.4 | real phone | Sending to and receiving from other phones, receiving from a PC, scanning a QR code, the browser page | 2026-12 |
-| Kyocera Qua tab 01 (KYT31), **tablet** | Android 5.1 | real tablet | Sending to and receiving from another phone | 2026-12 |
+| Kyocera Qua tab 01 (KYT31), **tablet** | Android 5.1 | real tablet | Sending to and receiving from another phone, also encrypted | 2026-12 |
 | Vodafone VFD 200 | Android 5.1 | real phone | Sending to and receiving from another phone, receiving from a PC | 2026-12 |
-| Sony Xperia Z5 Compact (SO-02H) | Android 7.0 | real phone | Finding another phone, sending, receiving | 2026-11 |
+| Sony Xperia Z5 Compact (SO-02H) | Android 7.0 | real phone | Finding another phone, sending, receiving, also encrypted | 2026-12 |
 | Sony Xperia X Compact (SO-02J) | Android 8.0 | real phone | Sending to and receiving from another phone | 2026-12 |
 | Sony Xperia XZ2 Premium (SOV38) | Android 10 | real phone | Finding another phone, sending, receiving | 2026-11 |
 | Sony Xperia X Performance (F8132) | Android 14 (custom ROM) | real phone | Sending to and receiving from another device | 2026-12 |
 | Sony Xperia XZ3 | Android 15 (custom ROM) | real phone | Sending to and receiving from another phone by QR code | 2026-11 |
 | Sony Xperia XZ2 | Android 15 (custom ROM, **no Google apps**) | real phone | Sending to and receiving from other phones and a PC, accepting from the notification | 2026-12 |
-| Google Pixel 6 | Android 17 | real phone | Sending to and receiving from another phone, tethering | 2026-12 |
+| Google Pixel 6 | Android 17 | real phone | Sending to and receiving from another phone, also encrypted, tethering | 2026-12 |
 | iPhone SE (2nd generation) | iOS 27.2.1 | real phone | In the browser: sending and receiving | 2026-12 |
 | iPod touch (6th generation) | iOS 12.5.8 | real device | In the browser: saving photos, PDF and ZIP files, sending photos | 2026-12 |
 | BlackBerry Classic, BlackBerry Q10 | BlackBerry 10.3.3 | real phones, rooted | In the browser: sending and receiving | 2026-12 |
@@ -200,7 +208,7 @@ Files tried so far: photos, videos, music, PDF, archives, APK and txt.
 
 The app itself was also used on BlackBerry 10.3.3, to send to and receive from Windows 10 Mobile.
 
-**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. PocketHop is made to work on them, but the author has not tried them on real phones yet.
+**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. HopHutch is made to work on them, but the author has not tried them on real phones yet.
 
 ### Reports from users
 
@@ -228,7 +236,7 @@ How it works inside is described in [DESIGN.md](DESIGN.md) (Japanese).
 ### Report a problem
 
 Use "Copy error report" at the bottom of Settings, then open an issue at
-<https://github.com/drawerdev/pockethop/issues>.
+<https://github.com/drawerdev/hophutch/issues>.
 
 Found a security problem? Please do not open a public issue. See [SECURITY.md](.github/SECURITY.md).
 
@@ -255,7 +263,7 @@ If you like the app, you can support drawerdev on [OFUSE](https://ofuse.me/drawe
 
 ## 日本語
 
-PocketHop（ポケットホップ）は、Android 1 台を、いろいろな端末の「親機」にするアプリです。
+HopHutch（ホップハッチ）は、Android 1 台を、いろいろな端末の「親機」にするアプリです。
 iPhone・PC・BlackBerry・Windows Phone は、親機のページをブラウザで開くだけ。さまざまなファイルを、親機へ送ったり、親機から受け取ったりできます。アプリは要りません。
 古くても新しくてもかまいません。親機には、Android 2.3〜17 のどれでも、BlackBerry 10 でも使えます。
 
@@ -263,11 +271,11 @@ iPhone・PC・BlackBerry・Windows Phone は、親機のページをブラウザ
 
 | 端末 | 要る物 | 親機へ送る | 親機から受け取る |
 |---|---|---|---|
-| Android 2.3〜17・BlackBerry 10 | PocketHop | できる | できる |
+| Android 2.3〜17・BlackBerry 10 | HopHutch | できる | できる |
 | iPhone・iPad | ブラウザ | できる | できる |
 | PC | ブラウザ | できる | できる |
 | Windows Phone 8.1・Windows 10 Mobile | ブラウザ | できる | できる |
-| BlackBerry 10 | ブラウザ（PocketHop でも） | できる | できる |
+| BlackBerry 10 | ブラウザ（HopHutch でも） | できる | できる |
 
 - **何台か同時に使えます。** 2 台から同時に送られても、1 件ずつ受け取るかを聞きます。QR を 1 つ見せれば、同じファイルを何台かに渡せます。
 - **Wi-Fi が無くても、親機が Wi-Fi の代わりになります。** 親機のテザリングをオンにして、ほかの端末をつなぎます。作者は Pixel 6 を親機にして、iPod touch・BlackBerry 10・Windows 10 Mobile の 3 台をつなぎました。
@@ -276,8 +284,9 @@ iPhone・PC・BlackBerry・Windows Phone は、親機のページをブラウザ
 #### ほかにも
 
 - **さまざまなファイルを送れます。** 写真・動画・音楽・PDF・ZIP などの圧縮ファイル・APK・テキストファイルなど。リンクのような文字だけでも送れます。
-- PocketHop を入れたスマホどうしなら、相手が自動で一覧に出ます。出ないときは、相手の QR を読むか、アドレスを入力します。
+- HopHutch を入れたスマホどうしなら、相手が自動で一覧に出ます。出ないときは、相手の QR を読むか、アドレスを入力します。
 - 「受け取る」を押すまで、何も保存しません。だれから何が届くかを見て決められます。
+- **アプリどうしの通信を暗号化します。** 両方が HopHutch 1.1 以降で、Android 4.1 以上（4.1.1 を除く）のときです。暗号化される相手とされない相手は「[安全について](#安全について守れることと守れないこと)」にあります。
 - **Google が無くても動きます。** Google Play も、Google Play 開発者サービスも、Google アカウントも要りません。
 - **スマホでもタブレットでも**、縦向きでも横向きでも使えます。
 - 広告・追跡・アカウント登録なし。インターネットのサーバーは使いません。
@@ -293,15 +302,15 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 ### 使い方
 
-**PocketHop を入れた 2 台で**
+**HopHutch を入れた 2 台で**
 
 1. 受け取る側で「受け取る」を開きます。
 2. 送る側で「送る」を押し、送る物を選び、一覧から相手を押します。
-3. 受け取る側で「受け取る」を押します。ファイルは `Downloads/PocketHop` に入ります。
+3. 受け取る側で「受け取る」を押します。ファイルは `Downloads/HopHutch` に入ります。
 
 **PC・iPhone など、ブラウザのある端末と**
 
-1. PocketHop で「受け取る」を開きます。
+1. HopHutch で「受け取る」を開きます。
 2. 相手の端末で QR を読むか、画面のアドレス（`http://192.168.1.50:8080` のような物）を開きます。聞かれたら PIN を入れます。
 3. そのページから、写真・動画などのファイルや、文字をスマホへ送ります。
 
@@ -322,7 +331,7 @@ LocalSend とは、設定の「LocalSend とやりとりする」をオンにし
 
 1. 2 台とも同じ Wi-Fi につなぎ、相手で「受け取る」を開きます。
 2. 一覧に出ないときは、QR を読むか、アドレスとポートを入力します。
-3. VPN を切るか、VPN の設定で PocketHop を外します。
+3. VPN を切るか、VPN の設定で HopHutch を外します。
 4. 「始められませんでした」と出るときは、ほかのアプリがポート 8080 を使っていることがあります。設定の「ポート番号」を、8081 などに変えてください。
 5. ルーターによっては、また来客用や公共の Wi-Fi の多くは、端末どうしの通信を止めています。そのときは QR でもアドレスでもつながりません。別の Wi-Fi か、テザリングを使ってください（「Wi-Fi が無い所で」）。
 
@@ -337,7 +346,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 同じ APK が、BlackBerry 10（10.2.1 以降）でも動きます。root 化は要りません。
 
-アプリの無い端末は、ブラウザで参加します。どちらか片方に、PocketHop が要ります。
+アプリの無い端末は、ブラウザで参加します。どちらか片方に、HopHutch が要ります。
 
 | 相手の端末 | 動くように作っている版 | もっと古くても、動くかもしれない版 |
 |---|---|---|
@@ -351,10 +360,10 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 ### よくある質問
 
 **Google Play 開発者サービスが無い端末でも使えますか？**
-使えます。PocketHop は APK のファイルを自分で入れるアプリで、Google Play 開発者サービスを使う所はありません。Google のアプリを入れていないカスタム ROM や、Google Play が使えなくなった古い端末にも向いています。作者は、Google のアプリを入れていない Xperia XZ2（カスタム ROM の Android 15）で、送り・受け取りと、通知からの受け取りを確かめました。
+使えます。HopHutch は APK のファイルを自分で入れるアプリで、Google Play 開発者サービスを使う所はありません。Google のアプリを入れていないカスタム ROM や、Google Play が使えなくなった古い端末にも向いています。作者は、Google のアプリを入れていない Xperia XZ2（カスタム ROM の Android 15）で、送り・受け取りと、通知からの受け取りを確かめました。
 
 **iPhone や PC にも、アプリが要りますか？**
-要りません。PocketHop のページをブラウザで開くだけです。PocketHop を入れるのは、Android のスマホかタブレット、または BlackBerry 10 の 1 台だけです。
+要りません。HopHutch のページをブラウザで開くだけです。HopHutch を入れるのは、Android のスマホかタブレット、または BlackBerry 10 の 1 台だけです。
 
 **タブレットでも使えますか？**
 使えます。作者は、京セラの Android 5.1 のタブレット Qua tab 01 でも使っています。
@@ -362,11 +371,17 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 **Wi-Fi のルーターやインターネットが無くても使えますか？**
 テザリングで使えます。[Wi-Fi が無い所で](#wi-fi-が無い所で)を見てください。
 
+**通信は暗号化されますか？**
+相手によります。両方が Android 4.1 以上（4.1.1 を除く）で HopHutch 1.1 以降なら、暗号化します。相手の QR を読めば、送り先がその端末であることも確かめます。ブラウザ（iPhone・PC など）、LocalSend、Android 2.3〜4.0 が相手のときは暗号化されません。
+
+**前は PocketHop という名前でしたか？**
+はい。1.0.0 までの名前です。ほかにある PocketHop という名前のアプリは、drawerdev の物ではありません。PocketHop 1.0.0 に上書きで入れれば、設定は残ります。受け取った物は `Downloads/HopHutch` に入ります。前に受け取った物は `Downloads/PocketHop` に残ります。PocketHop 1.0.0 とも、暗号化なしで送り合えます。
+
 ### 権限
 
 | 権限 | 使う理由 |
 |---|---|
-| `INTERNET` | Wi-Fi の中の通信にも、Android ではこの権限が要ります。PocketHop が通信するのは、同じ LAN の端末とだけです。 |
+| `INTERNET` | Wi-Fi の中の通信にも、Android ではこの権限が要ります。HopHutch が通信するのは、同じ LAN の端末とだけです。 |
 | `ACCESS_NETWORK_STATE`・`ACCESS_WIFI_STATE` | この端末の Wi-Fi の中のアドレスを調べる。VPN に気づく。 |
 | `CHANGE_WIFI_MULTICAST_STATE` | 近くの端末をさがす。 |
 | `WAKE_LOCK` | 画面が消えても、送受信を続ける。 |
@@ -382,9 +397,10 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 |---|---|---|
 | 覚えのないファイルや文字 | 「受け取る」を押すまで何も書き込みません。50 秒返事が無ければ断ります。 | 自分で受け取ってしまった物。だれからかを見てください。 |
 | ブラウザのページ | 4 桁の PIN（最初からオン）。続けて 5 回まちがえると、そのアドレスを 60 秒止めます。 | PIN は、同じ Wi-Fi の人がページを開くのを防ぐ簡単な鍵です。**暗号化ではありません。** PIN を入れた人は、渡そうとしているファイルを受け取り、この端末のクリップボードの文字を読めます。 |
-| 通信 | LAN の外へは出ません。15 分使わなければ自動で止まります（変えられます）。 | **通信は暗号化されません。** 通信をのぞける人には、ファイル・文字・PIN が見えます。公共の Wi-Fi ではなく、信用できる Wi-Fi で使ってください。 |
+| アプリどうしの通信 | 両方が HopHutch 1.1 以降で Android 4.1 以上（4.1.1 を除く）なら、暗号化します（TLS 1.2 以上）。相手の QR を読んで送ると、その端末に送っていることも確かめます。暗号化でつながらないときは、止まって知らせます。 | 一覧やアドレスで選んだときは、だれかが相手になりすましていても分かりません。大事な物は QR を読んで送ってください。どちらかが Android 2.3〜4.0 か PocketHop 1.0 のときは**暗号化されず**、画面に「暗号化なし」と出ます。 |
+| ブラウザ・LocalSend との通信 | LAN の外へは出ません。15 分使わなければ自動で止まります（変えられます）。 | **暗号化されません。** 通信をのぞける人には、ファイル・文字・PIN が見えます。公共の Wi-Fi ではなく、信用できる Wi-Fi で使ってください。 |
 
-暗号化しない理由: Android 2.3 は、今のブラウザが受け付ける暗号化の通信ができません。自作の証明書では、どの端末でも画面いっぱいの警告が出ます。
+ブラウザとの通信を暗号化しない理由: ブラウザは、LAN の中の端末が自分で作った証明書に、画面いっぱいの警告を出します。Android 2.3〜4.0 には、今の基準に合う暗号化の通信がありません。
 
 ### 作者が確かめた範囲
 
@@ -392,15 +408,15 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 |---|---|---|---|---|
 | Sony Xperia arc（SO-01C） | Android 2.3.4 | 実機 | ほかのスマホへ、ファイルと文字を送る | 2026-12 |
 | Sony Xperia acro HD（SO-03D） | Android 4.0.4 | 実機 | ほかの端末との送り・受け取り、PC からの受け取り、QR の読み取り、ブラウザのページ | 2026-12 |
-| 京セラ Qua tab 01（KYT31）、**タブレット** | Android 5.1 | 実機（タブレット） | ほかの端末との送り・受け取り | 2026-12 |
+| 京セラ Qua tab 01（KYT31）、**タブレット** | Android 5.1 | 実機（タブレット） | ほかの端末との送り・受け取り（暗号化も） | 2026-12 |
 | Vodafone VFD 200 | Android 5.1 | 実機 | ほかのスマホとの送り・受け取り、PC からの受け取り | 2026-12 |
-| Sony Xperia Z5 Compact（SO-02H） | Android 7.0 | 実機 | 相手を見つける、送り・受け取り | 2026-11 |
+| Sony Xperia Z5 Compact（SO-02H） | Android 7.0 | 実機 | 相手を見つける、送り・受け取り（暗号化も） | 2026-12 |
 | Sony Xperia X Compact（SO-02J） | Android 8.0 | 実機 | ほかの端末との送り・受け取り | 2026-12 |
 | Sony Xperia XZ2 Premium（SOV38） | Android 10 | 実機 | 相手を見つける、送り・受け取り | 2026-11 |
 | Sony Xperia X Performance（F8132） | Android 14（カスタム ROM） | 実機 | ほかの端末との送り・受け取り | 2026-12 |
 | Sony Xperia XZ3 | Android 15（カスタム ROM） | 実機 | QR を使った、ほかのスマホとの送り・受け取り | 2026-11 |
 | Sony Xperia XZ2 | Android 15（カスタム ROM、**Google なし**） | 実機 | ほかのスマホ・PC との送り・受け取り、通知からの受け取り | 2026-12 |
-| Google Pixel 6 | Android 17 | 実機 | ほかのスマホとの送り・受け取り、テザリング | 2026-12 |
+| Google Pixel 6 | Android 17 | 実機 | ほかのスマホとの送り・受け取り（暗号化も）、テザリング | 2026-12 |
 | iPhone SE（第 2 世代） | iOS 27.2.1 | 実機 | ブラウザでの送り・受け取り | 2026-12 |
 | iPod touch（第 6 世代） | iOS 12.5.8 | 実機 | ブラウザで、写真・PDF・ZIP の保存、写真の送り | 2026-12 |
 | BlackBerry Classic・BlackBerry Q10 | BlackBerry 10.3.3 | 実機（root 化） | ブラウザでの送り・受け取り | 2026-12 |
@@ -437,7 +453,7 @@ APK は `app/build/outputs/apk/debug/app-debug.apk` にできます。
 ### 問題の報告
 
 設定の一番下の「エラー報告をコピー」を押してから、
-<https://github.com/drawerdev/pockethop/issues> に書いてください。
+<https://github.com/drawerdev/hophutch/issues> に書いてください。
 
 セキュリティの問題は、公開の issue に書かず、[SECURITY.md](.github/SECURITY.md) の方法で知らせてください。
 
