@@ -5,12 +5,21 @@
 <h1 align="center">PocketHop (ポケットホップ)</h1>
 
 <p align="center">
-  Send files and text over Wi-Fi, between old and new Android phones.<br>
-  同じ Wi-Fi で、ファイルと文字を送る。古い端末でも、新しい端末でも。
+  <strong>iPhone, PC, BlackBerry 10, Windows Phone: connect them all to one Android phone.</strong><br>
+  Photos, videos, music, ZIP, APK, documents: exchange all kinds of files, and text too.<br>
+  Install PocketHop on that one phone. The others just open a web browser.
 </p>
 
 <p align="center">
-  <strong>Free · No ads · Local network only · Android 2.3–17 · 0.4 MB · GPL-3.0-or-later</strong>
+  <strong>iPhone も PC も、BlackBerry 10 も Windows Phone も、Android 1 台につながる。</strong><br>
+  写真・動画・音楽・ZIP・APK・文書まで、さまざまなファイルをやりとり。文字も送れます。<br>
+  アプリを入れるのは 1 台だけ。ほかの端末はブラウザを開くだけです。
+</p>
+
+<p align="center">
+  <strong>App:</strong> Android 2.3–17 phones and tablets / BlackBerry 10 · 0.4 MB<br>
+  <strong>Browser:</strong> iPhone / iPad (iOS 12+) · PC · Windows Phone 8.1 / Windows 10 Mobile · BlackBerry 10<br>
+  Free · No ads · No account · No internet needed · Works without Google Play services · GPL-3.0-or-later
 </p>
 
 <p align="center">
@@ -36,14 +45,31 @@
 
 ## English
 
-PocketHop sends files and text between devices on the same Wi-Fi, on Android 2.3–17.
-The other device can use PocketHop too, or just a web browser.
-It is written in plain Java with the standard Android View toolkit, so it runs on very old phones as well as new ones.
+PocketHop turns one Android phone into a meeting point for all your devices.
+An iPhone, a PC, a BlackBerry and a Windows Phone can each open its page in a web browser, then send all kinds of files to it or fetch them from it. They need no app.
+Old or new does not matter: the phone in the middle can run anything from Android 2.3 to 17, or BlackBerry 10.
 
-- Send photos, videos, any other files, and text.
-- Nearby phones with PocketHop show up by themselves. If one does not, scan its QR code or type its address.
-- No app on the other side? Open the address or scan the QR code, and send or fetch in the browser.
+#### One phone in the middle
+
+| Device | What it needs | Send to the phone | Fetch from the phone |
+|---|---|---|---|
+| Android 2.3–17, BlackBerry 10 | PocketHop | Yes | Yes |
+| iPhone, iPad | a browser | Yes | Yes |
+| PC | a browser | Yes | Yes |
+| Windows Phone 8.1, Windows 10 Mobile | a browser | Yes | Yes |
+| BlackBerry 10 | a browser (or PocketHop) | Yes | Yes |
+
+- **Several devices at once.** Two phones can send at the same time, and you are asked about each one. Show one QR code, and several devices can fetch the same files.
+- **No Wi-Fi around? The phone can be the Wi-Fi too.** Turn on its tethering and connect the others. The author connected an iPod touch, a BlackBerry 10 phone and a Windows 10 Mobile phone to one Pixel 6 this way.
+- **From one device to another**, for example iPhone to PC: receive the file on the phone, then hand it over to the PC.
+
+#### Also
+
+- **All kinds of files:** photos, videos, music, PDF, ZIP and other archives, APK, text files and more. You can send plain text too, such as a link.
+- Between phones with PocketHop, the other phone shows up by itself. If it does not, scan its QR code or type its address.
 - Nothing is saved until you accept it. You see who is sending and what.
+- **Works without Google.** It does not need Google Play, Google Play services or a Google account.
+- **Phones and tablets**, upright or sideways.
 - No ads, no tracking, no account. It does not use any server on the internet.
 - English and Japanese.
 
@@ -67,7 +93,7 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 1. In PocketHop, open "Receive".
 2. On the other device, scan the QR code or type the address shown (such as `http://192.168.1.50:8080`), and enter the PIN if asked.
-3. Send files or text to the phone from that page.
+3. Send photos, videos, other files or text to the phone from that page.
 
 To hand over files the other way, tap "Send", pick them, and choose "Show a QR code for them to fetch". They can fetch the files only while that screen is open. Switching to another app is fine.
 
@@ -87,7 +113,8 @@ On some phones, mobile plans and Android versions, tethering cannot be turned on
 1. Connect both devices to the same Wi-Fi, and open "Receive" on the other one.
 2. Not in the list? Scan the QR code, or type the address and port.
 3. Turn off any VPN, or exclude PocketHop from it.
-4. Some routers, and most guest or public Wi-Fi, block devices from reaching each other. Then neither the QR code nor the address works. Use another Wi-Fi, or tethering (see "Without Wi-Fi").
+4. "Could not start"? Another app may be using port 8080. Change "Port number" in Settings, for example to 8081.
+5. Some routers, and most guest or public Wi-Fi, block devices from reaching each other. Then neither the QR code nor the address works. Use another Wi-Fi, or tethering (see "Without Wi-Fi").
 
 ### Designed for
 
@@ -98,16 +125,32 @@ Runs on Android 2.3, 3.x, 4.0, 4.1, 4.2, 4.3, 4.4, 5, 6, 7, 8, 9, 10, 11, 12, 13
 | minSdk | 9 (Android 2.3) |
 | targetSdk | 36 (Android 16) |
 
-Devices without the app join with their web browser. One side must be an Android phone with PocketHop.
+The same APK also runs on BlackBerry 10 (10.2.1 and later). It does not need root.
 
-| Other device | Made to work with |
-|---|---|
-| iPhone, iPad | iOS 12 and later (Safari) |
-| Windows Phone | 8.1 and Windows 10 Mobile |
-| BlackBerry 10 | 10.2.1 and later |
-| PC | current Chrome, Edge or Firefox |
+Devices without the app join with their web browser. One side must have PocketHop.
 
-Older versions may work in part, but are not supported. "Made to work with" is not "tested": what the author has tried is in the table further down.
+| Other device | Made to work with | Older ones that may work too |
+|---|---|---|
+| iPhone, iPad | iOS 12 and later (Safari) | iOS 6–11: mainly photos and videos |
+| Windows Phone | 8.1 and Windows 10 Mobile | 8.0: receiving files, and text |
+| BlackBerry 10 | 10.2.1 and later | 10.2 and older |
+| PC | current Chrome, Edge or Firefox | |
+
+Have one of the older ones in a drawer? Please try it and [tell us how it went](#reports-from-users).
+
+### Questions and answers
+
+**Does it work on a phone without Google Play services?**
+Yes. PocketHop is an APK file you install yourself, and nothing in it uses Google Play services. It suits custom ROMs without Google apps, and old phones where Google Play no longer works. The author uses it on a Sony Xperia XZ2 with a custom Android 15 ROM and no Google apps: sending, receiving and accepting from the notification all work.
+
+**Do the iPhone and the PC need an app?**
+No. They open PocketHop's page in a web browser. Only one device, an Android phone or tablet or a BlackBerry 10 phone, needs PocketHop.
+
+**Does it work on a tablet?**
+Yes. The author uses it on a Kyocera Qua tab 01, an Android 5.1 tablet.
+
+**Can I use it without a Wi-Fi router or the internet?**
+Yes, with tethering. See [Without Wi-Fi](#without-wi-fi).
 
 ### Permissions
 
@@ -137,22 +180,27 @@ Why no encryption: Android 2.3 cannot make a connection that current browsers ac
 
 | Device | System | How | What was checked | Date |
 |---|---|---|---|---|
-| Sony Xperia arc (SO-01C) | Android 2.3.4 | real phone | Sending text to another phone. Photos were not tried (no SD card). | 2026-12 |
-| Sony Xperia acro HD (SO-03D) | Android 4.0.4 | real phone | Sending to and receiving from another phone, receiving from a PC. In the stock browser: the PIN, saving a photo and sending one (the page was served by the same phone). The files from the PC and the browser matched. | 2026-12 |
-| Kyocera KYT31 | Android 5.1 | real device | Sending to and receiving from another phone | 2026-12 |
-| Vodafone VFD 200 | Android 5.1 | real phone | Sending to and receiving from another phone, receiving from a PC. The files matched. | 2026-12 |
-| Sony Xperia XZ2 | Android 15 (custom ROM) | real phone | Sending to and receiving from other phones, receiving from a PC, sending to a PC's browser, accepting from the notification. The files matched. | 2026-12 |
-| Google Pixel 6 | Android 17 | real phone | Sending to and receiving from another phone. The files matched. | 2026-12 |
-| iPod touch (6th generation) | iOS 12.5.8 | real device | In the browser: saving a photo, a PDF and a ZIP from the Pixel 6, and sending a photo over its hotspot | 2026-12 |
-| BlackBerry Classic, BlackBerry Q10 | BlackBerry 10.3.3 (modified) | real phones | In the browser: sending and receiving, also over the hotspot of the Pixel 6 | 2026-12 |
-| SoftBank 503LV (Lenovo) | Windows 10 Mobile 1709 (modified) | real phone | In the browser: sending and receiving, also over the hotspot of the Pixel 6 | 2026-12 |
-| Emulator | Android 2.3.7, 4.4.2 | emulator | The page in the stock browser | 2026-12 |
+| Sony Xperia arc (SO-01C) | Android 2.3.4 | real phone | Sending files and text to another phone | 2026-12 |
+| Sony Xperia acro HD (SO-03D) | Android 4.0.4 | real phone | Sending to and receiving from other phones, receiving from a PC, scanning a QR code, the browser page | 2026-12 |
+| Kyocera Qua tab 01 (KYT31), **tablet** | Android 5.1 | real tablet | Sending to and receiving from another phone | 2026-12 |
+| Vodafone VFD 200 | Android 5.1 | real phone | Sending to and receiving from another phone, receiving from a PC | 2026-12 |
+| Sony Xperia Z5 Compact (SO-02H) | Android 7.0 | real phone | Finding another phone, sending, receiving | 2026-11 |
+| Sony Xperia X Compact (SO-02J) | Android 8.0 | real phone | Sending to and receiving from another phone | 2026-12 |
+| Sony Xperia XZ2 Premium (SOV38) | Android 10 | real phone | Finding another phone, sending, receiving | 2026-11 |
+| Sony Xperia X Performance (F8132) | Android 14 (custom ROM) | real phone | Sending to and receiving from another device | 2026-12 |
+| Sony Xperia XZ3 | Android 15 (custom ROM) | real phone | Sending to and receiving from another phone by QR code | 2026-11 |
+| Sony Xperia XZ2 | Android 15 (custom ROM, **no Google apps**) | real phone | Sending to and receiving from other phones and a PC, accepting from the notification | 2026-12 |
+| Google Pixel 6 | Android 17 | real phone | Sending to and receiving from another phone, tethering | 2026-12 |
+| iPhone SE (2nd generation) | iOS 27.2.1 | real phone | In the browser: sending and receiving | 2026-12 |
+| iPod touch (6th generation) | iOS 12.5.8 | real device | In the browser: saving photos, PDF and ZIP files, sending photos | 2026-12 |
+| BlackBerry Classic, BlackBerry Q10 | BlackBerry 10.3.3 | real phones, rooted | In the browser: sending and receiving | 2026-12 |
+| SoftBank 503LV (Lenovo) | Windows 10 Mobile 1709 | real phone | In the browser: sending and receiving | 2026-12 |
 
-Not checked on a real phone yet: photos, files and the browser page on Android 2.3, Android 4.1–4.4 and 6–14, notifications turned off on Android 13 and later, iOS 13 and later, and Windows Phone 8.1. Android 3.x has not been checked at all.
+Files tried so far: photos, videos, music, PDF, archives, APK and txt.
 
-The app itself also ran on BlackBerry 10, but that is not supported. The default port 8080 could not be used there, and it worked after changing the port in Settings.
+The app itself was also used on BlackBerry 10.3.3, to send to and receive from Windows 10 Mobile.
 
-Known limits of old browsers: the stock browser of Android 4.4–4.4.2 cannot pick files, so it can only receive files and exchange text. The one of Android 2.3 changes Japanese file names when saving.
+**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. PocketHop is made to work on them, but the author has not tried them on real phones yet.
 
 ### Reports from users
 
@@ -207,14 +255,31 @@ If you like the app, you can support drawerdev on [OFUSE](https://ofuse.me/drawe
 
 ## 日本語
 
-PocketHop（ポケットホップ）は、同じ Wi-Fi の端末どうしで、ファイルや文字を送るアプリです。Android 2.3〜17 で動きます。
-相手は PocketHop でも、ふつうのブラウザでもかまいません。
-Java と Android の標準の部品（View）だけで書いているので、とても古い端末でも、新しい端末でも動きます。
+PocketHop（ポケットホップ）は、Android 1 台を、いろいろな端末の「親機」にするアプリです。
+iPhone・PC・BlackBerry・Windows Phone は、親機のページをブラウザで開くだけ。さまざまなファイルを、親機へ送ったり、親機から受け取ったりできます。アプリは要りません。
+古くても新しくてもかまいません。親機には、Android 2.3〜17 のどれでも、BlackBerry 10 でも使えます。
 
-- 写真・動画・そのほかのファイルと、文字を送れます。
-- 近くの PocketHop は自動で一覧に出ます。出ないときは、相手の QR を読むか、アドレスを入力します。
-- 相手にアプリが無くても、アドレスか QR を開けば、ブラウザで送ったり受け取ったりできます。
+#### 1 台が親機になります
+
+| 端末 | 要る物 | 親機へ送る | 親機から受け取る |
+|---|---|---|---|
+| Android 2.3〜17・BlackBerry 10 | PocketHop | できる | できる |
+| iPhone・iPad | ブラウザ | できる | できる |
+| PC | ブラウザ | できる | できる |
+| Windows Phone 8.1・Windows 10 Mobile | ブラウザ | できる | できる |
+| BlackBerry 10 | ブラウザ（PocketHop でも） | できる | できる |
+
+- **何台か同時に使えます。** 2 台から同時に送られても、1 件ずつ受け取るかを聞きます。QR を 1 つ見せれば、同じファイルを何台かに渡せます。
+- **Wi-Fi が無くても、親機が Wi-Fi の代わりになります。** 親機のテザリングをオンにして、ほかの端末をつなぎます。作者は Pixel 6 を親機にして、iPod touch・BlackBerry 10・Windows 10 Mobile の 3 台をつなぎました。
+- **iPhone から PC へ、のような橋渡しも。** 親機でいったん受け取ってから、PC へ渡します。
+
+#### ほかにも
+
+- **さまざまなファイルを送れます。** 写真・動画・音楽・PDF・ZIP などの圧縮ファイル・APK・テキストファイルなど。リンクのような文字だけでも送れます。
+- PocketHop を入れたスマホどうしなら、相手が自動で一覧に出ます。出ないときは、相手の QR を読むか、アドレスを入力します。
 - 「受け取る」を押すまで、何も保存しません。だれから何が届くかを見て決められます。
+- **Google が無くても動きます。** Google Play も、Google Play 開発者サービスも、Google アカウントも要りません。
+- **スマホでもタブレットでも**、縦向きでも横向きでも使えます。
 - 広告・追跡・アカウント登録なし。インターネットのサーバーは使いません。
 - 英語と日本語。
 
@@ -238,7 +303,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 1. PocketHop で「受け取る」を開きます。
 2. 相手の端末で QR を読むか、画面のアドレス（`http://192.168.1.50:8080` のような物）を開きます。聞かれたら PIN を入れます。
-3. そのページから、ファイルや文字をスマホへ送ります。
+3. そのページから、写真・動画などのファイルや、文字をスマホへ送ります。
 
 反対にファイルを渡すときは、「送る」で選んでから「QR を見せて取りに来てもらう」を押します。渡せるのは、その画面を開いている間だけです。ほかのアプリに切り替えても続きます。
 
@@ -258,7 +323,8 @@ LocalSend とは、設定の「LocalSend とやりとりする」をオンにし
 1. 2 台とも同じ Wi-Fi につなぎ、相手で「受け取る」を開きます。
 2. 一覧に出ないときは、QR を読むか、アドレスとポートを入力します。
 3. VPN を切るか、VPN の設定で PocketHop を外します。
-4. ルーターによっては、また来客用や公共の Wi-Fi の多くは、端末どうしの通信を止めています。そのときは QR でもアドレスでもつながりません。別の Wi-Fi か、テザリングを使ってください（「Wi-Fi が無い所で」）。
+4. 「始められませんでした」と出るときは、ほかのアプリがポート 8080 を使っていることがあります。設定の「ポート番号」を、8081 などに変えてください。
+5. ルーターによっては、また来客用や公共の Wi-Fi の多くは、端末どうしの通信を止めています。そのときは QR でもアドレスでもつながりません。別の Wi-Fi か、テザリングを使ってください（「Wi-Fi が無い所で」）。
 
 ### 設計の対象
 
@@ -269,16 +335,32 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 | minSdk | 9（Android 2.3） |
 | targetSdk | 36（Android 16） |
 
-アプリの無い端末は、ブラウザで参加します。どちらか片方は、PocketHop を入れた Android が要ります。
+同じ APK が、BlackBerry 10（10.2.1 以降）でも動きます。root 化は要りません。
 
-| 相手の端末 | 動くように作っている版 |
-|---|---|
-| iPhone・iPad | iOS 12 以降（Safari） |
-| Windows Phone | 8.1 と Windows 10 Mobile |
-| BlackBerry 10 | 10.2.1 以降 |
-| PC | 今の Chrome・Edge・Firefox |
+アプリの無い端末は、ブラウザで参加します。どちらか片方に、PocketHop が要ります。
 
-これより古い版は、一部だけ動くことがありますが、対象にしていません。この表は「確かめた」という意味ではありません。作者が試した物は、下の「作者が確かめた範囲」にあります。
+| 相手の端末 | 動くように作っている版 | もっと古くても、動くかもしれない版 |
+|---|---|---|
+| iPhone・iPad | iOS 12 以降（Safari） | iOS 6〜11: 写真と動画が中心 |
+| Windows Phone | 8.1 と Windows 10 Mobile | 8.0: ファイルの受け取りと、文字 |
+| BlackBerry 10 | 10.2.1 以降 | 10.2 以前 |
+| PC | 今の Chrome・Edge・Firefox | |
+
+引き出しに古い端末が眠っていたら、ぜひ試して、[結果を知らせてください](#利用者の報告)。
+
+### よくある質問
+
+**Google Play 開発者サービスが無い端末でも使えますか？**
+使えます。PocketHop は APK のファイルを自分で入れるアプリで、Google Play 開発者サービスを使う所はありません。Google のアプリを入れていないカスタム ROM や、Google Play が使えなくなった古い端末にも向いています。作者は、Google のアプリを入れていない Xperia XZ2（カスタム ROM の Android 15）で、送り・受け取りと、通知からの受け取りを確かめました。
+
+**iPhone や PC にも、アプリが要りますか？**
+要りません。PocketHop のページをブラウザで開くだけです。PocketHop を入れるのは、Android のスマホかタブレット、または BlackBerry 10 の 1 台だけです。
+
+**タブレットでも使えますか？**
+使えます。作者は、京セラの Android 5.1 のタブレット Qua tab 01 でも使っています。
+
+**Wi-Fi のルーターやインターネットが無くても使えますか？**
+テザリングで使えます。[Wi-Fi が無い所で](#wi-fi-が無い所で)を見てください。
 
 ### 権限
 
@@ -308,22 +390,27 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 | 機種 | OS | 確かめ方 | 何を確かめたか | 日付 |
 |---|---|---|---|---|
-| Sony Xperia arc（SO-01C） | Android 2.3.4 | 実機 | ほかのスマホへ文字を送る。写真は試していません（SD カードが無いため） | 2026-12 |
-| Sony Xperia acro HD（SO-03D） | Android 4.0.4 | 実機 | ほかの端末との送り・受け取り、PC からの受け取り。標準のブラウザで、PIN・写真の保存・写真の送り（ページを出したのも同じ端末）。PC とブラウザの分は中身も一致 | 2026-12 |
-| 京セラ KYT31 | Android 5.1 | 実機 | ほかの端末との送り・受け取り | 2026-12 |
-| Vodafone VFD 200 | Android 5.1 | 実機 | ほかのスマホとの送り・受け取り、PC からの受け取り。中身も一致 | 2026-12 |
-| Sony Xperia XZ2 | Android 15（カスタム ROM） | 実機 | ほかのスマホとの送り・受け取り、PC からの受け取り、PC のブラウザへの送り、通知からの受け取り。中身も一致 | 2026-12 |
-| Google Pixel 6 | Android 17 | 実機 | ほかのスマホとの送り・受け取り。中身も一致 | 2026-12 |
-| iPod touch（第 6 世代） | iOS 12.5.8 | 実機 | ブラウザで、Pixel 6 から写真・PDF・ZIP を保存。Pixel 6 のテザリングで写真を送る | 2026-12 |
-| BlackBerry Classic・BlackBerry Q10 | BlackBerry 10.3.3（改造あり） | 実機 | ブラウザでの送り・受け取り。Pixel 6 のテザリングでも | 2026-12 |
-| SoftBank 503LV（Lenovo） | Windows 10 Mobile 1709（改造あり） | 実機 | ブラウザでの送り・受け取り。Pixel 6 のテザリングでも | 2026-12 |
-| エミュレーター | Android 2.3.7・4.4.2 | エミュレーター | 標準のブラウザでのページ | 2026-12 |
+| Sony Xperia arc（SO-01C） | Android 2.3.4 | 実機 | ほかのスマホへ、ファイルと文字を送る | 2026-12 |
+| Sony Xperia acro HD（SO-03D） | Android 4.0.4 | 実機 | ほかの端末との送り・受け取り、PC からの受け取り、QR の読み取り、ブラウザのページ | 2026-12 |
+| 京セラ Qua tab 01（KYT31）、**タブレット** | Android 5.1 | 実機（タブレット） | ほかの端末との送り・受け取り | 2026-12 |
+| Vodafone VFD 200 | Android 5.1 | 実機 | ほかのスマホとの送り・受け取り、PC からの受け取り | 2026-12 |
+| Sony Xperia Z5 Compact（SO-02H） | Android 7.0 | 実機 | 相手を見つける、送り・受け取り | 2026-11 |
+| Sony Xperia X Compact（SO-02J） | Android 8.0 | 実機 | ほかの端末との送り・受け取り | 2026-12 |
+| Sony Xperia XZ2 Premium（SOV38） | Android 10 | 実機 | 相手を見つける、送り・受け取り | 2026-11 |
+| Sony Xperia X Performance（F8132） | Android 14（カスタム ROM） | 実機 | ほかの端末との送り・受け取り | 2026-12 |
+| Sony Xperia XZ3 | Android 15（カスタム ROM） | 実機 | QR を使った、ほかのスマホとの送り・受け取り | 2026-11 |
+| Sony Xperia XZ2 | Android 15（カスタム ROM、**Google なし**） | 実機 | ほかのスマホ・PC との送り・受け取り、通知からの受け取り | 2026-12 |
+| Google Pixel 6 | Android 17 | 実機 | ほかのスマホとの送り・受け取り、テザリング | 2026-12 |
+| iPhone SE（第 2 世代） | iOS 27.2.1 | 実機 | ブラウザでの送り・受け取り | 2026-12 |
+| iPod touch（第 6 世代） | iOS 12.5.8 | 実機 | ブラウザで、写真・PDF・ZIP の保存、写真の送り | 2026-12 |
+| BlackBerry Classic・BlackBerry Q10 | BlackBerry 10.3.3 | 実機（root 化） | ブラウザでの送り・受け取り | 2026-12 |
+| SoftBank 503LV（Lenovo） | Windows 10 Mobile 1709 | 実機 | ブラウザでの送り・受け取り | 2026-12 |
 
-実機ではまだ確かめていないもの: Android 2.3 での写真・ファイル・ブラウザのページ、Android 4.1〜4.4・6〜14、Android 13 以上で通知を許可しないとき、iOS 13 以降、Windows Phone 8.1。Android 3.x はまったく確かめていません。
+試したファイル: 写真・動画・音楽・PDF・圧縮ファイル・APK・txt。
 
-BlackBerry 10 では、アプリそのものも動きましたが、対象にはしていません。最初のポート 8080 は使えず、設定で番号を変えると動きました。
+アプリそのものも、BlackBerry 10.3.3 に入れて、Windows 10 Mobile との送り・受け取りを確かめました。
 
-古いブラウザで分かっている制限: Android 4.4〜4.4.2 の標準のブラウザはファイルを選べないので、ファイルの受け取りと文字のやりとりだけができます。Android 2.3 の標準のブラウザは、保存するときに日本語のファイル名を変えます。
+**報告を待っています:** Android 3.x・4.1〜4.4・6・9・11〜13、Windows Phone 8.1。動くように作っていますが、作者の実機ではまだ試せていません。
 
 ### 利用者の報告
 

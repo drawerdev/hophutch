@@ -1,8 +1,8 @@
-PocketHop sends files and text between devices on the same Wi-Fi. It runs on Android 2.3–17, so a phone from a drawer can still hand over its photos. The other device can use PocketHop too, or just a web browser.
+PocketHop turns one Android phone into a meeting point for all your devices. An iPhone, a PC, a BlackBerry 10 phone and a Windows Phone each open its page in a web browser, then send all kinds of files to it or fetch them from it. Only the phone in the middle needs the app, and it can run anything from Android 2.3 to 17.
 
 <b>What it does</b>
 <ul>
-<li>Sends photos, videos, any other files, and text.</li>
+<li>Sends all kinds of files: photos, videos, music, PDF, ZIP and other archives, APK, text files and more. Plain text too.</li>
 <li>Finds other phones with PocketHop nearby. If one does not show up, scan its QR code or type its address.</li>
 <li>Without the app on the other side: open the address, or scan the QR code, and send or fetch in the browser.</li>
 <li>Asks before anything is saved. You see who is sending and what.</li>
@@ -12,8 +12,9 @@ PocketHop sends files and text between devices on the same Wi-Fi. It runs on And
 
 <b>What it does not do</b>
 <ul>
+<li>Does not need Google Play services or a Google account.</li>
 <li>No ads, no tracking, no account. It does not use any server on the internet.</li>
 <li>Transfers are not encrypted. The PIN only keeps other people on the same Wi-Fi from opening the page by accident. Use it on a Wi-Fi you trust.</li>
 </ul>
 
-Designed for: Android 2.3–17.
+Designed for: Android 2.3–17, phones and tablets.
