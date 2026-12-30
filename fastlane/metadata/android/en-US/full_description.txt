@@ -6,7 +6,7 @@ HopHutch turns one Android phone into a meeting point for all your devices. An i
 <li>Finds other phones with HopHutch nearby. If one does not show up, scan its QR code or type its address.</li>
 <li>Without the app on the other side: open the address, or scan the QR code, and send or fetch in the browser.</li>
 <li>Asks before anything is saved. You see who is sending and what.</li>
-<li>Can exchange with LocalSend (off by default; encryption must be turned off in LocalSend).</li>
+<li>Experimental support for LocalSend, an app by other authors (off by default; encryption must be turned off in LocalSend). Not tried with the LocalSend app itself yet.</li>
 <li>Encrypts transfers between two phones with HopHutch 1.1 or later on Android 4.1 or later (except 4.1.1). Scan the QR code to also check that you are sending to that phone.</li>
 <li>English and Japanese.</li>
 </ul>
@@ -17,5 +17,7 @@ HopHutch turns one Android phone into a meeting point for all your devices. An i
 <li>No ads, no tracking, no account. It does not use any server on the internet.</li>
 <li>Does not encrypt transfers with browsers, LocalSend, Android 2.3–4.0 or PocketHop 1.0. The PIN is not encryption. Use it on a Wi-Fi you trust.</li>
 </ul>
+
+Planned: sending from browser to browser through the phone. A PC version, starting with Windows, is also being considered.
 
 Designed for: Android 2.3–17, phones and tablets. Formerly PocketHop.

@@ -259,7 +259,7 @@
     <string name="about_official_warning">ここ以外から入れたものは、偽物の可能性があります。</string>
     <string name="about_app_heading">このアプリについて</string>
     <string name="about_app_promise">同じ Wi-Fi・LAN の端末とだけ通信します。インターネットのサーバーは使いません。広告・追跡なし。</string>
-    <string name="about_app_unencrypted">アプリどうしは暗号化します（Android 4.1 以上、1.1 以上）。ブラウザ・LocalSend とは暗号化されません。信用できる Wi-Fi で使ってください。</string>
+    <string name="about_app_unencrypted">アプリどうしは暗号化します（Android 4.1 以上〔4.1.1 を除く〕、1.1 以上）。ブラウザ・LocalSend とは暗号化されません。信用できる Wi-Fi で使ってください。</string>
     <string name="about_report_heading">問題の報告</string>
     <string name="about_report_desc">エラー報告に入るのは、アプリの版・Android の版・機種名だけです。</string>
     <string name="about_report_copy">エラー報告をコピー</string>

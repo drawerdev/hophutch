@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <strong>App:</strong> Android 2.3–17 phones and tablets / BlackBerry 10 · 0.4 MB<br>
+  <strong>App:</strong> Android 2.3–17 phones and tablets / BlackBerry 10 · 0.5 MB<br>
   <strong>Browser:</strong> iPhone / iPad (iOS 12+) · PC · Windows Phone 8.1 / Windows 10 Mobile · BlackBerry 10<br>
   Free · No ads · No account · No internet needed · Works without Google Play services · GPL-3.0-or-later
 </p>
@@ -98,7 +98,7 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 
 To hand over files the other way, tap "Send", pick them, and choose "Show a QR code for them to fetch". They can fetch the files only while that screen is open. Switching to another app is fine.
 
-LocalSend: turn on "Exchange with LocalSend" in Settings, and turn encryption off in the other LocalSend.
+LocalSend: turn on "Exchange with LocalSend" in Settings, and turn encryption off in the other LocalSend. LocalSend is an app by other authors. HopHutch is not an official LocalSend app and is not affiliated with it.
 
 ### Without Wi-Fi
 
@@ -114,7 +114,7 @@ On some phones, mobile plans and Android versions, tethering cannot be turned on
 1. Connect both devices to the same Wi-Fi, and open "Receive" on the other one.
 2. Not in the list? Scan the QR code, or type the address and port.
 3. Turn off any VPN, or exclude HopHutch from it.
-4. "Could not start"? Another app may be using port 8080. Change "Port number" in Settings, for example to 8081.
+4. "Could not start"? Another app may be using port 8080. Change "Port number" in Settings, for example to 8081. The author's BlackBerry 10 phone needed this to receive with the app.
 5. Some routers, and most guest or public Wi-Fi, block devices from reaching each other. Then neither the QR code nor the address works. Use another Wi-Fi, or tethering (see "Without Wi-Fi").
 
 ### Designed for
@@ -138,6 +138,14 @@ Devices without the app join with their web browser. One side must have HopHutch
 | PC | current Chrome, Edge or Firefox | |
 
 Have one of the older ones in a drawer? Please try it and [tell us how it went](#reports-from-users).
+
+### What's next
+
+These are planned but not in this version. There are no dates yet, and plans may change.
+
+- **From browser to browser.** For example, from an iPhone to a PC. The Android phone in the middle only passes files along, so you do not have to operate it each time.
+- **Easier to keep ready to receive.** Fewer steps on the phone before others can send to it.
+- **A PC version.** The author is also thinking of releasing HopHutch for PC, starting with Windows.
 
 ### Questions and answers
 
@@ -163,7 +171,7 @@ Yes, up to version 1.0.0. Other apps named PocketHop are not made by drawerdev. 
 
 | Permission | Why |
 |---|---|
-| `INTERNET` | Android requires it for any network connection, including inside your Wi-Fi. HopHutch only talks to devices on the local network. |
+| `INTERNET` | Android requires it for any network connection, including inside your Wi-Fi. HopHutch only talks to devices on the local network, or to an address you type yourself. |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Finding this phone's address on the Wi-Fi, and noticing a VPN. |
 | `CHANGE_WIFI_MULTICAST_STATE` | Finding nearby devices. |
 | `WAKE_LOCK` | Keeping a transfer going when the screen turns off. |
@@ -208,7 +216,7 @@ Files tried so far: photos, videos, music, PDF, archives, APK and txt.
 
 The app itself was also used on BlackBerry 10.3.3, to send to and receive from Windows 10 Mobile.
 
-**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. HopHutch is made to work on them, but the author has not tried them on real phones yet.
+**Reports wanted:** Android 3.x, 4.1–4.4, 6, 9 and 11–13, and Windows Phone 8.1. HopHutch is made to work on them, but the author has not tried them on real phones yet. Exchanging with the LocalSend app has not been tried yet either.
 
 ### Reports from users
 
@@ -316,7 +324,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 
 反対にファイルを渡すときは、「送る」で選んでから「QR を見せて取りに来てもらう」を押します。渡せるのは、その画面を開いている間だけです。ほかのアプリに切り替えても続きます。
 
-LocalSend とは、設定の「LocalSend とやりとりする」をオンにし、相手の LocalSend で暗号化を切ると使えます。
+LocalSend とは、設定の「LocalSend とやりとりする」をオンにし、相手の LocalSend で暗号化を切ると使えます。LocalSend は別の作者のアプリです。HopHutch は公式の物でも、提携した物でもありません。
 
 ### Wi-Fi が無い所で
 
@@ -332,7 +340,7 @@ LocalSend とは、設定の「LocalSend とやりとりする」をオンにし
 1. 2 台とも同じ Wi-Fi につなぎ、相手で「受け取る」を開きます。
 2. 一覧に出ないときは、QR を読むか、アドレスとポートを入力します。
 3. VPN を切るか、VPN の設定で HopHutch を外します。
-4. 「始められませんでした」と出るときは、ほかのアプリがポート 8080 を使っていることがあります。設定の「ポート番号」を、8081 などに変えてください。
+4. 「始められませんでした」と出るときは、ほかのアプリがポート 8080 を使っていることがあります。設定の「ポート番号」を、8081 などに変えてください。作者の BlackBerry 10 では、アプリで受け取るときにこれが要りました。
 5. ルーターによっては、また来客用や公共の Wi-Fi の多くは、端末どうしの通信を止めています。そのときは QR でもアドレスでもつながりません。別の Wi-Fi か、テザリングを使ってください（「Wi-Fi が無い所で」）。
 
 ### 設計の対象
@@ -356,6 +364,14 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 | PC | 今の Chrome・Edge・Firefox | |
 
 引き出しに古い端末が眠っていたら、ぜひ試して、[結果を知らせてください](#利用者の報告)。
+
+### これからの予定
+
+次の機能を予定しています。この版にはまだ入っていません。時期は未定で、内容が変わることもあります。
+
+- **ブラウザどうしで送り合う**: たとえば iPhone から PC へ。間の Android は中継役だけをして、そのたびに操作しなくてすむようにします。
+- **受け取りの待ち受けを楽に**: ほかの端末から送れるようにするまでの、スマホでの手間を減らします。
+- **PC 版**: HopHutch の PC 版を出すことも考えています。まず Windows からです。
 
 ### よくある質問
 
@@ -381,7 +397,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 | 権限 | 使う理由 |
 |---|---|
-| `INTERNET` | Wi-Fi の中の通信にも、Android ではこの権限が要ります。HopHutch が通信するのは、同じ LAN の端末とだけです。 |
+| `INTERNET` | Wi-Fi の中の通信にも、Android ではこの権限が要ります。HopHutch が通信するのは、同じ LAN の端末か、自分で入力したアドレスの端末とだけです。 |
 | `ACCESS_NETWORK_STATE`・`ACCESS_WIFI_STATE` | この端末の Wi-Fi の中のアドレスを調べる。VPN に気づく。 |
 | `CHANGE_WIFI_MULTICAST_STATE` | 近くの端末をさがす。 |
 | `WAKE_LOCK` | 画面が消えても、送受信を続ける。 |
@@ -426,7 +442,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 アプリそのものも、BlackBerry 10.3.3 に入れて、Windows 10 Mobile との送り・受け取りを確かめました。
 
-**報告を待っています:** Android 3.x・4.1〜4.4・6・9・11〜13、Windows Phone 8.1。動くように作っていますが、作者の実機ではまだ試せていません。
+**報告を待っています:** Android 3.x・4.1〜4.4・6・9・11〜13、Windows Phone 8.1。動くように作っていますが、作者の実機ではまだ試せていません。LocalSend のアプリとのやりとりも、まだ試せていません。
 
 ### 利用者の報告
 

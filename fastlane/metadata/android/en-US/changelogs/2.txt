@@ -1,4 +1,4 @@
-- PocketHop is now HopHutch. Install it over 1.0.0; your settings stay. Received files go to Download/HopHutch.
+- PocketHop is now HopHutch. Install it over 1.0.0; your settings stay. Received files go to Downloads/HopHutch.
 - Encrypted between two phones with HopHutch 1.1 on Android 4.1 or later (except 4.1.1). Scan the QR code to check that it is the right phone.
 - The screens show "Encrypted" or "Not encrypted".
 - Fixed: empty files did not arrive between two phones with the app.

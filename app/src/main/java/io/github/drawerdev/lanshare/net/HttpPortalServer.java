@@ -449,7 +449,7 @@ public class HttpPortalServer {
             }
 
             if ("POST".equals(method) && "/api/localsend/v2/register".equals(path)) {
-                handleLocalSendRegister(out);
+                handleLocalSendRegister(req, in, out);
                 return;
             }
 
@@ -1173,7 +1173,9 @@ public class HttpPortalServer {
         }
     }
 
-    private void handleLocalSendRegister(OutputStream out) throws IOException {
+    private void handleLocalSendRegister(HttpRequestParser.HttpRequest req, InputStream in, OutputStream out) throws IOException {
+        // Closing with the body unread resets the connection before the answer arrives
+        readBodyString(req, in);
         JsonMini.JsonObject resp = JsonMini.object()
                 .putVal("alias", deviceAlias)
                 .putVal("version", "2.0")

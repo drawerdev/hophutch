@@ -27,7 +27,7 @@ body:
     id: app_version
     attributes:
       label: "App version / アプリの版"
-      description: "Shown in the app's About screen / アプリの「情報」の画面に出ています"
+      description: "Shown under About, at the bottom of Settings / 設定の一番下の「情報」に出ています"
     validations:
       required: true
   - type: dropdown
@@ -50,7 +50,7 @@ body:
     id: problem
     attributes:
       label: "What went wrong (if anything) / 起きたこと（動かなかったとき）"
-      description: "If the app has \"Copy error report\" in About, paste it here / 「情報」の画面に「エラー報告をコピー」があれば、ここに貼ってください"
+      description: "Tap \"Copy error report\" at the bottom of Settings and paste it here / 設定の一番下の「エラー報告をコピー」を押して、ここに貼ってください"
     validations:
       required: false
   - type: checkboxes

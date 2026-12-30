@@ -265,7 +265,7 @@
     <string name="about_official_warning">Copies from anywhere else may be fake.</string>
     <string name="about_app_heading">About this app</string>
     <string name="about_app_promise">This app only talks to devices on the same Wi-Fi or LAN. It uses no internet server. No ads, no tracking.</string>
-    <string name="about_app_unencrypted">Transfers between two phones with the app are encrypted (Android 4.1 or later, version 1.1 or later). Transfers with browsers and LocalSend are not. Use a Wi-Fi you trust.</string>
+    <string name="about_app_unencrypted">Transfers between two phones with the app are encrypted (Android 4.1 or later except 4.1.1, version 1.1 or later). Transfers with browsers and LocalSend are not. Use a Wi-Fi you trust.</string>
     <string name="about_report_heading">Report a problem</string>
     <string name="about_report_desc">The error report has only the app version, the Android version and the device model.</string>
     <string name="about_report_copy">Copy error report</string>
