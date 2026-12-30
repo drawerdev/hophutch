@@ -1,0 +1,19 @@
+PocketHop sends files and text between devices on the same Wi-Fi. It runs on Android 2.3–17, so a phone from a drawer can still hand over its photos. The other device can use PocketHop too, or just a web browser.
+
+<b>What it does</b>
+<ul>
+<li>Sends photos, videos, any other files, and text.</li>
+<li>Finds other phones with PocketHop nearby. If one does not show up, scan its QR code or type its address.</li>
+<li>Without the app on the other side: open the address, or scan the QR code, and send or fetch in the browser.</li>
+<li>Asks before anything is saved. You see who is sending and what.</li>
+<li>Can exchange with LocalSend (off by default; encryption must be turned off in LocalSend).</li>
+<li>English and Japanese.</li>
+</ul>
+
+<b>What it does not do</b>
+<ul>
+<li>No ads, no tracking, no account. It does not use any server on the internet.</li>
+<li>Transfers are not encrypted. The PIN only keeps other people on the same Wi-Fi from opening the page by accident. Use it on a Wi-Fi you trust.</li>
+</ul>
+
+Designed for: Android 2.3–17.

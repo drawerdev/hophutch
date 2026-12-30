@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout_scan_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Camera preview -->
+    <SurfaceView
+        android:id="@+id/sv_camera_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Viewfinder HUD overlay -->
+    <io.github.drawerdev.lanshare.ui.ViewFinderView
+        android:id="@+id/v_finder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top header -->
+    <LinearLayout
+        android:id="@+id/layout_scan_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:background="@color/scan_overlay_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/spacing_medium"
+        android:paddingLeft="@dimen/spacing_large"
+        android:paddingRight="@dimen/spacing_large"
+        android:paddingTop="@dimen/spacing_medium">
+
+        <TextView
+            android:id="@+id/tv_scan_header_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_tiny"
+            android:gravity="center"
+            android:text="@string/title_scan_qr"
+            android:textColor="@color/text_primary_dark"
+            android:textSize="@dimen/text_size_section"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_scan_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/scan_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="@dimen/text_size_caption" />
+    </LinearLayout>
+
+    <!-- Bottom footer -->
+    <LinearLayout
+        android:id="@+id/layout_scan_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/scan_overlay_bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/spacing_medium"
+        android:paddingLeft="@dimen/spacing_large"
+        android:paddingRight="@dimen/spacing_large"
+        android:paddingTop="@dimen/spacing_medium">
+
+        <Button
+            android:id="@+id/btn_scan_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/touch_target_height"
+            android:text="@string/btn_cancel"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- QVGA (240x320) Safe Spacing -->
+    <dimen name="spacing_tiny">4dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_size_title">19sp</dimen>
+    <dimen name="text_size_section">16sp</dimen>
+    <dimen name="text_size_body">15sp</dimen>
+    <dimen name="text_size_caption">13sp</dimen>
+    <dimen name="text_size_tile">14sp</dimen>
+    <dimen name="text_size_big">22sp</dimen>
+    <dimen name="text_size_pin">30sp</dimen>
+
+    <!-- Radii -->
+    <dimen name="corner_radius_card">14dp</dimen>
+    <dimen name="corner_radius_button">12dp</dimen>
+
+    <!-- Touch Targets -->
+    <dimen name="touch_target_height">48dp</dimen>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="IconView">
+        <attr name="icon">
+            <enum name="up" value="0" />
+            <enum name="down" value="1" />
+            <enum name="back" value="2" />
+            <enum name="image" value="3" />
+            <enum name="file" value="4" />
+            <enum name="text" value="5" />
+            <enum name="phone" value="6" />
+            <enum name="computer" value="7" />
+            <enum name="qr" value="8" />
+            <enum name="keyboard" value="9" />
+            <enum name="settings" value="10" />
+            <enum name="chevron" value="11" />
+            <enum name="check" value="12" />
+            <enum name="alert" value="13" />
+            <enum name="folder" value="14" />
+            <enum name="close" value="15" />
+        </attr>
+        <!-- Draws a light blue rounded square behind the drawing -->
+        <attr name="iconSquare" format="boolean" />
+    </declare-styleable>
+</resources>

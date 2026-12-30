@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="10dp"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="10dp">
+
+<TextView
+    android:id="@+id/received_body"
+    android:tag="text_primary"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:maxLines="12"
+    android:textSize="@dimen/text_size_body" />
+
+<TextView
+    style="@style/Caption"
+    android:id="@+id/received_note"
+    android:tag="text_secondary"
+    android:layout_marginTop="4dp"
+    android:text="@string/text_not_saved" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/received_copy"
+    android:tag="btn_outline_info"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:text="@string/btn_copy_url" />
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/received_open"
+    android:tag="btn_outline_info"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginLeft="10dp"
+    android:layout_marginStart="10dp"
+    android:layout_weight="1"
+    android:text="@string/btn_open" />
+</LinearLayout>
+</LinearLayout>

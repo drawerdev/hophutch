@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- PocketHop app icon on a rounded tile, for Android 7.1 and older and for stores. Same picture as the master. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="14.7830 14.7830 78.4340 78.4340">
+  <rect id="background" x="18" y="18" width="72" height="72" rx="15.3" fill="#15171C"/>
+  <g id="foreground">
+    <!-- Left ear -->
+    <path d="M39.60,60.82 L35.38,30.81 A6.3,6.3 0 0 1 47.86,29.06 L52.07,59.06 Z" fill="#FFFFFF"/>
+    <!-- Head -->
+    <path d="M36,63.5 V59.5 A18,16 0 0 1 72,59.5 V63.5 Z" fill="#FFFFFF"/>
+    <!-- Right ear, below the crease -->
+    <path d="M63.00,23.70 L74.32,31.05 L68.33,59.22 L56.01,56.60 Z" fill="#FFFFFF"/>
+    <!-- Gap around the folded tip -->
+    <path d="M63.29,24.11 L61.79,25.20 A5.8,5.8 0 0 0 68.60,34.59 L73.62,30.94 Z" fill="#15171C" stroke="#15171C" stroke-width="3.4" stroke-linejoin="round"/>
+    <!-- Folded tip, like the corner of a file -->
+    <path d="M63.29,24.11 L61.79,25.20 A5.8,5.8 0 0 0 68.60,34.59 L73.62,30.94 Z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1" stroke-linejoin="round"/>
+    <!-- Eyes -->
+    <path d="M43.7,56 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0 Z M58.5,56 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0 Z" fill="#15171C"/>
+    <!-- Pocket -->
+    <path d="M31.5,68.2 H76.5 V69 Q76.5,75 70.5,77.6 L56.6,83.2 Q54,84.2 51.4,83.2 L37.5,77.6 Q31.5,75 31.5,69 Z" fill="#FB923C" stroke="#FB923C" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

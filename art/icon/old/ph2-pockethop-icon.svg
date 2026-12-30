@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!--
+  PocketHop app icon, master (icon spec v2). 108 x 108 grid.
+  Dark background (#15171C) with white phone, orange hop arc (#FB923C), and blue file (#38BDF8).
+  Motif safe area: everything stays inside the circle centred at (54, 54), radius 46.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <rect id="background" width="108" height="108" fill="#15171C"/>
+  <g id="foreground">
+    <rect x="18" y="42" width="30" height="45" rx="5" fill="none" stroke="#F8FAFC" stroke-width="6.5"/>
+    <circle cx="33" cy="78" r="2.8" fill="#F8FAFC"/>
+    <path d="M33,33 Q45,16 58,23" fill="none" stroke="#FB923C" stroke-width="7" stroke-linecap="round"/>
+    <g transform="rotate(8 73 48)">
+      <path d="M58,32 Q58,29 61,29 H76 L87,40 V63 Q87,66 84,66 H61 Q58,66 58,63 Z" fill="#38BDF8"/>
+      <path d="M76,29 V38 Q76,40 78,40 H87 Z" fill="#FB923C"/>
+    </g>
+  </g>
+</svg>

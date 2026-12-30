@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_text"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+<LinearLayout
+    style="@style/PanelBody">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tv_title_text"
+    android:paddingBottom="12dp"
+    android:text="@string/title_text"
+    android:textSize="@dimen/text_size_title"
+    android:textStyle="bold" />
+
+<EditText
+    android:id="@+id/et_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/card_bg"
+    android:gravity="top"
+    android:hint="@string/hint_text"
+    android:inputType="textMultiLine"
+    android:minLines="5"
+    android:padding="12dp"
+    android:textSize="@dimen/text_size_body" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_paste"
+    android:tag="btn_outline_info"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:text="@string/btn_paste" />
+
+<Button
+    style="@style/Btn.Primary"
+    android:id="@+id/btn_text_next"
+    android:tag="btn_primary"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginLeft="10dp"
+    android:layout_weight="1"
+    android:text="@string/btn_next" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/text_note"
+    android:layout_marginTop="8dp" />
+</LinearLayout>
+</ScrollView>

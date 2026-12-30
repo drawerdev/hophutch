@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_home"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="visible">
+
+<LinearLayout
+    style="@style/PanelBody">
+<TextView
+    style="@style/Body"
+    android:tag="text_secondary"
+    android:id="@+id/tv_home_lead"
+    android:gravity="center"
+    android:text="@string/home_lead" />
+
+<LinearLayout
+    style="@style/Card"
+    android:tag="card"
+    android:id="@+id/ll_sessions"
+    android:layout_marginTop="8dp"
+    android:visibility="gone">
+
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/row_chosen"
+    android:tag="btn_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/card_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingBottom="4dp"
+    android:paddingLeft="14dp"
+    android:paddingRight="4dp"
+    android:paddingTop="4dp"
+    android:visibility="gone">
+<include
+    android:id="@+id/chosen_home"
+    layout="@layout/item_chosen"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1" />
+
+<TextView
+    android:id="@+id/btn_clear_chosen"
+    android:tag="text_danger"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:contentDescription="@string/clear_chosen_description"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="@dimen/touch_target_height"
+    android:minWidth="@dimen/touch_target_height"
+    android:paddingLeft="8dp"
+    android:paddingRight="8dp"
+    android:text="@string/btn_clear_chosen"
+    android:textSize="@dimen/text_size_body"
+    android:textStyle="bold" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/ll_home_buttons"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:id="@+id/btn_send"
+    android:tag="btn_primary"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/btn_primary"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="96dp"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+<io.github.drawerdev.lanshare.ui.IconView
+    android:tag="icon_on_accent"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:padding="0dp"
+    app:icon="up" />
+
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="12dp"
+    android:orientation="vertical">
+
+<TextView
+    style="@style/Body"
+    android:tag="text_on_accent"
+    android:layout_width="wrap_content"
+    android:text="@string/home_send"
+    android:textSize="@dimen/text_size_big"
+    android:textStyle="bold" />
+
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_on_accent"
+    android:id="@+id/tv_send_desc"
+    android:layout_width="wrap_content"
+    android:text="@string/home_send_desc" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/btn_receive"
+    android:tag="btn_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/card_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="96dp"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+<io.github.drawerdev.lanshare.ui.IconView
+    android:tag="icon_primary"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:padding="0dp"
+    app:icon="down" />
+
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="12dp"
+    android:orientation="vertical">
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:layout_width="wrap_content"
+    android:text="@string/home_receive"
+    android:textSize="@dimen/text_size_big"
+    android:textStyle="bold" />
+
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+<View
+    android:id="@+id/view_receive_dot"
+    android:layout_width="10dp"
+    android:layout_height="10dp"
+    android:layout_marginRight="6dp"
+    android:background="@drawable/status_dot_active"
+    android:visibility="gone" />
+<TextView
+    style="@style/Caption"
+    android:tag="text_primary"
+    android:id="@+id/tv_receive_desc"
+    android:layout_width="wrap_content"
+    android:text="@string/home_receive_desc" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+
+<FrameLayout
+    android:id="@+id/line_name"
+    android:tag="row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="@dimen/touch_target_height">
+<LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:orientation="horizontal">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:layout_width="wrap_content"
+    android:text="@string/home_this_device" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_primary"
+    android:id="@+id/tv_home_name"
+    android:layout_width="wrap_content"
+    android:layout_marginLeft="4dp"
+    android:layout_weight="1"
+    android:ellipsize="end"
+    android:singleLine="true"
+    android:textStyle="bold" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_info"
+    android:layout_width="wrap_content"
+    android:layout_marginLeft="12dp"
+    android:text="@string/btn_change"
+    android:textStyle="bold" />
+</LinearLayout>
+</FrameLayout>
+
+<io.github.drawerdev.lanshare.ui.RabbitView
+    android:id="@+id/view_rabbit"
+    android:tag="rabbit"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1" />
+</LinearLayout>
+</ScrollView>

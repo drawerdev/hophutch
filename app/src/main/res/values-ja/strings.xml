@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Common -->
+    <string name="app_name">PocketHop</string>
+    <string name="btn_back">戻る</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_close">閉じる</string>
+    <string name="btn_yes">はい</string>
+    <string name="btn_done">完了</string>
+    <string name="btn_next">次へ</string>
+    <string name="btn_change">変える</string>
+    <string name="btn_stop">止める</string>
+    <string name="remove_item_description">%1$s を消す</string>
+    <string name="dot_separator">" ・ "</string>
+    <plurals name="items_count">
+        <item quantity="other">%1$d 個</item>
+    </plurals>
+
+    <!-- Home -->
+    <string name="home_lead">同じ Wi-Fi にいる端末とやりとりします。</string>
+    <string name="home_send">送る</string>
+    <string name="home_send_desc">写真・ファイル・文字を選ぶ</string>
+    <string name="home_receive">受け取る</string>
+    <string name="home_receive_desc">ほかの端末から見つけてもらう</string>
+    <string name="home_receiving_desc">受け取れます。押すと QR と PIN を表示</string>
+    <string name="home_this_device">この端末の名前:</string>
+    <string name="session_waiting">%1$s の返事を待っています</string>
+    <string name="session_sending">%1$s へ送っています %2$d%%</string>
+    <string name="session_sent">%1$s へ送りました</string>
+    <string name="session_send_failed">%1$s へ送れませんでした</string>
+    <string name="session_receiving">%1$s から受け取っています %2$d%%</string>
+    <string name="session_arriving">%1$s から届くのを待っています</string>
+
+    <!-- What to send -->
+    <string name="title_what">何を送りますか</string>
+    <string name="title_add">何を追加しますか</string>
+    <string name="home_chosen">選んだ物が残っています</string>
+    <string name="btn_clear_chosen">消す</string>
+    <string name="clear_chosen_description">選んだ物を消す</string>
+    <plurals name="items_more">
+        <item quantity="other">ほか %1$d 個</item>
+    </plurals>
+    <string name="what_chosen">選んである物</string>
+    <string name="btn_go_on">このまま進む</string>
+    <string name="what_replaces">上から選ぶと、入れ替わります</string>
+    <string name="what_adds">上から選ぶと、追加されます</string>
+    <string name="what_photos_videos">写真・動画</string>
+    <string name="what_photos">写真</string>
+    <string name="what_files">ファイル</string>
+    <string name="what_received">受け取ったファイル</string>
+    <string name="what_text">文字・URL</string>
+    <string name="title_text">文字・URL</string>
+    <string name="hint_text">文字や URL を入力するか、貼り付けてください</string>
+    <string name="btn_paste">貼り付け</string>
+    <string name="clipboard_empty">貼り付ける文字がありません</string>
+    <string name="text_note">テキストファイル（.txt）として届きます</string>
+    <string name="text_empty_warning">文字を入力してください</string>
+
+    <!-- Choosing a device -->
+    <string name="title_who">どの端末に送りますか</string>
+    <string name="who_to_send">送る物</string>
+    <string name="btn_choose_again">選び直す</string>
+    <string name="btn_add_more">追加する</string>
+    <string name="show_more_items">ほか %1$d 個を見る</string>
+    <string name="send_to_device">%1$s へ送る</string>
+    <string name="who_nearby">近くの端末</string>
+    <string name="btn_search_again">さがし直す</string>
+    <string name="searching_peers">さがしています…</string>
+    <string name="who_others">一覧にいないとき</string>
+    <string name="scan_row">相手の QR を読み取る</string>
+    <string name="scan_row_desc">相手も PocketHop のとき</string>
+    <string name="pickup_row">QR を見せて取りに来てもらう</string>
+    <string name="pickup_row_desc">iPhone や PC。アプリは要りません</string>
+    <string name="address_row">アドレスを入力する</string>
+    <string name="address_hint">例: 192.168.1.50:8080</string>
+    <string name="btn_send">送る</string>
+    <string name="invalid_address">「192.168.1.50:8080」の形で入力してください</string>
+    <string name="not_found_title">まだ見つかりません</string>
+    <string name="not_found_steps">1. 相手の PocketHop で「受け取る」を開く\n2. 2 台とも同じ Wi-Fi につなぐ\n3. VPN を切る\n4. Wi-Fi が無い所では、片方のテザリングにもう片方をつなぐ</string>
+    <string name="not_found_vpn">VPN がオンです。切ってから試してください。</string>
+    <string name="peer_badge_pockethop">PocketHop</string>
+    <string name="peer_badge_localsend">LocalSend</string>
+    <plurals name="send_to_peer_format">
+        <item quantity="other">%2$s へ %1$d 個を送りますか？</item>
+    </plurals>
+
+    <!-- Receiving -->
+    <string name="title_receive">受け取る</string>
+    <string name="title_pickup">取りに来てもらう</string>
+    <string name="receive_ready">受け取れます</string>
+    <string name="auto_stop_after">%1$d 分使わないと自動で止まります</string>
+    <string name="auto_stop_never">止めるまで続きます</string>
+    <string name="qr_caption">iPhone・PC は、カメラで読むかブラウザで開く</string>
+    <string name="qr_description">このアドレスの QR コード</string>
+    <string name="btn_copy_url">コピー</string>
+    <string name="url_copied">URL をコピーしました</string>
+    <string name="pin_label">聞かれたらこの PIN</string>
+    <string name="btn_regen_pin">作り直す</string>
+    <string name="pin_regenerated">新しい PIN にしました</string>
+    <string name="peer_hint_title">PocketHop どうしなら</string>
+    <string name="peer_hint_desc">相手の一覧に「%1$s」と出ます</string>
+    <string name="ask_here">届いたら、受け取るかどうかをここで聞きます。</string>
+    <string name="ip_hint">つながらないときは別のアドレスを試す</string>
+    <string name="pickup_items">渡す物</string>
+    <string name="pickup_note">この画面を開いている間だけ渡せます。ほかのアプリに切り替えても続きます。</string>
+    <string name="btn_cancel_share">やめる</string>
+    <string name="receive_stopped">受け取りは止まっています</string>
+    <string name="start_failed">始められませんでした。ほかのアプリがポートを使っていたら、設定で番号を変えてください</string>
+    <string name="no_wifi_title">Wi-Fi につながっていません</string>
+    <string name="no_wifi_tether">Wi-Fi が無い所では、この端末のテザリングが使えます。インターネットは要りません</string>
+    <string name="btn_open_tether">テザリングの設定を開く</string>
+    <string name="tether_steps">1. 相手を、この端末のテザリングにつなぐ\n2. つながったら、下の QR を読む</string>
+    <string name="ip_hint_tether">相手がつながっているほうを選ぶ</string>
+    <string name="ip_label_lan">%1$s（Wi-Fi・LAN）</string>
+    <string name="ip_label_tether">%1$s（テザリング）</string>
+    <string name="permission_denied_storage">保存の許可が必要です</string>
+    <string name="btn_start_receiving">受け取りを始める</string>
+    <string name="confirm_stop_receiving">受け取りの途中です。止めますか？</string>
+    <string name="vpn_warning">VPN がオンになっています。VPN がこのアプリにかかっていると、ほかの端末から接続できません。VPN を切るか、VPN の設定でこのアプリを対象から外してください。</string>
+
+    <!-- Transfer -->
+    <string name="title_sending">送信</string>
+    <string name="title_receiving">受け取り</string>
+    <string name="waiting_title">返事を待っています</string>
+    <string name="waiting_line">%1$s の画面で「受け取る」を押してもらってください。</string>
+    <string name="cancel_send">送るのをやめる</string>
+    <string name="sending_title">送っています</string>
+    <string name="sending_to">%1$s へ</string>
+    <string name="receiving_title">受け取っています</string>
+    <string name="receiving_from">%1$s から</string>
+    <string name="received_from_some">%1$s から（%3$d 個中 %2$d 個）</string>
+    <string name="arriving_title">届くのを待っています</string>
+    <string name="cancel_receive">受け取りをやめる</string>
+    <string name="seconds_left">あと %1$d 秒</string>
+    <string name="minutes_left">あと %1$d 分</string>
+    <string name="item_of">%2$d 個中 %1$d 個目</string>
+    <string name="keeps_going">ほかの画面に移っても続きます。</string>
+    <string name="sent_title">送りました</string>
+    <string name="btn_finish">終わる</string>
+    <string name="btn_send_more">もっと送る</string>
+    <string name="btn_retry">もう一度送る</string>
+    <string name="btn_other_peer">別の相手を選ぶ</string>
+    <string name="fail_declined">断られました</string>
+    <string name="fail_declined_advice">もう一度送る前に、相手に確かめてください。</string>
+    <string name="fail_no_answer">返事がありませんでした</string>
+    <string name="fail_no_answer_advice">相手の画面がついているか、PocketHop が開いているか確かめてください。</string>
+    <string name="fail_busy">相手がほかの受け取りを確認中です</string>
+    <string name="fail_busy_advice">少し待ってから、もう一度送ってください。</string>
+    <string name="fail_no_space">相手の空きが足りません</string>
+    <string name="fail_no_space_advice">相手の端末の空きを増やすか、送る物を減らしてください。</string>
+    <string name="fail_unreachable">相手につながりません</string>
+    <string name="fail_unreachable_advice">2 台とも同じ Wi-Fi につながっているか、相手が「受け取る」を開いているか確かめてください。</string>
+    <string name="fail_lost">途中で切れました</string>
+    <string name="fail_lost_advice">Wi-Fi を確かめて、もう一度送ってください。</string>
+    <string name="fail_partial">一部だけ送れました（%1$d / %2$d 個）</string>
+    <string name="fail_partial_advice">もう一度送ると、全部を送り直します。</string>
+    <string name="fail_other">送れませんでした</string>
+    <string name="fail_other_advice">もう一度送ってください。</string>
+    <plurals name="received_all">
+        <item quantity="other">%1$d 個を受け取りました</item>
+    </plurals>
+    <string name="received_some">%2$d 個中 %1$d 個を受け取りました</string>
+    <string name="received_none">届きませんでした</string>
+    <string name="received_retry_advice">相手にもう一度送ってもらってください。</string>
+    <string name="btn_receive_more">続けて受け取る</string>
+    <string name="btn_end_receiving">受け取りを終える</string>
+    <string name="open_not_ready">まだ開けません。%1$s から開いてください</string>
+    <string name="open_no_app">開けるアプリがありません</string>
+
+    <!-- Consent sheet -->
+    <string name="consent_from">%1$s から</string>
+    <string name="consent_address_time">%1$s ・ あと %2$d 秒</string>
+    <plurals name="consent_more_files">
+        <item quantity="other">ほか %1$d 個</item>
+    </plurals>
+    <string name="consent_summary">%1$s ・ %2$s ・ %3$s に保存</string>
+    <plurals name="consent_text_summary_format">
+        <item quantity="other">テキスト（%1$d 文字）</item>
+    </plurals>
+    <string name="consent_text_destination">受け取ると、文字を画面に出します。保存はしません</string>
+    <string name="consent_more_waiting">ほかに %1$d 件が待っています</string>
+    <string name="btn_reject">断る</string>
+    <string name="btn_accept">受け取る</string>
+    <string name="text_received">文字を受け取りました</string>
+    <string name="text_not_saved">保存していません。閉じると消えます</string>
+    <string name="text_copied">コピーしました</string>
+    <string name="btn_open">開く</string>
+    <string name="peer_declined">相手が断りました</string>
+    <string name="peer_no_answer">相手から時間内に返事がありませんでした</string>
+    <string name="peer_busy">相手はほかの受け取りを確認中です。少し後でもう一度送ってください</string>
+
+    <!-- Settings -->
+    <string name="title_settings">設定</string>
+    <string name="pref_device_alias">端末の名前</string>
+    <string name="pref_port">ポート番号</string>
+    <string name="pref_pin_required">ブラウザに PIN を聞く</string>
+    <string name="pref_pin_required_summary">オフにすると、同じ Wi-Fi の誰でも開けます。</string>
+    <string name="pref_pin_in_qr">QR に PIN を入れる</string>
+    <string name="pref_pin_in_qr_summary">カメラで読むだけで、PIN の入力が要らなくなります。</string>
+    <string name="pref_idle_timeout">使わないときに自動で止める</string>
+    <string name="timeout_5min">5 分</string>
+    <string name="timeout_15min">15 分（おすすめ）</string>
+    <string name="timeout_30min">30 分</string>
+    <string name="timeout_never">止めない</string>
+    <string name="pref_theme">画面の色</string>
+    <string name="theme_system">端末の設定に合わせる</string>
+    <string name="theme_light">明るい</string>
+    <string name="theme_dark">暗い</string>
+    <string name="pref_localsend">LocalSend とやりとりする</string>
+    <string name="pref_localsend_summary">ポート 53317 を使います。相手の LocalSend の暗号化をオフにする必要があります。</string>
+    <string name="invalid_port_warning">ポート番号は 1024〜65535 にしてください</string>
+    <string name="port_next_time">次に受け取りを始めたときから使います</string>
+
+    <!-- File picker -->
+    <string name="title_file_picker">ファイルを選択</string>
+    <string name="parent_directory">1 つ上のフォルダ</string>
+    <string name="folder_empty">このフォルダは空です</string>
+    <string name="btn_select_all">すべて選択</string>
+    <string name="btn_confirm_selection">決定（%1$d）</string>
+    <string name="storage_not_mounted">保存場所を読めません</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">PocketHop 転送サービス</string>
+    <string name="notif_channel_desc">ファイル転送の進捗や待受状態を表示します</string>
+    <string name="notif_consent_channel_name">受け取りの確認</string>
+    <string name="notif_consent_channel_desc">アプリが裏にあるとき、ファイルやテキストを受け取る前に確認します</string>
+    <string name="notif_consent_title">受け取りの確認</string>
+    <string name="notif_consent_files">%1$s から %2$d 個のファイル</string>
+    <string name="notif_consent_text">%1$s からテキスト</string>
+    <string name="notif_server_running">PocketHop待受中: %1$s</string>
+    <string name="notif_sending">送っています: %1$d%%</string>
+    <string name="notif_receiving">受け取っています: %1$d%%</string>
+
+    <!-- QR scanner -->
+    <string name="title_scan_qr">QR コードを読み取る</string>
+    <string name="scan_hint">受け取る側の PocketHop の QR コードを枠内に合わせてください</string>
+    <string name="toast_not_pockethop_qr">PocketHop の QR ではありません</string>
+    <string name="toast_camera_permission_required">QR コードを読み取るにはカメラの許可が必要です</string>
+    <string name="dialog_camera_error_title">カメラエラー</string>
+    <string name="error_camera_open">カメラを開けませんでした。</string>
+    <string name="error_camera_start_format">カメラの起動に失敗しました: %1$s</string>
+
+    <!-- About -->
+    <string name="settings_about_title">情報</string>
+    <string name="about_app_name_version_format">%1$s %2$s（%3$d）</string>
+    <string name="about_by">by drawerdev</string>
+    <string name="about_tagline">古い Android でも、新しい Android でも。軽いアプリを作っています。</string>
+    <string name="about_official_heading">公式の入手先</string>
+    <string name="about_official_warning">ここ以外から入れたものは、偽物の可能性があります。</string>
+    <string name="about_app_heading">このアプリについて</string>
+    <string name="about_app_promise">同じ Wi-Fi・LAN の端末とだけ通信します。インターネットのサーバーは使いません。広告・追跡なし。</string>
+    <string name="about_app_unencrypted">通信は暗号化されません。信用できる Wi-Fi で使ってください。</string>
+    <string name="about_report_heading">問題の報告</string>
+    <string name="about_report_desc">エラー報告に入るのは、アプリの版・Android の版・機種名だけです。</string>
+    <string name="about_report_copy">エラー報告をコピー</string>
+    <string name="about_report_copied">コピーしました。新しい issue に貼ってください。</string>
+    <string name="about_report_copy_failed">コピーできませんでした</string>
+    <string name="about_report_where">報告先:</string>
+    <string name="about_report_device_format">機種: %1$s %2$s</string>
+    <string name="about_other_heading">ほかのアプリ</string>
+    <string name="about_other_mataoto">• Mataoto — 音楽プレイヤー兼ホーム（Android 5.0 以上）</string>
+    <string name="about_other_mataoto_lite">• Mataoto Lite — Mataoto の軽量版（Android 2.1〜14）</string>
+    <string name="about_other_kurakagi">• Kurakagi — 通信しない 2 段階認証（Android 2.1 以上）</string>
+    <string name="about_other_hauntchat">• HauntChat — 古い端末でも使える AI チャット（Android 2.3 以上）</string>
+    <string name="about_other_trailpocket">• TrailPocket — 通信しない地図と、徒歩・自転車の道案内（Android 4.4 以上）</string>
+    <string name="about_license_heading">ライセンス</string>
+    <string name="about_license_text">GPL-3.0-or-later。ソースは GitHub にあります: github.com/drawerdev/pockethop</string>
+    <string name="about_license_parts">QR コードの読み取りに ZXing core 2.3.0（Apache-2.0）を使っています。</string>
+</resources>

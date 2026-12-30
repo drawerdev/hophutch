@@ -1,0 +1,21 @@
+PocketHop
+Copyright (C) 2026 drawerdev
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+
+This product includes software developed by the ZXing authors:
+  ZXing Core 2.3.0 (com.google.zxing:core:2.3.0 from Maven Central)
+  https://github.com/zxing/zxing
+  Licensed under the Apache License, Version 2.0.
+  https://www.apache.org/licenses/LICENSE-2.0
+
+JUnit is used for tests on the build machine and is not included in the APK.

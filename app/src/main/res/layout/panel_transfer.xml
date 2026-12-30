@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_transfer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+<LinearLayout
+    style="@style/PanelBody">
+<io.github.drawerdev.lanshare.ui.CountdownView
+    android:id="@+id/tr_countdown"
+    android:tag="countdown"
+    android:layout_width="96dp"
+    android:layout_height="96dp"
+    android:layout_gravity="center_horizontal" />
+
+<io.github.drawerdev.lanshare.ui.IconView
+    android:tag="icon_white"
+    android:layout_width="84dp"
+    android:layout_height="84dp"
+    android:padding="20dp"
+    app:icon="check"
+    android:id="@+id/tr_mark"
+    android:layout_gravity="center_horizontal" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tr_title"
+    android:layout_marginTop="12dp"
+    android:textSize="@dimen/text_size_title"
+    android:textStyle="bold" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tr_line"
+    android:layout_marginTop="8dp" />
+
+<ProgressBar
+    android:id="@+id/tr_bar"
+    style="?android:attr/progressBarStyleHorizontal"
+    android:layout_width="match_parent"
+    android:layout_height="10dp"
+    android:layout_marginTop="12dp"
+    android:max="100"
+    android:maxHeight="10dp"
+    android:minHeight="10dp"
+    android:progressDrawable="@drawable/progress_transfer" />
+
+<LinearLayout
+    android:id="@+id/tr_numbers"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginTop="8dp">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tr_percent"
+    android:layout_width="0dp"
+    android:layout_weight="1"
+    android:gravity="left"
+    android:textStyle="bold" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tr_bytes"
+    android:layout_width="0dp"
+    android:layout_weight="2"
+    android:gravity="center" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tr_left"
+    android:layout_width="0dp"
+    android:layout_weight="1"
+    android:gravity="right" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tr_detail"
+    android:layout_marginTop="8dp" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/tr_secondary"
+    android:tag="btn_outline"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp" />
+
+<Button
+    style="@style/Btn.Primary"
+    android:id="@+id/tr_primary"
+    android:tag="btn_primary"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginLeft="10dp"
+    android:layout_weight="1"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tr_note"
+    android:layout_marginTop="8dp"
+    android:gravity="center" />
+
+<LinearLayout
+    style="@style/Card"
+    android:tag="card"
+    android:id="@+id/tr_items"
+    android:layout_marginTop="12dp">
+
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/tr_groups"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone" />
+</LinearLayout>
+</ScrollView>

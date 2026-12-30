@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_picker_root"
+    android:tag="root_canvas"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_canvas"
+    android:orientation="vertical">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:orientation="horizontal"
+    android:paddingLeft="4dp"
+    android:paddingRight="12dp">
+
+<io.github.drawerdev.lanshare.ui.IconView
+    android:tag="icon_primary"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:padding="12dp"
+    app:icon="back"
+    android:id="@+id/btn_picker_up"
+    android:contentDescription="@string/parent_directory"
+    android:focusable="true" />
+
+<TextView
+    android:id="@+id/tv_picker_path"
+    android:tag="text_primary"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="8dp"
+    android:layout_weight="1"
+    android:singleLine="true"
+    android:textSize="@dimen/text_size_caption"
+    android:typeface="monospace" />
+</LinearLayout>
+
+<FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1">
+
+<ListView
+    android:id="@+id/lv_file_picker"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:cacheColorHint="@android:color/transparent"
+    android:divider="@color/border_subtle"
+    android:dividerHeight="1dp" />
+
+<TextView
+    android:id="@+id/tv_picker_empty"
+    android:tag="text_secondary"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:padding="16dp"
+    android:text="@string/folder_empty"
+    android:textSize="@dimen/text_size_body"
+    android:visibility="gone" />
+</FrameLayout>
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp">
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_picker_select_all"
+    android:tag="btn_outline"
+    android:text="@string/btn_select_all"
+    android:layout_width="0dp"
+    android:layout_marginTop="0dp"
+    android:layout_weight="1" />
+
+<Button
+    style="@style/Btn.Primary"
+    android:id="@+id/btn_picker_confirm"
+    android:tag="btn_primary"
+    android:text="@string/btn_done"
+    android:layout_width="0dp"
+    android:layout_marginTop="0dp"
+    android:layout_marginLeft="8dp"
+    android:layout_weight="1.2" />
+</LinearLayout>
+</LinearLayout>

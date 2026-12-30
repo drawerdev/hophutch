@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light Theme Palette -->
+    <color name="bg_canvas">#F6F6F7</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_subtle">#F1F1F3</color>
+    <color name="border_subtle">#D3D4D8</color>
+    <color name="border_pressed">#A3A6AF</color>
+    <color name="text_primary">#15171C</color>
+    <color name="text_secondary">#5A5E68</color>
+    <color name="text_muted">#666A75</color>
+    <color name="accent_primary">#FB923C</color>
+    <color name="accent_pressed">#F97316</color>
+    <color name="on_accent">#15171C</color>
+    <color name="accent_text">#C2410C</color>
+    <color name="info_text">#0369A1</color>
+    <color name="info_soft">#E0F2FE</color>
+    <color name="status_success">#047857</color>
+    <color name="status_running">#10B981</color>
+    <color name="status_danger">#DC2626</color>
+    <color name="status_danger_pressed">#B91C1C</color>
+    <color name="status_danger_text">#B91C1C</color>
+    <color name="status_idle">#8B909C</color>
+    <color name="qr_module_dark">#15171C</color>
+    <color name="qr_module_light">#FFFFFF</color>
+    <color name="overlay_backdrop">#80000000</color>
+    <color name="scan_overlay_bg">#CC15171C</color>
+    <color name="items_box">#E7E8EC</color>
+    <color name="rabbit_edge">#C4C6CC</color>
+
+    <!-- Dark Theme Palette Tokens -->
+    <color name="bg_canvas_dark">#15171C</color>
+    <color name="bg_surface_dark">#1F2228</color>
+    <color name="bg_subtle_dark">#2A2D35</color>
+    <color name="border_subtle_dark">#3D414B</color>
+    <color name="border_pressed_dark">#50545F</color>
+    <color name="text_primary_dark">#F4F4F5</color>
+    <color name="text_secondary_dark">#A9ADB7</color>
+    <color name="text_muted_dark">#9A9EA9</color>
+    <color name="on_accent_dark">#15171C</color>
+    <color name="accent_text_dark">#FB923C</color>
+    <color name="info_text_dark">#38BDF8</color>
+    <color name="info_soft_dark">#12303F</color>
+    <color name="status_success_dark">#34D399</color>
+    <color name="status_danger_text_dark">#F87171</color>
+    <color name="items_box_dark">#2A2D35</color>
+</resources>

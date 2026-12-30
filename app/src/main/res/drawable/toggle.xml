@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch for a CheckBox. Off is translucent so that it works on light and dark cards. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="48dp" android:height="28dp" />
+                    <solid android:color="#660369A1" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="3dp" android:left="23dp" android:right="3dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#CCFFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_enabled="false">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="48dp" android:height="28dp" />
+                    <solid android:color="#448B909C" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="3dp" android:left="3dp" android:right="23dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#CCFFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="48dp" android:height="28dp" />
+                    <solid android:color="#0369A1" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="3dp" android:left="23dp" android:right="3dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="48dp" android:height="28dp" />
+                    <solid android:color="#888B909C" />
+                    <corners android:radius="14dp" />
+                </shape>
+            </item>
+            <item android:bottom="3dp" android:left="3dp" android:right="23dp" android:top="3dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

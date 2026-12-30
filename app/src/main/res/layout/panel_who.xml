@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_who"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+<LinearLayout
+    style="@style/PanelBody">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tv_title_who"
+    android:paddingBottom="12dp"
+    android:text="@string/title_who"
+    android:textSize="@dimen/text_size_title"
+    android:textStyle="bold" />
+
+<LinearLayout
+    android:id="@+id/who_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:id="@+id/who_columns"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:id="@+id/who_left"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:tag="items_box"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:layout_width="wrap_content"
+    android:layout_marginRight="12dp"
+    android:text="@string/who_to_send" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_items_summary" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/ll_items"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical" />
+
+<TextView
+    android:id="@+id/btn_show_all"
+    android:tag="text_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/touch_target_height"
+    android:textSize="@dimen/text_size_caption"
+    android:textStyle="bold"
+    android:visibility="gone" />
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_choose_again"
+    android:tag="btn_outline"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginTop="4dp"
+    android:layout_weight="1"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp"
+    android:text="@string/btn_choose_again" />
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_add_more"
+    android:tag="btn_outline"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_marginLeft="10dp"
+    android:layout_marginTop="4dp"
+    android:layout_weight="1"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp"
+    android:text="@string/btn_add_more" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/who_right"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+<TextView
+    style="@style/Heading"
+    android:tag="text_secondary"
+    android:layout_width="0dp"
+    android:layout_weight="1"
+    android:text="@string/who_nearby" />
+
+<TextView
+    android:id="@+id/btn_refresh"
+    android:tag="text_info"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="@dimen/touch_target_height"
+    android:paddingLeft="8dp"
+    android:text="@string/btn_search_again"
+    android:textSize="@dimen/text_size_caption"
+    android:textStyle="bold" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/ll_peers"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_searching"
+    android:text="@string/searching_peers"
+    android:layout_marginTop="8dp" />
+
+<LinearLayout
+    style="@style/Card"
+    android:padding="12dp"
+    android:tag="card"
+    android:id="@+id/card_not_found"
+    android:visibility="gone">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:text="@string/not_found_title"
+    android:textStyle="bold" />
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/not_found_steps"
+    android:layout_marginTop="6dp" />
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_not_found_vpn" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/who_others"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/Heading"
+    android:tag="text_secondary"
+    android:text="@string/who_others" />
+
+<include
+    android:id="@+id/row_scan"
+    layout="@layout/item_link" />
+<include
+    android:id="@+id/row_pickup"
+    layout="@layout/item_link" />
+<include
+    android:id="@+id/row_address"
+    layout="@layout/item_link" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

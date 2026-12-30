@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_receive"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+<LinearLayout
+    style="@style/PanelBody">
+<LinearLayout
+    android:id="@+id/rc_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingBottom="8dp">
+<View
+    android:layout_width="10dp"
+    android:layout_height="10dp"
+    android:layout_marginRight="6dp"
+    android:background="@drawable/status_dot_active" />
+
+<TextView
+    android:tag="text_primary"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="6dp"
+    android:text="@string/receive_ready"
+    android:textSize="@dimen/text_size_body"
+    android:textStyle="bold" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_auto_stop" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_danger"
+    android:id="@+id/tv_vpn"
+    android:text="@string/vpn_warning"
+    android:visibility="gone" />
+
+<LinearLayout
+    android:id="@+id/rc_stopped"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+<LinearLayout
+    android:id="@+id/rc_no_wifi"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:text="@string/no_wifi_title"
+    android:textStyle="bold" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_secondary"
+    android:layout_marginTop="4dp"
+    android:text="@string/no_wifi_tether" />
+
+<Button
+    style="@style/Btn.Primary"
+    android:id="@+id/btn_open_tether"
+    android:tag="btn_primary"
+    android:text="@string/btn_open_tether" />
+</LinearLayout>
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tv_stop_reason" />
+
+<Button
+    style="@style/Btn.Primary"
+    android:id="@+id/btn_start"
+    android:tag="btn_primary"
+    android:text="@string/btn_start_receiving" />
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_start_outline"
+    android:tag="btn_outline"
+    android:text="@string/btn_start_receiving"
+    android:visibility="gone" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/rc_running"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:id="@+id/box_pickup"
+    android:tag="items_box"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:visibility="gone">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+<include
+    android:id="@+id/chosen_pickup"
+    layout="@layout/item_chosen"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1" />
+
+<Button
+    style="@style/Btn.Outline"
+    android:id="@+id/btn_pickup_cancel"
+    android:tag="btn_outline_danger"
+    android:layout_width="wrap_content"
+    android:layout_marginLeft="8dp"
+    android:layout_marginTop="0dp"
+    android:text="@string/btn_cancel_share" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:layout_marginTop="6dp"
+    android:text="@string/pickup_note" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/rc_ip"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    android:paddingBottom="8dp">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_ip_hint"
+    android:text="@string/ip_hint" />
+
+<Spinner
+    android:id="@+id/sp_ip"
+    android:tag="spinner"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target_height" />
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/rc_columns"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    android:id="@+id/rc_left"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/rc_tether_steps"
+    android:text="@string/tether_steps"
+    android:paddingBottom="8dp"
+    android:visibility="gone" />
+
+<LinearLayout
+    android:id="@+id/rc_qr_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:id="@+id/card_qr"
+    android:gravity="center_horizontal">
+<ImageView
+    android:id="@+id/iv_qr"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:background="#FFFFFF"
+    android:contentDescription="@string/qr_description"
+    android:padding="4dp" />
+
+<LinearLayout
+    android:id="@+id/rc_url_group"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:id="@+id/tv_qr_caption"
+    android:text="@string/qr_caption"
+    android:layout_marginTop="8dp"
+    android:gravity="center" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tv_url"
+    android:gravity="center"
+    android:textStyle="bold"
+    android:typeface="monospace" />
+
+<TextView
+    android:id="@+id/btn_copy_url"
+    android:tag="text_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="@dimen/touch_target_height"
+    android:text="@string/btn_copy_url"
+    android:textSize="@dimen/text_size_body"
+    android:textStyle="bold" />
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/rc_pin_slot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    android:id="@+id/rc_right"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:id="@+id/card_pin"
+    android:layout_marginTop="12dp">
+<LinearLayout
+    android:id="@+id/pin_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+<LinearLayout
+    android:id="@+id/pin_texts"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pin_label" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:id="@+id/tv_pin"
+    android:textSize="@dimen/text_size_pin"
+    android:textStyle="bold"
+    android:typeface="monospace" />
+</LinearLayout>
+
+<TextView
+    android:id="@+id/btn_regen_pin"
+    android:tag="text_info"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="@dimen/touch_target_height"
+    android:text="@string/btn_regen_pin"
+    android:textSize="@dimen/text_size_body"
+    android:textStyle="bold" />
+</LinearLayout>
+</LinearLayout>
+
+<LinearLayout
+    style="@style/Card"
+    android:tag="card"
+    android:layout_marginTop="12dp">
+<include
+    android:id="@+id/row_peer_hint"
+    layout="@layout/item_row" />
+</LinearLayout>
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/ask_here"
+    android:layout_marginTop="12dp" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+</ScrollView>

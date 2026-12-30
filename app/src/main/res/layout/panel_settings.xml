@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/panel_settings"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:visibility="gone">
+
+<LinearLayout
+    style="@style/PanelBody">
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_device_alias" />
+
+<EditText
+    android:id="@+id/et_alias"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="8dp"
+    android:inputType="textCapSentences"
+    android:minHeight="@dimen/touch_target_height"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:singleLine="true"
+    android:textSize="@dimen/text_size_body" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_port" />
+
+<EditText
+    android:id="@+id/et_port"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:inputType="number"
+    android:minHeight="@dimen/touch_target_height"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:singleLine="true"
+    android:textSize="@dimen/text_size_body"
+    android:maxLength="5" />
+</LinearLayout>
+
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:layout_marginTop="12dp">
+<CheckBox
+    style="@style/Toggle"
+    android:id="@+id/cb_pin_required"
+    android:tag="checkbox"
+    android:text="@string/pref_pin_required" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_pin_required_summary"
+    android:paddingBottom="8dp" />
+
+<CheckBox
+    style="@style/Toggle"
+    android:id="@+id/cb_pin_in_qr"
+    android:tag="checkbox"
+    android:text="@string/pref_pin_in_qr" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_pin_in_qr_summary"
+    android:paddingBottom="8dp" />
+</LinearLayout>
+
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:layout_marginTop="12dp">
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_idle_timeout" />
+
+<Spinner
+    android:id="@+id/sp_idle"
+    android:tag="spinner"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target_height"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="8dp" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_theme" />
+
+<Spinner
+    android:id="@+id/sp_theme"
+    android:tag="spinner"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target_height"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="8dp" />
+</LinearLayout>
+
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:layout_marginTop="12dp">
+<CheckBox
+    style="@style/Toggle"
+    android:id="@+id/cb_localsend"
+    android:tag="checkbox"
+    android:text="@string/pref_localsend" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/pref_localsend_summary"
+    android:paddingBottom="8dp" />
+</LinearLayout>
+
+<LinearLayout
+    style="@style/Card.Padded"
+    android:tag="card"
+    android:layout_marginTop="12dp">
+<TextView
+    android:id="@+id/tv_settings_about_title"
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/settings_about_title" />
+
+<TextView
+    android:id="@+id/tv_about_app_version"
+    style="@style/Body"
+    android:tag="text_primary" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_by" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_tagline" />
+
+<TextView
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/about_official_heading" />
+
+<TextView
+    style="@style/Body"
+    android:tag="text_primary"
+    android:text="@string/about_official_site" />
+
+<ImageView
+    android:id="@+id/iv_about_official_qr"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:contentDescription="@string/about_official_qr_url" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_official_warning" />
+
+<TextView
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/about_app_heading" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_app_promise" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_app_unencrypted" />
+
+<TextView
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/about_report_heading" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_report_desc" />
+
+<Button
+    android:id="@+id/btn_about_copy_report"
+    style="@style/Btn.Outline"
+    android:tag="btn_outline"
+    android:text="@string/about_report_copy"
+    android:layout_marginBottom="8dp" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_report_where" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_report_url" />
+
+<TextView
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/about_other_heading" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_other_mataoto" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_other_mataoto_lite" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_other_kurakagi" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_other_hauntchat" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_other_trailpocket" />
+
+<TextView
+    style="@style/Heading"
+    android:tag="text_primary"
+    android:text="@string/about_license_heading" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_license_text" />
+
+<TextView
+    style="@style/Caption"
+    android:tag="text_secondary"
+    android:text="@string/about_license_parts" />
+</LinearLayout>
+</LinearLayout>
+</ScrollView>
