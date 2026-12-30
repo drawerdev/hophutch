@@ -64,11 +64,21 @@ public class SubnetScanPlanTest {
 
     @Test
     public void parseAlias() {
-        assertEquals("Phone", SubnetScanPlan.parsePocketHopAlias("{\"app\":\"PocketHop\",\"alias\":\"Phone\"}"));
-        assertEquals("PocketHop", SubnetScanPlan.parsePocketHopAlias("{\"app\":\"PocketHop\",\"alias\":\"\"}"));
-        assertNull(SubnetScanPlan.parsePocketHopAlias("{\"app\":\"Other\",\"alias\":\"x\"}"));
-        assertNull(SubnetScanPlan.parsePocketHopAlias("{broken"));
-        assertNull(SubnetScanPlan.parsePocketHopAlias(null));
+        assertEquals("Phone", SubnetScanPlan.parseAppAlias("{\"app\":\"PocketHop\",\"alias\":\"Phone\"}"));
+        assertEquals("HopHutch", SubnetScanPlan.parseAppAlias("{\"app\":\"PocketHop\",\"alias\":\"\"}"));
+        assertNull(SubnetScanPlan.parseAppAlias("{\"app\":\"Other\",\"alias\":\"x\"}"));
+        assertNull(SubnetScanPlan.parseAppAlias("{broken"));
+        assertNull(SubnetScanPlan.parseAppAlias(null));
+    }
+
+    @Test
+    public void oldDefaultNameIsShownAsCurrentOne() {
+        assertEquals("HopHutch", SubnetScanPlan.parseAppAlias("{\"app\":\"PocketHop\",\"alias\":\"PocketHop\"}"));
+    }
+
+    @Test
+    public void appIdStaysAsIn100() {
+        assertEquals("PocketHop", SubnetScanPlan.APP_ID);
     }
 
     @Test

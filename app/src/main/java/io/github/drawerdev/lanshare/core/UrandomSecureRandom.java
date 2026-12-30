@@ -18,7 +18,7 @@ final class UrandomSecureRandom extends SecureRandom {
     private static final long serialVersionUID = 1L;
 
     UrandomSecureRandom(File device) {
-        super(new DeviceSpi(device), new Provider("PocketHopDevice", 1.0, "Reads " + device) {
+        super(new DeviceSpi(device), new Provider("LanShareDevice", 1.0, "Reads " + device) {
             private static final long serialVersionUID = 1L;
         });
     }

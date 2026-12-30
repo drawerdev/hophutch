@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Pure Java reader for mDNS (DNS, RFC 1035 / 6762) messages. Extracts the PocketHop service
+ * Pure Java reader for mDNS (DNS, RFC 1035 / 6762) messages. Extracts this app's service
  * instances ("_pockethop._tcp.local") with their alias, SRV port and A-record address.
  * A malformed packet never throws; it yields an empty result.
  */
@@ -21,6 +21,7 @@ public final class MdnsPacketParser {
     private static final int MAX_JUMPS = 64;
     private static final int MAX_NAME_LEN = 255;
     private static final String SEP = "\u0001";
+    // Old name on purpose: how 1.0.0 and later find each other; never rename it
     private static final String[] SERVICE = {"_pockethop", "_tcp", "local"};
 
     private MdnsPacketParser() {

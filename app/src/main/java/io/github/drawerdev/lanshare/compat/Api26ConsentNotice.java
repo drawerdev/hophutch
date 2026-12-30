@@ -21,7 +21,7 @@ public class Api26ConsentNotice implements ConsentNoticePort {
         try {
             ensureChannelCreated(context);
             Notification.Builder builder = new Notification.Builder(context, CHANNEL_ID)
-                    .setSmallIcon(io.github.drawerdev.lanshare.R.drawable.ic_stat_pockethop)
+                    .setSmallIcon(io.github.drawerdev.lanshare.R.drawable.ic_stat_app)
                     .setContentTitle(title)
                     .setContentText(text)
                     .setContentIntent(open)

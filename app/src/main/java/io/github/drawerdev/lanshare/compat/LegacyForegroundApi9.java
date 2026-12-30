@@ -58,7 +58,7 @@ public class LegacyForegroundApi9 implements ForegroundPort {
             }
             // Android 5.0 and newer draw only the shape of this icon, so the app icon would be a blank square.
             if (android.os.Build.VERSION.SDK_INT >= 21) {
-                icon = io.github.drawerdev.lanshare.R.drawable.ic_stat_pockethop;
+                icon = io.github.drawerdev.lanshare.R.drawable.ic_stat_app;
             }
             Intent intent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
             int flags = 0;

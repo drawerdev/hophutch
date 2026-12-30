@@ -9,8 +9,8 @@ import java.io.IOException;
 public class PrepareRequestParserTest {
 
     @Test
-    public void testPocketHopTwoFiles() throws IOException {
-        PrepareRequestParser.Result r = PrepareRequestParser.parsePocketHop(
+    public void testNativeTwoFiles() throws IOException {
+        PrepareRequestParser.Result r = PrepareRequestParser.parseNative(
                 "{\"alias\":\"Phone\",\"files\":[{\"name\":\"a.txt\",\"size\":12,\"mimeType\":\"text/plain\"},"
                 + "{\"name\":\"b.bin\",\"size\":34}]}");
         Assert.assertEquals("Phone", r.alias);
@@ -24,37 +24,37 @@ public class PrepareRequestParserTest {
     }
 
     @Test
-    public void testPocketHopNoFiles() throws IOException {
-        PrepareRequestParser.Result r = PrepareRequestParser.parsePocketHop("{}");
+    public void testNativeNoFiles() throws IOException {
+        PrepareRequestParser.Result r = PrepareRequestParser.parseNative("{}");
         Assert.assertEquals("Remote Device", r.alias);
         Assert.assertEquals(0, r.files.size());
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testPocketHopFilesString() throws IOException {
-        PrepareRequestParser.parsePocketHop("{\"files\":\"oops\"}");
+    public void testNativeFilesString() throws IOException {
+        PrepareRequestParser.parseNative("{\"files\":\"oops\"}");
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testPocketHopFilesNumber() throws IOException {
-        PrepareRequestParser.parsePocketHop("{\"files\":5}");
+    public void testNativeFilesNumber() throws IOException {
+        PrepareRequestParser.parseNative("{\"files\":5}");
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testPocketHopElementString() throws IOException {
-        PrepareRequestParser.parsePocketHop("{\"files\":[\"a.txt\"]}");
+    public void testNativeElementString() throws IOException {
+        PrepareRequestParser.parseNative("{\"files\":[\"a.txt\"]}");
     }
 
     @Test
-    public void testPocketHopSizeAsString() throws IOException {
-        PrepareRequestParser.Result r = PrepareRequestParser.parsePocketHop(
+    public void testNativeSizeAsString() throws IOException {
+        PrepareRequestParser.Result r = PrepareRequestParser.parseNative(
                 "{\"files\":[{\"name\":\"a\",\"size\":\"99\"}]}");
         Assert.assertEquals(99L, r.files.get(0).size);
     }
 
     @Test
-    public void testPocketHopNameSanitized() throws IOException {
-        PrepareRequestParser.Result r = PrepareRequestParser.parsePocketHop(
+    public void testNativeNameSanitized() throws IOException {
+        PrepareRequestParser.Result r = PrepareRequestParser.parseNative(
                 "{\"files\":[{\"name\":\"../../etc/passwd\"}]}");
         Assert.assertEquals("passwd", r.files.get(0).name);
     }
@@ -98,7 +98,7 @@ public class PrepareRequestParserTest {
 
     @Test(expected = JsonMini.JsonSyntaxException.class)
     public void testSyntaxError() throws IOException {
-        PrepareRequestParser.parsePocketHop("{not json");
+        PrepareRequestParser.parseNative("{not json");
     }
 
     @Test(expected = JsonMini.JsonSyntaxException.class)

@@ -4,6 +4,7 @@ package io.github.drawerdev.lanshare.net;
 import android.content.Context;
 import io.github.drawerdev.lanshare.compat.DiscoveryPort;
 import io.github.drawerdev.lanshare.core.BeaconMessage;
+import io.github.drawerdev.lanshare.core.PeerNames;
 import io.github.drawerdev.lanshare.core.Utf8;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -29,7 +30,7 @@ public class UdpBroadcastBeacon {
     private Thread listenThread;
     private Thread broadcastThread;
 
-    private String registeredName = "PocketHop";
+    private String registeredName = PeerNames.DEFAULT_NAME;
     private int registeredPort = 8080;
 
     public UdpBroadcastBeacon(Context context, String selfId) {
@@ -71,7 +72,7 @@ public class UdpBroadcastBeacon {
                     closeSocketQuietly(listenSocket);
                 }
             }
-        }, "PocketHop-UdpBeaconListener");
+        }, "LanShare-UdpBeaconListener");
         listenThread.setDaemon(true);
         listenThread.start();
     }
@@ -86,7 +87,7 @@ public class UdpBroadcastBeacon {
     }
 
     public synchronized void startBeaconing(String name, int port) {
-        this.registeredName = name != null ? name : "PocketHop";
+        this.registeredName = name != null ? name : PeerNames.DEFAULT_NAME;
         this.registeredPort = port;
 
         if (isBroadcasting) {
@@ -116,7 +117,7 @@ public class UdpBroadcastBeacon {
                     closeSocketQuietly(sendSocket);
                 }
             }
-        }, "PocketHop-UdpBeaconSender");
+        }, "LanShare-UdpBeaconSender");
         broadcastThread.setDaemon(true);
         broadcastThread.start();
     }
@@ -150,6 +151,7 @@ public class UdpBroadcastBeacon {
     }
 
     private void parseAndNotifyPeer(String json, InetAddress senderAddr, DiscoveryPort.DiscoveryCallback callback) {
+        // Old name on purpose: how 1.0.0 and later find each other; never rename it
         if (json == null || !json.contains("\"pockethop\"")) {
             return;
         }
@@ -167,7 +169,7 @@ public class UdpBroadcastBeacon {
 
             if (ip != null && ip.length() > 0 && port > 0) {
                 String fullId = ip + ":" + port;
-                String displayName = name != null && name.length() > 0 ? name : "PocketHop";
+                String displayName = name != null && name.length() > 0 ? name : PeerNames.DEFAULT_NAME;
                 callback.onPeerFound(new DiscoveryPort.DiscoveredPeer(fullId, displayName, ip, port, false));
             }
         } catch (Throwable ignored) {

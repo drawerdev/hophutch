@@ -100,7 +100,20 @@ public class LegacyStorageApi9 implements StoragePort {
         if (publicDir == null) {
             publicDir = context.getFilesDir();
         }
-        return new File(publicDir, "PocketHop");
+        return new File(publicDir, "HopHutch");
+    }
+
+    /** Where 1.0.0 saved received files, next to the current folder. It is left as it is. */
+    static File getOldDownloadFolder(Context context) {
+        return new File(getDownloadFolder(context).getParentFile(), "PocketHop");
+    }
+
+    /** The current folder if it holds a file, else the old one if it does, else null. */
+    static File pickReceivedFolder(File current, File old) {
+        if (hasFiles(current)) {
+            return current;
+        }
+        return hasFiles(old) ? old : null;
     }
 
     /** True when the folder holds at least one visible file; false if it is missing or unreadable. */

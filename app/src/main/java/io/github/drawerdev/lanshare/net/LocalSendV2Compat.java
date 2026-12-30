@@ -5,6 +5,7 @@ import android.content.Context;
 import android.net.wifi.WifiManager;
 import io.github.drawerdev.lanshare.compat.ApiCompat;
 import io.github.drawerdev.lanshare.compat.DiscoveryPort;
+import io.github.drawerdev.lanshare.core.PeerNames;
 import io.github.drawerdev.lanshare.core.Utf8;
 import io.github.drawerdev.lanshare.transfer.SendFailures;
 import io.github.drawerdev.lanshare.transfer.TransferItem;
@@ -33,7 +34,7 @@ public class LocalSendV2Compat {
     private Thread listenerThread;
     private Thread announcementThread;
 
-    private String deviceAlias = "PocketHop";
+    private String deviceAlias = PeerNames.DEFAULT_NAME;
     private int httpPort = 8080;
 
     public LocalSendV2Compat(Context context) {
@@ -45,7 +46,7 @@ public class LocalSendV2Compat {
         if (isRunning) {
             return;
         }
-        this.deviceAlias = alias != null && alias.length() > 0 ? alias : "PocketHop";
+        this.deviceAlias = alias != null && alias.length() > 0 ? alias : PeerNames.DEFAULT_NAME;
         this.httpPort = port;
         this.isRunning = true;
 
@@ -76,7 +77,7 @@ public class LocalSendV2Compat {
                     releaseMulticastLock();
                 }
             }
-        }, "PocketHop-LocalSendV2Listener");
+        }, "LanShare-LocalSendV2Listener");
         listenerThread.setDaemon(true);
         listenerThread.start();
 
@@ -92,7 +93,7 @@ public class LocalSendV2Compat {
                     }
                 }
             }
-        }, "PocketHop-LocalSendV2Announcer");
+        }, "LanShare-LocalSendV2Announcer");
         announcementThread.setDaemon(true);
         announcementThread.start();
     }
@@ -292,7 +293,7 @@ public class LocalSendV2Compat {
         try {
             WifiManager wm = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
-                multicastLock = wm.createMulticastLock("PocketHop:LocalSendLock");
+                multicastLock = wm.createMulticastLock("LanShare:LocalSendLock");
                 multicastLock.setReferenceCounted(true);
                 multicastLock.acquire();
             }

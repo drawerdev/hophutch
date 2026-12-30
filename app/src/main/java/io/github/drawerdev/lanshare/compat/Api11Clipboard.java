@@ -35,7 +35,7 @@ public class Api11Clipboard implements ClipboardPort {
         try {
             ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                ClipData clip = ClipData.newPlainText("PocketHop", text != null ? text : "");
+                ClipData clip = ClipData.newPlainText("HopHutch", text != null ? text : "");
                 cm.setPrimaryClip(clip);
                 return true;
             }

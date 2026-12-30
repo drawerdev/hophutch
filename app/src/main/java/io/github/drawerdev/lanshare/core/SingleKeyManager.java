@@ -10,7 +10,7 @@ import javax.net.ssl.X509KeyManager;
 /** Holds one EC key and its certificate, for the listening side only. */
 final class SingleKeyManager implements X509KeyManager {
 
-    private static final String ALIAS = "pockethop";
+    private static final String ALIAS = "lanshare";
 
     private final SelfSignedCert identity;
 

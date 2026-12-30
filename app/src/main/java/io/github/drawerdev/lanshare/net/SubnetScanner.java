@@ -50,7 +50,7 @@ public final class SubnetScanner {
                     finish(ex);
                 }
             }
-        }, "PocketHop-SubnetScanner");
+        }, "LanShare-SubnetScanner");
         loop.setDaemon(true);
         synchronized (this) {
             loopThread = loop;
@@ -111,7 +111,7 @@ public final class SubnetScanner {
             if (resp == null || resp.statusCode != 200) {
                 return;
             }
-            String alias = SubnetScanPlan.parsePocketHopAlias(resp.getBodyString());
+            String alias = SubnetScanPlan.parseAppAlias(resp.getBodyString());
             if (alias == null) {
                 return;
             }

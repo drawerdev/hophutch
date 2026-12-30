@@ -7,6 +7,7 @@ public final class BeaconMessage {
     private BeaconMessage() {
     }
 
+    // Old name on purpose: how 1.0.0 and later find each other; never rename it
     public static String build(String id, String name, String ip, int port) {
         return "{\"app\":\"pockethop\",\"v\":1,\"id\":\"" + escapeJson(id)
                 + "\",\"name\":\"" + escapeJson(name)

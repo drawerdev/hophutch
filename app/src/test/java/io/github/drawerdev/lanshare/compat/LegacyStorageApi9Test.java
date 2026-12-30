@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.drawerdev.lanshare.compat;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
@@ -15,6 +17,34 @@ public class LegacyStorageApi9Test {
 
     @Rule
     public final TemporaryFolder temp = new TemporaryFolder();
+
+    @Test
+    public void receivedFolderIsTheNewOneWhenOnlyItHasFiles() throws IOException {
+        File current = temp.newFolder("new");
+        new File(current, "a.txt").createNewFile();
+        assertEquals(current, LegacyStorageApi9.pickReceivedFolder(current, new File(temp.getRoot(), "old")));
+    }
+
+    @Test
+    public void receivedFolderIsTheOldOneWhenOnlyItHasFiles() throws IOException {
+        File old = temp.newFolder("old");
+        new File(old, "a.txt").createNewFile();
+        assertEquals(old, LegacyStorageApi9.pickReceivedFolder(new File(temp.getRoot(), "new"), old));
+    }
+
+    @Test
+    public void receivedFolderIsTheNewOneWhenBothHaveFiles() throws IOException {
+        File current = temp.newFolder("new");
+        File old = temp.newFolder("old");
+        new File(current, "a.txt").createNewFile();
+        new File(old, "b.txt").createNewFile();
+        assertEquals(current, LegacyStorageApi9.pickReceivedFolder(current, old));
+    }
+
+    @Test
+    public void noReceivedFolderWhenNeitherHasFiles() throws IOException {
+        assertNull(LegacyStorageApi9.pickReceivedFolder(temp.newFolder("new"), new File(temp.getRoot(), "old")));
+    }
 
     @Test
     public void missingFolderHasNoFiles() {

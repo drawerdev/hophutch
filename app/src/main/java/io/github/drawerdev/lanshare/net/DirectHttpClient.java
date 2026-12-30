@@ -115,7 +115,7 @@ public final class DirectHttpClient {
     }
 
     /**
-     * Asks a PocketHop peer's {@code /api/info} for its encrypted port; 0 means it has none.
+     * Asks a HopHutch peer's {@code /api/info} for its encrypted port; 0 means it has none.
      *
      * @throws IOException when there is no answer to read it from; that does not mean "none"
      */
@@ -133,8 +133,8 @@ public final class DirectHttpClient {
 
             HttpResponse response = parseResponse(socket.getInputStream());
             String body = response.getBodyString();
-            if (response.statusCode != 200 || SubnetScanPlan.parsePocketHopAlias(body) == null) {
-                throw new IOException("Not an answer from PocketHop (HTTP " + response.statusCode + ")");
+            if (response.statusCode != 200 || SubnetScanPlan.parseAppAlias(body) == null) {
+                throw new IOException("Not an answer from HopHutch (HTTP " + response.statusCode + ")");
             }
             return SubnetScanPlan.parseTlsPort(body);
         } finally {

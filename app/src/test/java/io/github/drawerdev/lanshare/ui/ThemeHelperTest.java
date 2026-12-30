@@ -130,7 +130,7 @@ public class ThemeHelperTest {
                             colors.get(texts[i] + themes[t]), colors.get(backgrounds[j] + themes[t]));
                 }
             }
-            assertReadable("PocketHop badge" + themes[t],
+            assertReadable("HopHutch badge" + themes[t],
                     colors.get("info_text" + themes[t]), colors.get("info_soft" + themes[t]));
             assertReadable("LocalSend badge" + themes[t],
                     colors.get("text_secondary" + themes[t]), colors.get("bg_subtle" + themes[t]));

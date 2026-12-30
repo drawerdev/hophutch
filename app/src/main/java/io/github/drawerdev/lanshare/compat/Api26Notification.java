@@ -36,7 +36,7 @@ public class Api26Notification {
                         channelDesc = context.getString(io.github.drawerdev.lanshare.R.string.notif_channel_desc);
                     } catch (Throwable t) {
                         channelName = "File Transfers";
-                        channelDesc = "PocketHop active transfer notifications";
+                        channelDesc = "HopHutch active transfer notifications";
                     }
 
                     channel = new NotificationChannel(
@@ -75,8 +75,8 @@ public class Api26Notification {
         PendingIntent pi = PendingIntent.getActivity(context, 0, intent != null ? intent : new Intent(), flags);
 
         Notification.Builder builder = new Notification.Builder(context, CHANNEL_ID)
-                .setSmallIcon(io.github.drawerdev.lanshare.R.drawable.ic_stat_pockethop)
-                .setContentTitle(title != null ? title : "PocketHop")
+                .setSmallIcon(io.github.drawerdev.lanshare.R.drawable.ic_stat_app)
+                .setContentTitle(title != null ? title : "HopHutch")
                 .setContentText(content != null ? content : "")
                 .setContentIntent(pi)
                 .setOngoing(true);

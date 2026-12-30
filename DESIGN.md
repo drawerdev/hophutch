@@ -1,4 +1,4 @@
-# PocketHop 詳細設計書 v2.0 — API 9〜36 対応・外部依存は ZXing core（QR 解読）だけ・FOSS LANファイル転送アプリ
+# HopHutch 詳細設計書 v2.0 — API 9〜36 対応・外部依存は ZXing core（QR 解読）だけ・FOSS LANファイル転送アプリ
 
 > **文書ステータス**: 詳細設計書 v2.0（1.0.0 の実装に合わせた版）  
 > **作者 / Maintainer**: `drawerdev`  
@@ -13,7 +13,8 @@
 
 | 項目 | 設計仕様 |
 | :--- | :--- |
-| **アプリ名** | **PocketHop** |
+| **アプリ名** | **HopHutch**（1.0.0 までは PocketHop） |
+| **前の名前のまま残す物** | 1.0.0 と送り合うための印（`/api/info` の `"app":"PocketHop"`、mDNS の `_pockethop._tcp`、UDP の `"pockethop"`）と、設定を残すための名前（`pockethop_prefs`、通知のチャンネル ID、署名の設定 `POCKETHOP_*`）。名前を変えても変えない。前の既定の端末名 `PocketHop` は「名前なし」として扱う |
 | **パッケージ名 / applicationId / namespace** | `io.github.drawerdev.lanshare` |
 | **ライセンス方針** | **GPL-3.0-or-later**（ソースヘッダ: `SPDX-License-Identifier: GPL-3.0-or-later`） |
 | **対応 OS 範囲** | `minSdkVersion 9`（Android 2.3）〜 `compileSdkVersion 36` / `targetSdkVersion 36`（Android 16） |
@@ -31,7 +32,7 @@
 1. **【第一主軸】相手アプリ不要・設定変更不要の「Web ブラウザポータル＋QR コード（自作 HTTP/1.1 ServerSocket）」**
    - 送信側または受信側のどちらかが本アプリを起動するだけで、PC / Mac / Linux / iPhone / 最新 Android の標準ブラウザから QR スキャン（または URL 直打ち）で即座に双方向送受信できる。
 2. **【第二主軸】同アプリ同士の LAN 自動発見・直接送受信**
-   - API 16+ `NsdManager`（mDNS）および API 9–36 `InterfaceAddress.getBroadcast()` によるサブネット UDP 指向性ブロードキャストを併用し、マルチキャストを通さないルーターのために同じサブネットへの問い合わせ（`SubnetScanner`）も行って、同サブネット上の PocketHop を検出し直接送受信する。
+   - API 16+ `NsdManager`（mDNS）および API 9–36 `InterfaceAddress.getBroadcast()` によるサブネット UDP 指向性ブロードキャストを併用し、マルチキャストを通さないルーターのために同じサブネットへの問い合わせ（`SubnetScanner`）も行って、同サブネット上の HopHutch を検出し直接送受信する。
 3. **【第三主軸・任意オプション】LocalSend v2 平文 HTTP 互換モード**
    - ポート `53317` / UDP マルチキャスト `224.0.0.167` を用いた LocalSend Protocol v2（相手側で暗号化 OFF 設定時）との相互運用モードを **オプトイン（初期値 OFF）** で提供する。
 
@@ -89,7 +90,7 @@
 本プロジェクトは `app/build.gradle` における外部ランタイムライブラリを **ZXing core（QR の解読）の 1 件だけ** とする。それ以外の、従来 OSS で多用されていたライブラリは以下の通り自作 Pure Java 実装へ置き換える。
 
 1. **ZXing (`com.google.zxing:core`) は解読だけに使う（生成は自作）**:
-   - **例外（2026-11-21 の決定）**: 受け取る側が出した QR を、送る側の PocketHop で読んで直接送れるようにするため、QR の**解読**には ZXing core 2.3.0（Maven Central、Apache-2.0）を使う。ライブラリ無しで解読まで作ると 2,000 行以上になり、読める率が下がるおそれが大きい。2.3.0 は Kurakagi で古い端末まで動いた実績がある。使うのは `core` だけで、ZXing の `android` 側の部品（Barcode Scanner の画面など）は使わない。
+   - **例外（2026-11-21 の決定）**: 受け取る側が出した QR を、送る側の HopHutch で読んで直接送れるようにするため、QR の**解読**には ZXing core 2.3.0（Maven Central、Apache-2.0）を使う。ライブラリ無しで解読まで作ると 2,000 行以上になり、読める率が下がるおそれが大きい。2.3.0 は Kurakagi で古い端末まで動いた実績がある。使うのは `core` だけで、ZXing の `android` 側の部品（Barcode Scanner の画面など）は使わない。
    - `core/QrEncoder.java`: QR の**生成**は今までどおり自作。ISO/IEC 18004 規格に準拠した QR コード生成エンジン。
    - Byte mode, ECC Level M, Versions 1..10, GF(256)（多項式 0x11D）リード・ソロモン誤り訂正、全8パターンのマスク処理とペナルティ評価、フォーマット/バージョン BCH 符号化を内蔵。
    - UI 側 `QrBitmapHelper.java` で `boolean[][]` マトリクスを受け取り、標準 `android.graphics.Bitmap` / `Canvas` で整数スケーリング描画。
@@ -107,7 +108,7 @@
 
 ```text
 io.github.drawerdev.lanshare
-├── PocketHopApp.java                   // Application サブクラス（状態保持・onLowMemory クリーンアップ）
+├── LanShareApp.java                   // Application サブクラス（状態保持・onLowMemory クリーンアップ）
 │
 ├── core/                               // ★ Pure Java コア層（android.* インポート完全禁止・PC 単体テスト可）
 │   ├── Utf8.java                       // UTF-8 エンコード/デコード・safe close ヘルパ
@@ -201,7 +202,7 @@ io.github.drawerdev.lanshare
 
 | API レベル | OS バージョン | 主要対応・隔離クラス |
 | :--- | :--- | :--- |
-| **API 9–10** | Android 2.3 | `NetworkInterface` 列挙、UDP 指向性ブロードキャスト、外部ストレージ直接 I/O (`Downloads/PocketHop`)、自前ファイルピッカー、`Handler` 経過時間補間 |
+| **API 9–10** | Android 2.3 | `NetworkInterface` 列挙、UDP 指向性ブロードキャスト、外部ストレージ直接 I/O (`Downloads/HopHutch`)、自前ファイルピッカー、`Handler` 経過時間補間 |
 | **API 11–15** | Android 3.0–4.0.4 | `Api11Clipboard` による新クリップボード連携、`Api12WifiLock` による `WIFI_MODE_FULL_HIGH_PERF` |
 | **API 16–18** | Android 4.1–4.3 | `Api16Discovery` による `NsdManager`（mDNS）併用 |
 | **API 19–22** | Android 4.4–5.1 | `Api19Storage` による SAF `ACTION_OPEN_DOCUMENT`（複数選択対応） |
@@ -290,7 +291,7 @@ io.github.drawerdev.lanshare
 
 ### 6.2 ストレージ I/O 境界対応
 
-- **API 9–28**: `Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)/PocketHop` へ保存。`StatFs` による空き容量チェックおよび FAT32 4GiB 制限警告。
+- **API 9–28**: `Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)/HopHutch` へ保存（前の `PocketHop` のフォルダは動かさず、新しい方にファイルが無い間は「受け取ったファイル」に使う）。`StatFs` による空き容量チェックおよび FAT32 4GiB 制限警告。
 - **API 29+**: `MediaStore.Downloads` へ `IS_PENDING = 1` で挿入し、ストリーミング書き込み完了後に `IS_PENDING = 0` へ更新。中断時はゴミファイルを確実に削除。
 
 ---

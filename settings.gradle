@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PocketHop"
+rootProject.name = "HopHutch"
 include(":app")

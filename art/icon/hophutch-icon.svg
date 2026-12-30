@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- PocketHop app icon, master: a rabbit in a pocket, one ear tip folded in like the corner of a file. 108 x 108 adaptive grid; launchers show the middle 72 x 72. -->
+<!-- HopHutch app icon, master: a rabbit in a pocket, one ear tip folded in like the corner of a file. 108 x 108 adaptive grid; launchers show the middle 72 x 72. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
   <rect id="background" width="108" height="108" fill="#15171C"/>
   <g id="foreground">

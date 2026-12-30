@@ -20,7 +20,7 @@ public class Api12WifiLock implements WifiLockPort {
             WifiManager wm = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
                 // WifiManager.WIFI_MODE_FULL_HIGH_PERF = 3 (API 12+)
-                wifiLock = wm.createWifiLock(3, "PocketHop:WifiLockHighPerf");
+                wifiLock = wm.createWifiLock(3, "LanShare:WifiLockHighPerf");
                 wifiLock.setReferenceCounted(false);
                 wifiLock.acquire();
             }

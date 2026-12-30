@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- PocketHop app icon on a rounded tile, for Android 7.1 and older and for stores. Same picture as the master. -->
+<!-- HopHutch app icon on a rounded tile, for Android 7.1 and older and for stores. Same picture as the master. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="14.7830 14.7830 78.4340 78.4340">
   <rect id="background" x="18" y="18" width="72" height="72" rx="15.3" fill="#15171C"/>
   <g id="foreground">

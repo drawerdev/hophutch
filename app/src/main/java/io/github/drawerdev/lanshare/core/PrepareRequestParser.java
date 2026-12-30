@@ -11,7 +11,7 @@ import java.util.Map;
 public final class PrepareRequestParser {
 
     public static final class FileEntry {
-        /** LocalSend file id; null for the PocketHop format. */
+        /** LocalSend file id; null for this app's own format. */
         public final String id;
         public final String name;
         public final long size;
@@ -39,7 +39,7 @@ public final class PrepareRequestParser {
     }
 
     /** Body of /api/prepare. */
-    public static Result parsePocketHop(String body) throws IOException {
+    public static Result parseNative(String body) throws IOException {
         JsonMini.JsonObject obj = JsonMini.parseObject(body);
         String alias = obj.getString("alias", "Remote Device");
         List<FileEntry> files = new ArrayList<FileEntry>();

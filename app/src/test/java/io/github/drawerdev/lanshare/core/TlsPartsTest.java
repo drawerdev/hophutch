@@ -37,8 +37,8 @@ public class TlsPartsTest {
         read.verify(read.getPublicKey());
         read.checkValidity();
         assertEquals(3, read.getVersion());
-        assertEquals("CN=PocketHop", read.getSubjectX500Principal().getName());
-        assertEquals("CN=PocketHop", read.getIssuerX500Principal().getName());
+        assertEquals("CN=HopHutch", read.getSubjectX500Principal().getName());
+        assertEquals("CN=HopHutch", read.getIssuerX500Principal().getName());
         assertEquals("SHA256withECDSA", read.getSigAlgName());
         assertEquals("EC", read.getPublicKey().getAlgorithm());
         assertEquals(1, read.getSerialNumber().signum());

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package io.github.drawerdev.lanshare.compat;
 
+import io.github.drawerdev.lanshare.core.PeerNames;
 import android.annotation.TargetApi;
 
 import android.content.Context;
@@ -23,6 +24,7 @@ import java.util.List;
 @TargetApi(16)
 public class Api16Discovery implements DiscoveryPort {
 
+    // Old name on purpose: how 1.0.0 and later find each other; never rename it
     private static final String SERVICE_TYPE = "_pockethop._tcp.";
 
     private static final int RESOLVE_RETRY_MAX = 3;
@@ -144,7 +146,7 @@ public class Api16Discovery implements DiscoveryPort {
             acquireMulticastLock();
 
             NsdServiceInfo serviceInfo = new NsdServiceInfo();
-            String requestedName = deviceName != null && deviceName.length() > 0 ? deviceName : "PocketHop";
+            String requestedName = deviceName != null && deviceName.length() > 0 ? deviceName : PeerNames.DEFAULT_NAME;
             serviceInfo.setServiceName(requestedName);
             serviceInfo.setServiceType(SERVICE_TYPE);
             serviceInfo.setPort(port);
@@ -205,7 +207,7 @@ public class Api16Discovery implements DiscoveryPort {
             if (multicastLock == null && appContext != null) {
                 WifiManager wm = (WifiManager) appContext.getSystemService(Context.WIFI_SERVICE);
                 if (wm != null) {
-                    multicastLock = wm.createMulticastLock("PocketHop:Nsd");
+                    multicastLock = wm.createMulticastLock("LanShare:Nsd");
                     multicastLock.setReferenceCounted(false);
                 }
             }

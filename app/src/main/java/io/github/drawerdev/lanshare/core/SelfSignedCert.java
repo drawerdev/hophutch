@@ -55,7 +55,7 @@ public final class SelfSignedCert {
 
         byte[] algorithm = der(SEQUENCE, OID_ECDSA_SHA256);
         byte[] name = der(SEQUENCE, der(SET, der(SEQUENCE,
-                concat(OID_CN, der(UTF8_STRING, Utf8.encode("PocketHop"))))));
+                concat(OID_CN, der(UTF8_STRING, Utf8.encode("HopHutch"))))));
         // UTCTime two-digit years below 50 mean 20xx.
         byte[] validity = der(SEQUENCE, concat(
                 der(UTC_TIME, Utf8.encode("000101000000Z")),

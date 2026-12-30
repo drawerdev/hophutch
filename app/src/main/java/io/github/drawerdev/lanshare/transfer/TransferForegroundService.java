@@ -127,7 +127,7 @@ public class TransferForegroundService extends Service {
             if (wakeLock == null) {
                 PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
                 if (pm != null) {
-                    wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PocketHop:TransferWakeLock");
+                    wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "LanShare:TransferWakeLock");
                     wakeLock.setReferenceCounted(false);
                     wakeLock.acquire();
                 }

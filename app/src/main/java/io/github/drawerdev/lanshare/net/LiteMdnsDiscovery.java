@@ -5,6 +5,7 @@ import android.content.Context;
 import android.net.wifi.WifiManager;
 import io.github.drawerdev.lanshare.compat.DiscoveryPort;
 import io.github.drawerdev.lanshare.core.MdnsPacketParser;
+import io.github.drawerdev.lanshare.core.PeerNames;
 import io.github.drawerdev.lanshare.core.Utf8;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
@@ -20,6 +21,7 @@ public class LiteMdnsDiscovery {
 
     private static final String MDNS_GROUP = "224.0.0.251";
     private static final int MDNS_PORT = 5353;
+    // Old name on purpose: how 1.0.0 and later find each other; never rename it
     private static final String SERVICE_NAME = "_pockethop._tcp.local.";
 
     private final Context context;
@@ -31,7 +33,7 @@ public class LiteMdnsDiscovery {
     private Thread listenerThread;
     private Thread querierThread;
 
-    private String registeredAlias = "PocketHop";
+    private String registeredAlias = PeerNames.DEFAULT_NAME;
     private int registeredPort = 8080;
     private boolean isRegistered = false;
 
@@ -76,7 +78,7 @@ public class LiteMdnsDiscovery {
                     releaseMulticastLock();
                 }
             }
-        }, "PocketHop-LiteMdnsListener");
+        }, "LanShare-LiteMdnsListener");
         listenerThread.setDaemon(true);
         listenerThread.start();
 
@@ -92,7 +94,7 @@ public class LiteMdnsDiscovery {
                     }
                 }
             }
-        }, "PocketHop-LiteMdnsQuerier");
+        }, "LanShare-LiteMdnsQuerier");
         querierThread.setDaemon(true);
         querierThread.start();
     }
@@ -112,7 +114,7 @@ public class LiteMdnsDiscovery {
     }
 
     public synchronized void registerService(String alias, int port) {
-        this.registeredAlias = alias != null && alias.length() > 0 ? alias : "PocketHop";
+        this.registeredAlias = alias != null && alias.length() > 0 ? alias : PeerNames.DEFAULT_NAME;
         this.registeredPort = port;
         this.isRegistered = true;
         sendAnnouncement();
@@ -269,7 +271,7 @@ public class LiteMdnsDiscovery {
         try {
             WifiManager wm = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
-                multicastLock = wm.createMulticastLock("PocketHop:LiteMdns");
+                multicastLock = wm.createMulticastLock("LanShare:LiteMdns");
                 multicastLock.setReferenceCounted(true);
                 multicastLock.acquire();
             }

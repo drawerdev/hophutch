@@ -20,7 +20,7 @@ public class Api29WifiLock implements WifiLockPort {
             WifiManager wm = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
                 // WifiManager.WIFI_MODE_FULL_LOW_LATENCY = 4 (API 29+)
-                wifiLock = wm.createWifiLock(4, "PocketHop:WifiLockLowLatency");
+                wifiLock = wm.createWifiLock(4, "LanShare:WifiLockLowLatency");
                 wifiLock.setReferenceCounted(false);
                 wifiLock.acquire();
             }

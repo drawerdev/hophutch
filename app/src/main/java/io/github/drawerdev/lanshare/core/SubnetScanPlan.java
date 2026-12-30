@@ -12,7 +12,8 @@ import java.util.Set;
 public final class SubnetScanPlan {
 
     private static final int MAX_SUBNETS = 2;
-    private static final String APP_NAME = "PocketHop";
+    /** The "app" value of /api/info: the mark by which 1.0.0 and later find each other; never rename it. */
+    public static final String APP_ID = "PocketHop";
 
     private SubnetScanPlan() {
     }
@@ -63,33 +64,30 @@ public final class SubnetScanPlan {
     }
 
     /**
-     * Returns the alias from an {@code /api/info} body if it belongs to PocketHop, else null.
+     * Returns the alias from an {@code /api/info} body if it belongs to this app, else null.
      */
-    public static String parsePocketHopAlias(String json) {
+    public static String parseAppAlias(String json) {
         if (json == null) {
             return null;
         }
         try {
             JsonMini.JsonObject obj = JsonMini.parseObject(json);
-            if (!APP_NAME.equals(obj.getString("app"))) {
+            if (!APP_ID.equals(obj.getString("app"))) {
                 return null;
             }
             String alias = obj.getString("alias");
-            if (alias == null || alias.length() == 0) {
-                return APP_NAME;
-            }
-            return alias;
+            return PeerNames.display(alias);
         } catch (Exception e) {
             return null;
         }
     }
 
     /**
-     * Returns the encrypted port from an {@code /api/info} body if it belongs to PocketHop and names
+     * Returns the encrypted port from an {@code /api/info} body if it belongs to this app and names
      * a valid one, else 0.
      */
     public static int parseTlsPort(String json) {
-        if (parsePocketHopAlias(json) == null) {
+        if (parseAppAlias(json) == null) {
             return 0;
         }
         try {

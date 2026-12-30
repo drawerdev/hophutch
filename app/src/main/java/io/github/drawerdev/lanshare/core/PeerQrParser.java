@@ -2,7 +2,7 @@
 package io.github.drawerdev.lanshare.core;
 
 /**
- * Pure Java validator and parser for PocketHop peer QR code URLs.
+ * Pure Java validator and parser for HopHutch peer QR code URLs.
  * Accepts only {@code http://<private-ipv4>:<port>} with optional {@code /} or {@code /?pin=...}.
  * A {@code -} in the pin value separates the PIN (possibly empty) from a certificate fingerprint.
  */
@@ -39,7 +39,7 @@ public final class PeerQrParser {
 
     /**
      * Parses a scanned QR string into a private-LAN {@link PeerEndpoint}, or returns {@code null}
-     * if the string does not strictly match the PocketHop peer URL format.
+     * if the string does not strictly match the HopHutch peer URL format.
      *
      * @param raw raw string decoded from QR code
      * @return parsed endpoint or {@code null} if invalid/disallowed

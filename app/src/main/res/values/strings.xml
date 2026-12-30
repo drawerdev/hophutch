@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Common -->
-    <string name="app_name">PocketHop</string>
+    <string name="app_name">HopHutch</string>
     <string name="btn_back">Back</string>
     <string name="btn_cancel">Cancel</string>
     <string name="btn_close">Close</string>
@@ -71,7 +71,7 @@
     <string name="searching_peers">Searching…</string>
     <string name="who_others">Not in the list?</string>
     <string name="scan_row">Scan their QR code</string>
-    <string name="scan_row_desc">When they use PocketHop too</string>
+    <string name="scan_row_desc">When they use HopHutch too</string>
     <string name="pickup_row">Show a QR code for them to fetch</string>
     <string name="pickup_row_desc">For iPhone or PC. No app needed</string>
     <string name="address_row">Enter an address</string>
@@ -79,9 +79,9 @@
     <string name="btn_send">Send</string>
     <string name="invalid_address">Enter it as IP:port, such as 192.168.1.50:8080</string>
     <string name="not_found_title">No device found yet</string>
-    <string name="not_found_steps">1. Open “Receive” in PocketHop on the other device\n2. Connect both to the same Wi-Fi\n3. Turn off any VPN\n4. No Wi-Fi around? Connect one device to the other’s hotspot</string>
+    <string name="not_found_steps">1. Open “Receive” in HopHutch on the other device\n2. Connect both to the same Wi-Fi\n3. Turn off any VPN\n4. No Wi-Fi around? Connect one device to the other’s hotspot</string>
     <string name="not_found_vpn">A VPN is on. Turn it off and try again.</string>
-    <string name="peer_badge_pockethop">PocketHop</string>
+    <string name="peer_badge_app">HopHutch</string>
     <string name="peer_badge_localsend">LocalSend</string>
     <plurals name="send_to_peer_format">
         <item quantity="one">Send %1$d item to %2$s?</item>
@@ -101,7 +101,7 @@
     <string name="pin_label">PIN, if asked</string>
     <string name="btn_regen_pin">New PIN</string>
     <string name="pin_regenerated">New PIN made</string>
-    <string name="peer_hint_title">From another PocketHop</string>
+    <string name="peer_hint_title">From another HopHutch</string>
     <string name="peer_hint_desc">It appears in their list as “%1$s”</string>
     <string name="ask_here">When something arrives, you are asked here whether to accept it.</string>
     <string name="ip_hint">If it does not connect, try another address</string>
@@ -147,7 +147,7 @@
     <string name="fail_declined">They declined</string>
     <string name="fail_declined_advice">Check with them before sending again.</string>
     <string name="fail_no_answer">No answer</string>
-    <string name="fail_no_answer_advice">Check that their screen is on and PocketHop is open.</string>
+    <string name="fail_no_answer_advice">Check that their screen is on and HopHutch is open.</string>
     <string name="fail_busy">They are checking another request</string>
     <string name="fail_busy_advice">Wait a moment and send again.</string>
     <string name="fail_no_space">Not enough space on their device</string>
@@ -235,21 +235,21 @@
     <string name="storage_not_mounted">Storage is not accessible or not mounted</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_name">PocketHop transfers</string>
+    <string name="notif_channel_name">HopHutch transfers</string>
     <string name="notif_channel_desc">Shows transfer progress and whether receiving is on</string>
     <string name="notif_consent_channel_name">Incoming requests</string>
     <string name="notif_consent_channel_desc">Asks before accepting incoming files or text while the app is in the background</string>
     <string name="notif_consent_title">Accept incoming transfer?</string>
     <string name="notif_consent_files">%2$d file(s) from %1$s</string>
     <string name="notif_consent_text">Text from %1$s</string>
-    <string name="notif_server_running">PocketHop server active at %1$s</string>
+    <string name="notif_server_running">HopHutch server active at %1$s</string>
     <string name="notif_sending">Sending: %1$d%%</string>
     <string name="notif_receiving">Receiving: %1$d%%</string>
 
     <!-- QR scanner -->
     <string name="title_scan_qr">Scan QR code</string>
-    <string name="scan_hint">Point the camera at the receiver’s PocketHop QR code</string>
-    <string name="toast_not_pockethop_qr">Not a PocketHop QR code</string>
+    <string name="scan_hint">Point the camera at the receiver’s HopHutch QR code</string>
+    <string name="toast_not_app_qr">Not a HopHutch QR code</string>
     <string name="toast_camera_permission_required">Camera permission is required to scan QR codes</string>
     <string name="dialog_camera_error_title">Camera error</string>
     <string name="error_camera_open">Could not open camera.</string>
@@ -279,9 +279,9 @@
     <string name="about_other_hauntchat">• HauntChat — an AI chat app that works on old phones too (Android 2.3 and later)</string>
     <string name="about_other_trailpocket">• TrailPocket — an offline map with walking and cycling routes (Android 4.4 and later)</string>
     <string name="about_license_heading">License</string>
-    <string name="about_license_text">GPL-3.0-or-later. The source code is on GitHub: github.com/drawerdev/pockethop</string>
+    <string name="about_license_text">GPL-3.0-or-later. The source code is on GitHub: github.com/drawerdev/hophutch</string>
     <string name="about_license_parts">Uses ZXing core 2.3.0 (Apache-2.0) to read QR codes.</string>
     <string name="about_official_site" translatable="false">drawerdev.github.io</string>
     <string name="about_official_qr_url" translatable="false">https://drawerdev.github.io/</string>
-    <string name="about_report_url" translatable="false">https://github.com/drawerdev/pockethop/issues</string>
+    <string name="about_report_url" translatable="false">https://github.com/drawerdev/hophutch/issues</string>
 </resources>

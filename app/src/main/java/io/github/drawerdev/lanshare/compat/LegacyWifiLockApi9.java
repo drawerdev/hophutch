@@ -19,7 +19,7 @@ public class LegacyWifiLockApi9 implements WifiLockPort {
         try {
             WifiManager wm = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null) {
-                wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL, "PocketHop:WifiLock");
+                wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL, "LanShare:WifiLock");
                 wifiLock.setReferenceCounted(false);
                 wifiLock.acquire();
             }

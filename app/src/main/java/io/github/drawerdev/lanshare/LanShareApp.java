@@ -8,9 +8,9 @@ import io.github.drawerdev.lanshare.transfer.TransferEngine;
  * Main application class maintaining shared singleton state and low-memory handling
  * for low-RAM Dalvik devices (API 9+).
  */
-public class PocketHopApp extends Application {
+public class LanShareApp extends Application {
 
-    private static PocketHopApp instance;
+    private static LanShareApp instance;
     private TransferEngine transferEngine;
 
     @Override
@@ -20,7 +20,7 @@ public class PocketHopApp extends Application {
         transferEngine = TransferEngine.getInstance(this);
     }
 
-    public static PocketHopApp getInstance() {
+    public static LanShareApp getInstance() {
         return instance;
     }
 

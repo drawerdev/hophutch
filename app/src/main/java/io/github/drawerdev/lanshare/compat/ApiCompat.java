@@ -52,8 +52,8 @@ public final class ApiCompat {
         if (Build.VERSION.SDK_INT >= 29) {
             return null;
         }
-        File folder = LegacyStorageApi9.getDownloadFolder(context);
-        return LegacyStorageApi9.hasFiles(folder) ? folder : null;
+        return LegacyStorageApi9.pickReceivedFolder(LegacyStorageApi9.getDownloadFolder(context),
+                LegacyStorageApi9.getOldDownloadFolder(context));
     }
 
     /**

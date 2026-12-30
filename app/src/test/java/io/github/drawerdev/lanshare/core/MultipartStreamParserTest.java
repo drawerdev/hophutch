@@ -20,7 +20,7 @@ public class MultipartStreamParserTest {
         String boundary = "----WebKitFormBoundary7MA4YWxkTrZu0gW";
         String body = "--" + boundary + "\r\n" +
                 "Content-Disposition: form-data; name=\"title\"\r\n\r\n" +
-                "PocketHop Test Title\r\n" +
+                "HopHutch Test Title\r\n" +
                 "--" + boundary + "\r\n" +
                 "Content-Disposition: form-data; name=\"file\"; filename=\"hello.txt\"\r\n" +
                 "Content-Type: text/plain\r\n\r\n" +
@@ -54,7 +54,7 @@ public class MultipartStreamParserTest {
         });
 
         Assert.assertEquals(2, partNames.size());
-        Assert.assertEquals("PocketHop Test Title", Utf8.decode(partBodies.get("title").toByteArray()));
+        Assert.assertEquals("HopHutch Test Title", Utf8.decode(partBodies.get("title").toByteArray()));
         Assert.assertEquals("hello.txt", partFilenames.get("file"));
         Assert.assertEquals("Hello world from multipart parser!", Utf8.decode(partBodies.get("file").toByteArray()));
     }

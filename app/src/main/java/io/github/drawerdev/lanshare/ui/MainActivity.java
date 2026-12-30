@@ -31,7 +31,7 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-import io.github.drawerdev.lanshare.PocketHopApp;
+import io.github.drawerdev.lanshare.LanShareApp;
 import io.github.drawerdev.lanshare.R;
 import io.github.drawerdev.lanshare.compat.Api11Dialog;
 import io.github.drawerdev.lanshare.compat.Api19Storage;
@@ -63,6 +63,7 @@ import java.util.List;
  */
 public class MainActivity extends Activity implements TransferPanel.Host, SettingsPanel.Host {
 
+    // Old name on purpose: renaming it would lose the saved settings of 1.0.0 users
     public static final String PREFS_NAME = "pockethop_prefs";
     public static final String KEY_ALIAS = "pref_device_alias";
     public static final String KEY_PORT = "pref_server_port";
@@ -235,7 +236,7 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         }
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        engine = ((PocketHopApp) getApplication()).getTransferEngine();
+        engine = ((LanShareApp) getApplication()).getTransferEngine();
         settings = new SettingsPanel(this, prefs, engine, this);
         transferPanel = new TransferPanel(this, this);
 
@@ -1139,7 +1140,7 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
         List<String> kinds = new ArrayList<String>();
         for (int i = 0; i < ordered.size(); i++) {
             DiscoveryPort.DiscoveredPeer p = ordered.get(i);
-            String kind = getString(p.isLocalSend ? R.string.peer_badge_localsend : R.string.peer_badge_pockethop);
+            String kind = getString(p.isLocalSend ? R.string.peer_badge_localsend : R.string.peer_badge_app);
             if (UiLogic.isDuplicateName(names, i)) {
                 kind += getString(R.string.dot_separator) + p.ip;
             }
@@ -1208,7 +1209,7 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     }
 
     private DiscoveryPort.DiscoveredPeer manualPeer(String ip, int port, String fingerprint) {
-        // A fingerprint means PocketHop: LocalSend would not check it
+        // A fingerprint means HopHutch: LocalSend would not check it
         return new DiscoveryPort.DiscoveredPeer("manual_" + ip + "_" + port, ip, ip, port,
                 fingerprint == null && port == 53317, fingerprint);
     }
@@ -1254,7 +1255,7 @@ public class MainActivity extends Activity implements TransferPanel.Host, Settin
     private void handleScannedQr(String qrText) {
         final PeerQrParser.PeerEndpoint endpoint = PeerQrParser.parse(qrText);
         if (endpoint == null) {
-            toast(R.string.toast_not_pockethop_qr);
+            toast(R.string.toast_not_app_qr);
             return;
         }
         int count = engine.getSharedItems().size();

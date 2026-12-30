@@ -12,7 +12,7 @@ public class Utf8Test {
 
     @Test
     public void testEncodeAndDecodeAscii() {
-        String original = "Hello, PocketHop!";
+        String original = "Hello, HopHutch!";
         byte[] bytes = Utf8.encode(original);
         String decoded = Utf8.decode(bytes);
         Assert.assertEquals(original, decoded);

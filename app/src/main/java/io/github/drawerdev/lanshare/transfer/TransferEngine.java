@@ -412,13 +412,10 @@ public class TransferEngine {
                     int idx = discoveredPeers.indexOf(peer);
                     if (idx >= 0) {
                         DiscoveryPort.DiscoveredPeer old = discoveredPeers.get(idx);
-                        String kept = PeerNames.choose(old.name, peer.name);
-                        if (kept != null && !kept.equals(peer.name)) {
-                            peer = new DiscoveryPort.DiscoveredPeer(peer.id, kept, peer.ip, peer.port, peer.isLocalSend);
-                        }
+                        peer = named(peer, PeerNames.choose(old.name, peer.name));
                         discoveredPeers.set(idx, peer);
                     } else {
-                        discoveredPeers.add(peer);
+                        discoveredPeers.add(named(peer, peer.name));
                     }
                 }
                 notifyPeersUpdated();
@@ -430,7 +427,8 @@ public class TransferEngine {
                     Iterator<DiscoveryPort.DiscoveredPeer> it = discoveredPeers.iterator();
                     while (it.hasNext()) {
                         DiscoveryPort.DiscoveredPeer p = it.next();
-                        if (p.id.equals(peerId) || p.name.equals(peerId)) {
+                        // The lost name is the raw one; the list holds the shown one
+                        if (p.id.equals(peerId) || p.name.equals(PeerNames.display(peerId))) {
                             it.remove();
                             break;
                         }
@@ -439,6 +437,14 @@ public class TransferEngine {
                 notifyPeersUpdated();
             }
         };
+    }
+
+    private static DiscoveryPort.DiscoveredPeer named(DiscoveryPort.DiscoveredPeer peer, String name) {
+        String shown = PeerNames.display(name);
+        if (shown.equals(peer.name)) {
+            return peer;
+        }
+        return new DiscoveryPort.DiscoveredPeer(peer.id, shown, peer.ip, peer.port, peer.isLocalSend);
     }
 
     private void notifyPeersUpdated() {
@@ -533,7 +539,7 @@ public class TransferEngine {
             return;
         }
 
-        // PocketHop P2P protocol
+        // HopHutch P2P protocol
         boolean uploading = false;
         LinkPolicy.Mode mode = null;
         PeerLink link = null;
@@ -935,7 +941,7 @@ public class TransferEngine {
                     }
                 }
             }
-        }, "PocketHop-IdleChecker");
+        }, "LanShare-IdleChecker");
         idleCheckThread.setDaemon(true);
         idleCheckThread.start();
     }

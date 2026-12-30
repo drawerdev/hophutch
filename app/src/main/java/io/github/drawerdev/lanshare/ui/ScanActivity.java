@@ -413,7 +413,7 @@ public class ScanActivity extends Activity implements SurfaceHolder.Callback, Ca
         final Rect framingRect = rawRect != null ? new Rect(rawRect) : null;
 
         new Thread(new DecodeTask(this, data, frameW, frameH, framingRect, svWidth, svHeight),
-                "PocketHop-QrDecode").start();
+                "LanShare-QrDecode").start();
     }
 
     private static class DecodeTask implements Runnable {

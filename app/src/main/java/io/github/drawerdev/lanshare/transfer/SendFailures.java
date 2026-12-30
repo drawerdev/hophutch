@@ -13,7 +13,7 @@ public final class SendFailures {
     private SendFailures() {
     }
 
-    /** PocketHop prepare reply that did not accept the transfer. */
+    /** HopHutch prepare reply that did not accept the transfer. */
     public static int failureForPrepare(int statusCode, String result) {
         if (statusCode == 507) {
             return TransferSession.FAIL_NO_SPACE;

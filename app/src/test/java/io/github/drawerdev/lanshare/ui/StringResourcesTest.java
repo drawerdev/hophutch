@@ -2,12 +2,15 @@
 package io.github.drawerdev.lanshare.ui;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
@@ -72,6 +75,14 @@ public class StringResourcesTest {
             for (String name : names) {
                 assertTrue(path + " " + name, strings.containsKey("string " + name));
             }
+        }
+    }
+
+    @Test
+    public void testNoOldNameInStrings() throws Exception {
+        for (String path : new String[] {"src/main/res/values/strings.xml", "src/main/res/values-ja/strings.xml"}) {
+            String text = new String(Files.readAllBytes(new File(path).toPath()), "UTF-8");
+            assertFalse(path, text.toLowerCase(Locale.ROOT).contains("pockethop"));
         }
     }
 

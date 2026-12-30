@@ -18,6 +18,7 @@ import io.github.drawerdev.lanshare.core.HttpRequestParser;
 import io.github.drawerdev.lanshare.core.HttpStatus;
 import io.github.drawerdev.lanshare.core.JsonMini;
 import io.github.drawerdev.lanshare.core.MultipartStreamParser;
+import io.github.drawerdev.lanshare.core.PeerNames;
 import io.github.drawerdev.lanshare.core.PinGate;
 import io.github.drawerdev.lanshare.core.PortalHtmlBuilder;
 import io.github.drawerdev.lanshare.core.PrepareRequestParser;
@@ -101,7 +102,7 @@ public class HttpPortalServer {
     private int boundPort = 8080;
     private String boundIp = "127.0.0.1";
     private boolean pinRequired = true;
-    private String deviceAlias = "PocketHop";
+    private String deviceAlias = PeerNames.DEFAULT_NAME;
 
     public HttpPortalServer(Context context, ServerListener listener) {
         this.context = context.getApplicationContext();
@@ -168,7 +169,7 @@ public class HttpPortalServer {
 
         // Before the plain port answers anyone, so that /api/info never omits a tlsPort that is coming
         startTls();
-        acceptThread = startAcceptor(serverSocket, false, "PocketHop-HttpAcceptor");
+        acceptThread = startAcceptor(serverSocket, false, "LanShare-HttpAcceptor");
 
         if (listener != null) {
             listener.onServerStarted(boundIp, boundPort);
@@ -191,7 +192,7 @@ public class HttpPortalServer {
             tlsFingerprint = Fingerprint.of(identity.certificate);
             tlsPort = socket.getLocalPort();
             tlsServerSocket = socket;
-            tlsAcceptThread = startAcceptor(socket, true, "PocketHop-TlsAcceptor");
+            tlsAcceptThread = startAcceptor(socket, true, "LanShare-TlsAcceptor");
         } catch (Throwable t) {
             Utf8.closeQuietly(socket);
             tlsServerSocket = null;
@@ -336,7 +337,7 @@ public class HttpPortalServer {
     }
 
     public void setDeviceAlias(String alias) {
-        this.deviceAlias = (alias != null && alias.length() > 0) ? alias : "PocketHop";
+        this.deviceAlias = (alias != null && alias.length() > 0) ? alias : PeerNames.DEFAULT_NAME;
     }
 
     public synchronized void setSharedItems(List<TransferItem> items) {
@@ -605,7 +606,7 @@ public class HttpPortalServer {
 
     private void handleGetInfo(HttpRequestParser.HttpRequest req, String clientIp, OutputStream out) throws IOException {
         JsonMini.JsonObject info = JsonMini.object()
-                .putVal("app", "PocketHop")
+                .putVal("app", SubnetScanPlan.APP_ID)
                 .putVal("version", "1.0")
                 .putVal("alias", deviceAlias)
                 .putVal("pinRequired", pinRequired)
@@ -714,7 +715,7 @@ public class HttpPortalServer {
         StringBuilder sb = new StringBuilder(256);
         sb.append("HTTP/1.1 200 OK\r\n");
         sb.append("Content-Type: application/zip\r\n");
-        sb.append("Content-Disposition: attachment; filename=\"PocketHop_Share.zip\"\r\n");
+        sb.append("Content-Disposition: attachment; filename=\"HopHutch_Share.zip\"\r\n");
         sb.append("Connection: close\r\n\r\n");
         out.write(Utf8.encode(sb.toString()));
         out.flush();
@@ -754,7 +755,7 @@ public class HttpPortalServer {
         String body = readBodyString(req, in);
         PrepareRequestParser.Result parsed;
         try {
-            parsed = PrepareRequestParser.parsePocketHop(body);
+            parsed = PrepareRequestParser.parseNative(body);
         } catch (JsonMini.JsonSyntaxException e) {
             sendError(out, 400, "Bad request");
             return;

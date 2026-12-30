@@ -20,7 +20,7 @@ import java.io.OutputStream;
 @TargetApi(29)
 public class Api29MediaStore extends Api19Storage {
 
-    private static final String RELATIVE_DOWNLOAD_PATH = "Download/PocketHop";
+    private static final String RELATIVE_DOWNLOAD_PATH = "Download/HopHutch";
     private static final int MAX_NAME_ATTEMPTS = 20;
 
     @Override
@@ -58,7 +58,7 @@ public class Api29MediaStore extends Api19Storage {
 
     @Override
     public String getStorageDirectoryDescription(Context context) {
-        return "Downloads/PocketHop";
+        return "Downloads/HopHutch";
     }
 
     /** Output into a pending MediaStore row; close() publishes it, discard() deletes it. */

@@ -33,10 +33,10 @@ public final class PortalHtmlBuilder {
         boolean ja = "ja".equalsIgnoreCase(lang);
         String safeAlias = (deviceAlias != null && deviceAlias.length() > 0)
                 ? deviceAlias.replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
-                : "PocketHop";
+                : PeerNames.DEFAULT_NAME;
 
         // Localized strings
-        String tTitle = "PocketHop";
+        String tTitle = "HopHutch";
         String tSubtitle = ja ? "ローカルLANファイル転送" : "Local LAN File Transfer";
         String tGuide = ja
                 ? "このスマホへ写真やファイルを送信したり、スマホから共有されたファイルを保存できます。"
