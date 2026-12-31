@@ -29,7 +29,7 @@
 
 Tap "Receive" to show a QR code. An iPhone, a PC, a BlackBerry 10 phone or a Windows Phone opens the page in its browser, then sends or fetches files.
 
-It works over the same Wi-Fi. No Wi-Fi around? Use the phone's own tethering.
+It works over the same Wi-Fi. No Wi-Fi around? Use the phone's own tethering: HopHutch needs no SIM, no mobile data and no internet. [Without Wi-Fi](#without-wi-fi)
 
 <br clear="both">
 
@@ -118,7 +118,7 @@ On Android 2.x–4.x, download the APK on a PC or another phone, then copy it to
 2. Connect the other device to it.
 3. Open "Receive", then scan its QR code or pick it from the list.
 
-The internet is not needed. The transfer itself uses no mobile data, but other apps on the connected device may use it.
+HopHutch needs no SIM, no mobile data and no internet for this. The author has tried it with the SIM taken out. If mobile data is on, other apps on the connected device may use it.
 On some phones, mobile plans and Android versions, tethering cannot be turned on, or the other device does not stay connected, without a SIM or mobile data. Then turn on tethering on the other phone instead, or turn on mobile data.
 
 ### If it does not connect
@@ -330,7 +330,7 @@ iPhone・PC・BlackBerry・Windows Phone は、親機のページをブラウザ
 
 「受け取る」を押すと QR が出ます。iPhone・PC・BlackBerry 10・Windows Phone は、そのページをブラウザで開いて、ファイルを送ったり、受け取ったりします。
 
-同じ Wi-Fi で使います。Wi-Fi が無ければ、スマホのテザリングで。
+同じ Wi-Fi で使います。Wi-Fi が無ければ、スマホのテザリングで。HopHutch には、SIM もモバイル通信もインターネットも要りません。[Wi-Fi が無い所で](#wi-fi-が無い所で)
 
 <br clear="both">
 
@@ -411,7 +411,7 @@ Android 2.x〜4.x では、PC や別のスマホで APK を保存してから、
 2. もう片方をそれにつなぎます。
 3. 「受け取る」を開き、QR を読むか一覧から選びます。
 
-インターネットは要りません。転送そのものはモバイル通信を使いませんが、つないだ端末のほかのアプリは使うことがあります。
+HopHutch には、SIM もモバイル通信もインターネットも要りません。作者は SIM を抜いた状態でも試しました。モバイル通信がオンのときは、つないだ端末のほかのアプリが使うことがあります。
 端末・契約・Android の版によっては、SIM やモバイル通信が無いと、テザリングをオンにできなかったり、つながらなかったりします。そのときは、もう片方の端末でテザリングをオンにするか、モバイル通信を入れてください。
 
 ### つながらないとき
