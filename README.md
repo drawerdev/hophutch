@@ -232,7 +232,7 @@ Have one of the older ones in a drawer? Please try it and [tell us how it went](
 
 | Device | System | How | What was checked | Date |
 |---|---|---|---|---|
-| Sony Xperia arc (SO-01C) | Android 2.3.4 | real phone | Sending files and text to another phone | 2026-12 |
+| Sony Xperia arc (SO-01C) | Android 2.3.4 | real phone | Sending to and receiving from another phone, sending and receiving with a browser, opening received files, scanning a QR code, tethering | 2027-01 |
 | Sony Xperia acro HD (SO-03D) | Android 4.0.4 | real phone | Sending to and receiving from other phones, receiving from a PC, scanning a QR code, the browser page | 2026-12 |
 | Kyocera Qua tab 01 (KYT31), **tablet** | Android 5.1 | real tablet | Sending to and receiving from another phone, also encrypted | 2026-12 |
 | Vodafone VFD 200 | Android 5.1 | real phone | Sending to and receiving from another phone, receiving from a PC | 2026-12 |
@@ -525,7 +525,7 @@ Android 2.3・3.x・4.0・4.1・4.2・4.3・4.4・5・6・7・8・9・10・11・
 
 | 機種 | OS | 確かめ方 | 何を確かめたか | 日付 |
 |---|---|---|---|---|
-| Sony Xperia arc（SO-01C） | Android 2.3.4 | 実機 | ほかのスマホへ、ファイルと文字を送る | 2026-12 |
+| Sony Xperia arc（SO-01C） | Android 2.3.4 | 実機 | ほかのスマホとの送り・受け取り、ブラウザとの送り・受け取り、受け取ったファイルを開く、QR の読み取り、テザリング | 2027-01 |
 | Sony Xperia acro HD（SO-03D） | Android 4.0.4 | 実機 | ほかの端末との送り・受け取り、PC からの受け取り、QR の読み取り、ブラウザのページ | 2026-12 |
 | 京セラ Qua tab 01（KYT31）、**タブレット** | Android 5.1 | 実機（タブレット） | ほかの端末との送り・受け取り（暗号化も） | 2026-12 |
 | Vodafone VFD 200 | Android 5.1 | 実機 | ほかのスマホとの送り・受け取り、PC からの受け取り | 2026-12 |
